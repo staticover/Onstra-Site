@@ -84,10 +84,6 @@ section{padding:80px 0}
 .skip{position:absolute;left:-9999px;top:0;background:#000;color:#fff;padding:10px 16px;z-index:100}
 .skip:focus{left:12px;top:12px}
 
-/* Placeholders Christopher needs to fill or confirm. Remove before going live. */
-.ph{background:#fff3b0;color:#4a3700;border:1px dashed #9c7a00;border-radius:6px;padding:1px 6px;font-size:.88em;font-weight:600;text-transform:none;letter-spacing:0}
-.ph-block{background:#fff8d6;border:2px dashed #9c7a00;color:#4a3700;border-radius:var(--radius);padding:16px;font-size:.98rem}
-
 /* Buttons */
 .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:16px 28px;border-radius:999px;font-weight:800;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s;font-family:inherit}
 .btn:hover{transform:translateY(-1px)}
@@ -212,7 +208,6 @@ section{padding:80px 0}
 @media (min-width:900px){.about{grid-template-columns:.8fr 1.2fr;gap:72px}}
 .photo-ph{aspect-ratio:4/5;max-width:440px;width:100%;border-radius:24px;background:#000;display:grid;place-items:center;align-content:center;gap:16px;color:var(--on-dark);text-align:center;padding:24px;position:relative;overflow:hidden}
 .photo-ph .initials{width:128px;height:128px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:2.8rem;font-weight:900;color:#fff;letter-spacing:-.02em}
-.photo-ph .ph{font-size:.8rem}
 .values{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;padding:0;list-style:none}
 .values li{border:2px solid #000;color:#000;font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
 
@@ -506,7 +501,7 @@ input:focus,select:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgb
 <!-- ABOUT -->
 <section id="about" aria-labelledby="about-h">
   <div class="wrap about">
-    <div class="photo-ph" role="img" aria-label="Christopher Nieves, CEO (photo coming soon)"><div class="initials">CN</div><div>Christopher Nieves<br>CEO, Onstra</div><span class="ph">Real photo coming soon</span></div>
+    <div class="photo-ph" role="img" aria-label="Christopher Nieves, CEO"><div class="initials">CN</div><div>Christopher Nieves<br>CEO, Onstra</div></div>
     <div>
       <span class="eyebrow">About our CEO</span>
       <h2 id="about-h">Christopher Nieves, CEO</h2>
@@ -516,7 +511,6 @@ input:focus,select:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgb
       <ul class="values" aria-label="What we value">
         <li>Serve first</li><li>Honest numbers</li><li>No long contracts</li><li>Built for HVAC</li>
       </ul>
-      <p class="ph-block" style="margin-top:20px">Christopher: please give this bio a final read, and confirm you want the faith line on the homepage.</p>
     </div>
   </div>
 </section>
@@ -658,8 +652,7 @@ input:focus,select:focus{outline:none;border-color:#000;box-shadow:0 0 0 3px rgb
   </div>
 </footer>
 <script>
-/* GA4-ready tracking. Nothing loads until a real Measurement ID is set below.
-   TODO (Christopher): replace G-XXXXXXX with your GA4 Measurement ID. */
+/* GA4-ready tracking. Nothing loads until a real Measurement ID is set below. */
 (function(){
   var GA4_ID = 'G-XXXXXXX';
   window.dataLayer = window.dataLayer || [];
