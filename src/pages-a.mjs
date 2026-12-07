@@ -26,7 +26,7 @@ const homeFaq = [
 ];
 
 export const home = {
-  path: '/', file: 'index.html',
+  path: '/', file: 'index.html', es: '/es/',
   title: 'HVAC Marketing Agency in North Carolina | Onstra',
   desc: 'We get HVAC shops more booked jobs from Google, ads, and their own customer list. Based in NC, serving HVAC companies nationwide. Free 15 minute call.',
   preload: '',

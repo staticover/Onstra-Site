@@ -7,9 +7,10 @@ import { SITE } from '../src/config.mjs';
 import { home, services } from '../src/pages-a.mjs';
 import { packages, howItWorks, about, contact } from '../src/pages-b.mjs';
 import { landing, privacy, thanks, notFound } from '../src/pages-c.mjs';
+import { homeEs, landingEs, thanksEs } from '../src/pages-es.mjs';
 import { northCarolina, clayton, raleigh, charlotte, durham, greensboro, fayetteville, wilmington, greenville, areas } from '../src/pages-geo.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pages = [home, services, packages, howItWorks, about, contact, landing, northCarolina, clayton, raleigh, charlotte, durham, greensboro, fayetteville, wilmington, greenville, areas, privacy, thanks, notFound];
+const pages = [home, services, packages, howItWorks, about, contact, landing, northCarolina, clayton, raleigh, charlotte, durham, greensboro, fayetteville, wilmington, greenville, areas, privacy, thanks, notFound, homeEs, landingEs, thanksEs];
 const today = '2026-12-07';
 for (const p of pages) {
   const file = p.file || join(p.path.replace(/^\//, ''), 'index.html');
@@ -18,7 +19,13 @@ for (const p of pages) {
   writeFileSync(out, render(p));
   console.log('built', file);
 }
-const urls = pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${SITE.origin}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n');
-writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /thanks/\nDisallow: /src/\nDisallow: /tools/\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
+const alts = (p) => {
+  const en = p.es ? p.path : p.en; const es = p.es || (p.en ? p.path : null);
+  if (!en || !es) return '';
+  const u = (x) => `${SITE.origin}${x}`;
+  return `<xhtml:link rel="alternate" hreflang="en" href="${u(en)}"/><xhtml:link rel="alternate" hreflang="es" href="${u(es)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${u(en)}"/>`;
+};
+const urls = pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${SITE.origin}${p.path}</loc>${alts(p)}<lastmod>${today}</lastmod></url>`).join('\n');
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
+writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /thanks/\nDisallow: /es/gracias/\nDisallow: /src/\nDisallow: /tools/\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
 console.log('built sitemap.xml robots.txt');

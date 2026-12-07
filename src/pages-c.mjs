@@ -11,7 +11,7 @@ const lpFaq = [
   ['Do you only work in North Carolina?', 'No. We are based in Clayton, in Johnston County, and we work with HVAC companies across North Carolina and nationwide. If you are close by we can meet in person. Everywhere else we work by phone and video.'],
 ];
 export const landing = {
-  path: '/hvac-marketing/', title: 'HVAC Marketing That Books Jobs | Free Audit | Onstra',
+  path: '/hvac-marketing/', es: '/es/marketing-hvac/', title: 'HVAC Marketing That Books Jobs | Free Audit | Onstra',
   desc: 'HVAC marketing built around booked jobs: Google Ads, Local Services Ads, SEO, and follow up. Free 15 minute call and free audit. 30 day guarantee.',
   crumbs: [['HVAC marketing', '/hvac-marketing/']], schema: [faqSchema(lpFaq), { '@type': 'Service', name: 'HVAC marketing', serviceType: 'HVAC marketing', provider: { '@id': `${SITE.origin}/#business` }, areaServed: [{ '@type': 'State', name: 'North Carolina' }, { '@type': 'Country', name: 'United States' }] }],
   body: `<section class="hero" aria-labelledby="lp-h"><div class="wrap hero-grid">

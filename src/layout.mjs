@@ -29,6 +29,23 @@ export function reviewsBlock() {
 </div>`;
 }
 
+export const NAV_ES = [['/es/', 'Inicio'], ['/es/marketing-hvac/', 'Marketing para HVAC']];
+// Same three Google reviews as the English block. Quotes stay in English (as written), with a labeled Spanish translation.
+export function reviewsBlockEs() {
+  const u = GOOGLE_REVIEWS_URL;
+  const ext = 'target="_blank" rel="noopener"';
+  return `<div class="reviews">
+<p class="reviews-score"><a href="${u}" ${ext}>5.0 en Google</a> de 5 reseñas</p>
+<p>Lea lo que han escrito nuestros clientes en nuestro Perfil de Empresa de Google. Las reseñas que mostramos están en inglés, tal como las escribieron, y debajo de cada una va nuestra traducción. Publicaremos casos de estudio con números concretos cuando los tengamos.</p>
+<div class="quotes">
+<figure><blockquote lang="en"><p>Onstra helped us grow our business in a huge way.</p></blockquote><p class="tr">Traducción nuestra: Onstra nos ayudó a hacer crecer nuestro negocio en grande.</p><figcaption>Alex</figcaption></figure>
+<figure><blockquote lang="en"><p>Onstra helped setup my small coffee business in clayton i didn’t know where to start and they were so patient and knowledgeable, cant recommend them enough!</p></blockquote><p class="tr">Traducción nuestra: Onstra me ayudó a poner en marcha mi pequeño negocio de café en Clayton. No sabía por dónde empezar y fueron muy pacientes y conocedores. ¡No puedo recomendarlos lo suficiente!</p><figcaption>Blake</figcaption></figure>
+<figure><blockquote lang="en"><p>I HIGHLY RECOMMEND this company to anyone starting a business!</p></blockquote><p class="tr">Traducción nuestra: ¡Recomiendo muchísimo esta empresa a cualquiera que esté empezando un negocio!</p><figcaption>Connie</figcaption></figure>
+</div>
+<p><a href="${u}" ${ext}>Lea nuestras reseñas en Google</a></p>
+</div>`;
+}
+
 export const tel = (label = `Call ${SITE.phoneDisplay}`, cls = 'btn btn-ghost') =>
   `<a class="${cls}" href="tel:${SITE.phoneE164}" data-track="call">${label}</a>`;
 export const book = (label = 'Book a free 15 minute call', cls = 'btn btn-solid') =>
@@ -76,6 +93,33 @@ export function leadForm({ location, page, heading = 'Get your free marketing pl
 </div>
 <button class="btn btn-primary" type="submit">Get my free plan</button>
 <p class="form-note">We only use your info to contact you about your plan. No spam, and we never sell your details. See our <a href="/privacy/">privacy policy</a>.</p>
+</form>`;
+}
+
+export function leadFormEs({ location, page, heading = 'Reciba su plan de marketing gratis', sub = 'Toma cerca de un minuto. Le devolvemos la llamada con un análisis honesto de su mercado.', h = 'h2' }) {
+  const n = ++formCount;
+  const id = (f) => `f${n}-${f}`;
+  // Same Netlify form name and field names as the English form, so submissions land in one place.
+  return `<form class="form-card" name="hvac-lead" method="POST" action="/es/gracias/" data-netlify="true" netlify-honeypot="company-website" aria-labelledby="${id('h')}">
+<input type="hidden" name="form-name" value="hvac-lead">
+<input type="hidden" name="form_location" value="${location}">
+<input type="hidden" name="page" value="${page}">
+<p class="hidden"><label>Deje este campo vacío <input type="text" name="company-website" tabindex="-1" autocomplete="off"></label></p>
+<${h} id="${id('h')}">${heading}</${h}>
+<p class="sub">${sub}</p>
+<p class="guar-chip">Al menos un trabajo agendado en sus primeros 30 días, o el segundo mes de administración es gratis.</p>
+<div class="fields">
+<div><label for="${id('name')}">Su nombre</label><input id="${id('name')}" name="name" type="text" autocomplete="name" required></div>
+<div><label for="${id('company')}">Nombre de la empresa</label><input id="${id('company')}" name="company" type="text" autocomplete="organization" required></div>
+<div><label for="${id('phone')}">Teléfono</label><input id="${id('phone')}" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div><label for="${id('email')}">Correo electrónico</label><input id="${id('email')}" name="email" type="email" autocomplete="email" required></div>
+<div><label for="${id('area')}">Área de servicio</label><input id="${id('area')}" name="service_area" type="text" placeholder="Pueblos o condados principales" required></div>
+<div><label for="${id('budget')}">Inversión mensual en anuncios</label><select id="${id('budget')}" name="monthly_ad_budget" required>
+<option value="">Elija una</option><option>Menos de $1,000 (por debajo de nuestro mínimo en anuncios pagados)</option><option>$1,000 a $2,500</option><option>$2,500 a $5,000</option><option>$5,000 o más</option><option>Todavía no estoy seguro</option></select></div>
+<div class="full"><label for="${id('notes')}">¿Qué quiere más? <span style="font-weight:500">(opcional)</span></label><textarea id="${id('notes')}" name="notes" placeholder="Por ejemplo: más cambios de sistema, menos llamadas perdidas"></textarea></div>
+</div>
+<button class="btn btn-primary" type="submit">Quiero mi plan gratis</button>
+<p class="form-note">Usamos su información solo para comunicarnos con usted sobre su plan. Sin spam, y nunca vendemos sus datos. Vea nuestra <a href="/privacy/" lang="en">política de privacidad (en inglés)</a>.</p>
 </form>`;
 }
 
@@ -143,63 +187,9 @@ var m=document.querySelector('.menu');if(m)m.addEventListener('click',function(e
 </script>`;
 }
 
-export function render(p) {
-  const url = `${SITE.origin}${p.path}`;
-  const title = p.title;
-  const graph = [ORG, { '@type': 'WebSite', '@id': `${SITE.origin}/#website`, url: `${SITE.origin}/`, name: 'Onstra', publisher: { '@id': `${SITE.origin}/#business` }, inLanguage: 'en-US' },
-    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description: p.desc, isPartOf: { '@id': `${SITE.origin}/#website` }, inLanguage: 'en-US' }];
-  if (p.crumbs) graph.push({ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...p.crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${SITE.origin}${u}` })) });
-  if (p.schema) graph.push(...p.schema);
-  const ld = p.noindex ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
-  const hreflang = p.noindex ? '' : `<link rel="alternate" hreflang="en-US" href="${url}">${SITE.spanishEnabled && p.es ? `<link rel="alternate" hreflang="es-US" href="${SITE.origin}${p.es}">` : ''}<link rel="alternate" hreflang="x-default" href="${url}">`;
-  const navLinks = NAV.map(([h, l]) => `<a href="${h}"${p.path === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
-  const crumbsHtml = p.crumbs ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / ${p.crumbs.map(([n, u], i) => i === p.crumbs.length - 1 ? `<span aria-current="page">${n}</span>` : `<a href="${u}">${n}</a>`).join(' / ')}</nav>` : '';
-  const body = p.body.replace('{{crumbs}}', crumbsHtml);
-  return `<!DOCTYPE html>
-<html lang="en-US">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-${gtmHead()}
-<title>${title}</title>
-<meta name="description" content="${p.desc}">
-${p.noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canonical" href="${url}">\n<meta name="robots" content="index, follow">`}
-${hreflang}
-<meta name="theme-color" content="#0A0A0A">
-<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-${p.preload || ''}
-<link rel="icon" type="image/svg+xml" href="/assets/onstra-asterisk.svg">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Onstra">
-<meta property="og:title" content="${p.ogTitle || title}">
-<meta property="og:description" content="${p.desc}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE.origin}${SITE.ogImage}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Onstra: more booked jobs for HVAC companies">
-<meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${p.ogTitle || title}">
-<meta name="twitter:description" content="${p.desc}">
-<meta name="twitter:image" content="${SITE.origin}${SITE.ogImage}">
-${ld}
-<style>${css}</style>
-</head>
-<body>
-${gtmNoscript()}
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap">
-<a class="brand" href="/" aria-label="Onstra home">${logoNoAria}</a>
-<nav class="nav" aria-label="Main">${navLinks}</nav>
-<a class="btn btn-solid btn-sm head-cta" href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>Book a free call</a>
-<details class="menu"><summary><span class="bars" aria-hidden="true"></span>Menu</summary>
-<nav class="menu-panel" aria-label="Mobile">${navLinks}<a href="/areas/">Areas we serve</a><a href="/hvac-marketing/">HVAC marketing</a><a class="btn btn-solid" href="tel:${SITE.phoneE164}">Call ${SITE.phoneDisplay}</a></nav></details>
-</div></header>
-<main id="main">
-${body}
-</main>
-<footer class="site-footer"><div class="wrap">
+function footerEn(p, _l) {
+  const switchHrefEn = p.es || '/es/';
+  return `<footer class="site-footer"><div class="wrap">
 <div class="foot">
 <div><a class="brand" href="/" aria-label="Onstra home">${logoNoAria}</a>
 <p style="margin-top:12px">We get HVAC shops more booked jobs from Google, ads, and their own customer list. Based in Clayton, Johnston County, North Carolina, working with HVAC companies nationwide.</p>
@@ -220,10 +210,91 @@ ${body}
 <div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/packages/">Packages</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="foot-base"><span>&copy; ${SITE.year} Onstra. All rights reserved.</span>
-<!-- Language switch slot, hidden until the Spanish pages exist (see src/config.mjs). -->
-${SITE.spanishEnabled ? '<div class="lang-switch"><a href="/es/" hreflang="es" lang="es">Español</a></div>' : '<div class="lang-switch" hidden></div>'}</div>
-</div></footer>
-<div class="mbar">${tel('Call now', 'btn btn-ghost')}${book('Book a call', 'btn btn-solid')}</div>
+<div class="lang-switch"><a href="${switchHrefEn}" hreflang="es" lang="es">Español</a></div></div>
+</div></footer>`;
+}
+
+function footerEs() {
+  return `<footer class="site-footer"><div class="wrap">
+<div class="foot">
+<div><a class="brand" href="/es/" aria-label="Inicio de Onstra">${logoNoAria}</a>
+<p style="margin-top:12px">Ayudamos a las empresas de HVAC a conseguir más trabajos agendados con Google, anuncios y su propia lista de clientes. Con base en Clayton, condado de Johnston, Carolina del Norte, trabajando con empresas de HVAC en todo el país.</p>
+<p><a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
+<div><h2>Páginas</h2><ul><li><a href="/es/">Inicio</a></li><li><a href="/es/marketing-hvac/">Marketing para HVAC</a></li><li><a href="/privacy/" lang="en">Política de privacidad (en inglés)</a></li></ul></div>
+<div><h2>Sitio en inglés</h2><ul><li><a href="/" lang="en">Onstra in English</a></li><li><a href="/packages/" lang="en">Packages</a></li><li><a href="/areas/" lang="en">Areas we serve</a></li></ul></div>
+</div>
+<div class="foot-base"><span>&copy; ${SITE.year} Onstra. Todos los derechos reservados.</span>
+<div class="lang-switch"><a href="/" hreflang="en" lang="en">English</a></div></div>
+</div></footer>`;
+}
+
+const ES_ORG_DESC = 'Marketing y generación de clientes para empresas de HVAC: Google Ads, Anuncios de Servicios Locales, anuncios en Meta, SEO, sitios web, Perfil de Empresa de Google y sistemas de seguimiento. Con base en Clayton, Carolina del Norte, trabajando con empresas de HVAC en Carolina del Norte y en todo el país.';
+const ES_REVIEW_NOTE = 'NEEDS FLUENT SPANISH REVIEW BEFORE LAUNCH. Drafted by Ford (Onstra web agent). Least certain phrases are listed in plans/spanish-review-notes.md.';
+
+export function render(p) {
+  const es = p.lang === 'es';
+  const url = `${SITE.origin}${p.path}`;
+  const title = p.title;
+  const graph = [es ? { ...ORG, description: ES_ORG_DESC } : ORG, { '@type': 'WebSite', '@id': `${SITE.origin}/#website`, url: `${SITE.origin}/`, name: 'Onstra', publisher: { '@id': `${SITE.origin}/#business` }, inLanguage: es ? 'es' : 'en-US' },
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description: p.desc, isPartOf: { '@id': `${SITE.origin}/#website` }, inLanguage: es ? 'es' : 'en-US' }];
+  if (p.crumbs) graph.push({ '@type': 'BreadcrumbList', itemListElement: [es ? ['Inicio', '/es/'] : ['Home', '/'], ...p.crumbs].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${SITE.origin}${u}` })) });
+  if (p.schema) graph.push(...p.schema);
+  const ld = p.noindex ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
+  const alt = p.es ? [['en', url], ['es', `${SITE.origin}${p.es}`], ['x-default', url]] : p.en ? [['en', `${SITE.origin}${p.en}`], ['es', url], ['x-default', `${SITE.origin}${p.en}`]] : null;
+  const hreflang = p.noindex ? '' : alt ? alt.map(([l, h]) => `<link rel="alternate" hreflang="${l}" href="${h}">`).join('') : `<link rel="alternate" hreflang="en-US" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">`;
+  const switchHref = es ? (p.en || '/') : (p.es || '/es/');
+  const langLink = es ? `<a class="lang-link" href="${switchHref}" hreflang="en" lang="en">English</a>` : `<a class="lang-link" href="${switchHref}" hreflang="es" lang="es">Español</a>`;
+  const langItem = es ? `<a class="lang-item" href="${switchHref}" hreflang="en" lang="en">English</a>` : `<a class="lang-item" href="${switchHref}" hreflang="es" lang="es">Español</a>`;
+  const navLinks = (es ? NAV_ES : NAV).map(([h, l]) => `<a href="${h}"${p.path === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  const crumbsHtml = p.crumbs ? `<nav class="crumbs" aria-label="${es ? 'Ruta de navegación' : 'Breadcrumb'}"><a href="${es ? '/es/' : '/'}">${es ? 'Inicio' : 'Home'}</a> / ${p.crumbs.map(([n, u], i) => i === p.crumbs.length - 1 ? `<span aria-current="page">${n}</span>` : `<a href="${u}">${n}</a>`).join(' / ')}</nav>` : '';
+  const body = p.body.replace('{{crumbs}}', crumbsHtml);
+  return `<!DOCTYPE html>${es ? `\n<!-- ${ES_REVIEW_NOTE} -->` : ''}
+<html lang="${es ? 'es' : 'en-US'}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${gtmHead()}
+<title>${title}</title>
+<meta name="description" content="${p.desc}">
+${p.noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canonical" href="${url}">\n<meta name="robots" content="index, follow">`}
+${hreflang}
+<meta name="theme-color" content="#0A0A0A">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+${p.preload || ''}
+<link rel="icon" type="image/svg+xml" href="/assets/onstra-asterisk.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onstra">
+<meta property="og:title" content="${p.ogTitle || title}">
+<meta property="og:description" content="${p.desc}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE.origin}${SITE.ogImage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${es ? 'Onstra: más trabajos agendados para empresas de HVAC' : 'Onstra: more booked jobs for HVAC companies'}">
+<meta property="og:locale" content="${es ? 'es_US' : 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${p.ogTitle || title}">
+<meta name="twitter:description" content="${p.desc}">
+<meta name="twitter:image" content="${SITE.origin}${SITE.ogImage}">
+${ld}
+<style>${css}</style>
+</head>
+<body>
+${gtmNoscript()}
+${es ? '<a class="skip" href="#main">Saltar al contenido</a>' : '<a class="skip" href="#main">Skip to content</a>'}
+<header class="site-header"><div class="wrap">
+<a class="brand" href="${es ? '/es/' : '/'}" aria-label="${es ? 'Inicio de Onstra' : 'Onstra home'}">${logoNoAria}</a>
+<nav class="nav" aria-label="${es ? 'Principal' : 'Main'}">${navLinks}</nav>
+${langLink}
+<a class="btn btn-solid btn-sm head-cta" href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>${es ? 'Reservar llamada gratis' : 'Book a free call'}</a>
+<details class="menu"><summary><span class="bars" aria-hidden="true"></span>${es ? 'Menú' : 'Menu'}</summary>
+<nav class="menu-panel" aria-label="${es ? 'Móvil' : 'Mobile'}">${navLinks}${es ? '' : '<a href="/areas/">Areas we serve</a><a href="/hvac-marketing/">HVAC marketing</a>'}${langItem}<a class="btn btn-solid" href="tel:${SITE.phoneE164}">${es ? 'Llamar' : 'Call'} ${SITE.phoneDisplay}</a></nav></details>
+</div></header>
+<main id="main">
+${body}
+</main>
+${es ? footerEs() : footerEn(p, langLink)}
+<div class="mbar">${es ? tel('Llamar ahora', 'btn btn-ghost') + book('Reservar llamada', 'btn btn-solid') : tel('Call now', 'btn btn-ghost') + book('Book a call', 'btn btn-solid')}</div>
 ${trackingScript()}
 </body>
 </html>

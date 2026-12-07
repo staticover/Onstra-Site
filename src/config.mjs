@@ -17,5 +17,5 @@ export const SITE = {
   //   /es/marketing-hvac/  Spanish HVAC landing page
   // When a page gets a Spanish twin, set its `es` field in pages.mjs; hreflang tags and the
   // hidden language switch in the footer turn on automatically for that page.
-  spanishEnabled: false,
+  spanishEnabled: true, // Spanish pages live at /es/ (see src/pages-es.mjs)
 };

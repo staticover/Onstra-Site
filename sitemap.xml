@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.onstramarketing.com/</loc><lastmod>2026-12-07</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://www.onstramarketing.com/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.onstramarketing.com/"/><xhtml:link rel="alternate" hreflang="es" href="https://www.onstramarketing.com/es/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.onstramarketing.com/"/><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.onstramarketing.com/services/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.onstramarketing.com/packages/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.onstramarketing.com/how-it-works/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.onstramarketing.com/about/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.onstramarketing.com/contact/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.onstramarketing.com/hvac-marketing/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.onstramarketing.com/hvac-marketing/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.onstramarketing.com/hvac-marketing/"/><xhtml:link rel="alternate" hreflang="es" href="https://www.onstramarketing.com/es/marketing-hvac/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.onstramarketing.com/hvac-marketing/"/><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.onstramarketing.com/hvac-marketing-north-carolina/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.onstramarketing.com/hvac-marketing-clayton-nc/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.onstramarketing.com/hvac-marketing-raleigh-nc/</loc><lastmod>2026-12-07</lastmod></url>
@@ -18,4 +18,6 @@
   <url><loc>https://www.onstramarketing.com/hvac-marketing-greenville-nc/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.onstramarketing.com/areas/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://www.onstramarketing.com/privacy/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.onstramarketing.com/es/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.onstramarketing.com/"/><xhtml:link rel="alternate" hreflang="es" href="https://www.onstramarketing.com/es/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.onstramarketing.com/"/><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.onstramarketing.com/es/marketing-hvac/</loc><xhtml:link rel="alternate" hreflang="en" href="https://www.onstramarketing.com/hvac-marketing/"/><xhtml:link rel="alternate" hreflang="es" href="https://www.onstramarketing.com/es/marketing-hvac/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.onstramarketing.com/hvac-marketing/"/><lastmod>2026-12-07</lastmod></url>
 </urlset>

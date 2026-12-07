@@ -217,3 +217,11 @@ tr:last-child td{border-bottom:0}
 .quotes blockquote{margin:0;font-size:1.02rem}
 .quotes figcaption{font-weight:700;color:var(--grey);font-size:.92rem;margin-top:auto}
 .counties{margin-top:10px}
+
+/* Language switch: small text link in the desktop header, one line in the mobile menu, and in the footer */
+.lang-link{display:none;font-weight:600;font-size:.9rem;color:var(--grey);text-decoration:none;padding:8px 6px;border-radius:8px}
+.lang-link:hover{background:var(--soft)}
+@media (min-width:1040px){.lang-link{display:inline-block}}
+.menu-panel .lang-item{font-size:.92rem;color:var(--grey)}
+.lang-switch a{font-weight:600}
+.quotes .tr{font-size:.9rem;color:var(--grey);margin:0}

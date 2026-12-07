@@ -40,10 +40,11 @@ Hidden fields `form_location` and `page` say which form and page sent it.
 ## Results page
 Removed for now. When results are ready, add a page object in src/pages-b.mjs, add it to tools/build.mjs and NAV in src/layout.mjs.
 
-## Spanish (later phase)
-Reserved paths: /es/ (home) and /es/marketing-hvac/ (HVAC landing). Written by a fluent speaker.
-Set `es` on the matching page objects and `spanishEnabled: true` in `src/config.mjs`; hreflang tags and the footer language switch then render.
-
+## Spanish
+Live paths: /es/ (home), /es/marketing-hvac/ (HVAC landing), /es/gracias/ (thanks, noindex). Source: `src/pages-es.mjs`; Spanish header, footer, sticky bar, form, and reviews block live in `src/layout.mjs`.
+Needs a fluent review before launch: each Spanish page has an HTML comment at the top (no visible banner). The phrases to check are in plans/spanish-review-notes.md (kept outside the repo).
+The English home and /hvac-marketing/ have `es` set, and the Spanish pages have `en` set, so hreflang (en, es, x-default), the sitemap alternates, and the language switch use them. Other English pages show a footer Español link to /es/.
+The Spanish form is the same Netlify form `hvac-lead` with the same field names, action /es/gracias/. `form_location` starts with `es_`.
 
 ## Google reviews
 Verified December 7, 2026 from the public Maps listing:
