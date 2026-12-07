@@ -1,6 +1,6 @@
 // Spanish pages (US Spanish, usted form). Drafted for a fluent review before launch, see plans/spanish-review-notes.md.
 import { SITE } from './config.mjs';
-import { leadFormEs, faq, faqSchema, icon, tel, book, reviewsBlockEs } from './layout.mjs';
+import { leadFormEs, faq, faqSchema, icon, tel, book, reviewsBlockEs, ES_TRUST } from './layout.mjs';
 
 const photoEs = (w, h, sizes) => `<picture><source type="image/avif" srcset="/assets/img/christopher-nieves-320.avif 320w, /assets/img/christopher-nieves-640.avif 640w" sizes="${sizes}"><source type="image/webp" srcset="/assets/img/christopher-nieves-320.webp 320w, /assets/img/christopher-nieves-640.webp 640w" sizes="${sizes}"><img src="/assets/img/christopher-nieves-640.webp" width="${w}" height="${h}" alt="Christopher Nieves, fundador de Onstra" loading="lazy" decoding="async"></picture>`;
 const smallPhotoEs = `<picture><source type="image/avif" srcset="/assets/img/christopher-nieves-160.avif"><img src="/assets/img/christopher-nieves-160.webp" width="80" height="84" alt="Christopher Nieves, fundador de Onstra" loading="lazy" decoding="async"></picture>`;
@@ -47,6 +47,7 @@ export const homeEs = {
 <h1 id="hero-h">Más trabajos agendados para su negocio de HVAC. <span class="hl">Con garantía en sus primeros 30 días.</span></h1>
 <p class="lead">Le ayudamos a conseguir más clientes para su negocio de aire acondicionado y calefacción con publicidad en Google, anuncios y seguimiento a su propia lista de clientes. Somos un socio de crecimiento, no gurús que le hablan de "escalar su marca".</p>
 <div class="btn-row">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llamar al ' + SITE.phoneDisplay)}</div>
+<p class="es-line">${ES_TRUST}</p>
 <ul class="facts"><li>Una tarifa mensual fija, nunca un porcentaje de la inversión en anuncios</li><li>Usted es dueño de sus cuentas de anuncios</li><li>Seguimiento de llamadas incluido</li><li>Anuncios activos en 5 a 7 días hábiles</li></ul></div>
 ${leadFormEs({ location: 'es_home_hero', page: '/es/' })}
 </div></section>
@@ -58,17 +59,17 @@ ${leadFormEs({ location: 'es_home_hero', page: '/es/' })}
 <div class="grid g3">
 <div class="card accent">${icon('search')}<h3>Google</h3><p>Aparezca cuando los dueños de casa busquen reparación de aire acondicionado, reparación de calefacción o un sistema nuevo. Eso incluye su Perfil de Empresa de Google, los Anuncios de Servicios Locales y el SEO para los pueblos donde usted trabaja.</p></div>
 <div class="card accent">${icon('chart')}<h3>Anuncios</h3><p>Publicidad en Google y anuncios en Meta (Facebook e Instagram) dirigidos a los trabajos que usted más quiere: reparaciones, emergencias y cambios de sistema, en las ciudades donde quiere trabajar.</p></div>
-<div class="card warm">${icon('chat')}<h3>Su propia lista de clientes</h3><p>Los clientes que ya atendió son los trabajos más baratos que va a conseguir. Los recordatorios de temporada, las solicitudes de reseñas y el seguimiento de cotizaciones los hacen volver.</p></div>
+<div class="card warm">${icon('chat')}<h3>Su propia lista de clientes</h3><p>Los clientes que ya atendió son los trabajos más baratos que va a conseguir. Los recordatorios de temporada, las solicitudes de reseñas y el seguimiento de estimados los hacen volver.</p></div>
 </div></div></section>
 
 <section class="bg-grey" aria-labelledby="leak-h"><div class="wrap split">
 <div><span class="eyebrow">Lo que muchas agencias dejan de lado</span>
 <h2 id="leak-h">De nada sirven más llamadas si el seguimiento se pierde.</h2>
-<p class="lead">Muchos negocios de HVAC pagan por llamadas y luego las pierden cuando termina de sonar el teléfono. Una llamada perdida en una tarde ocupada. Una cotización a la que nadie volvió a llamar. Un cliente de hace tres veranos que ya no se acuerda de su nombre.</p>
+<p class="lead">Muchos negocios de HVAC pagan por llamadas y luego las pierden cuando termina de sonar el teléfono. Una llamada perdida en una tarde ocupada. Un estimado al que nadie volvió a llamar. Un cliente de hace tres veranos que ya no se acuerda de su nombre.</p>
 <p>Configuramos un seguimiento sencillo que trabaja en segundo plano, para que más del trabajo por el que ya pagó termine en su agenda.</p></div>
 <div class="grid g2" style="margin-top:0">
 <div class="card">${icon('phone')}<h3>Mensaje de texto a llamadas perdidas</h3><p>Cuando usted no puede contestar, quien llamó recibe de inmediato un texto de su negocio y lo espera a usted en lugar de llamar a la competencia.</p></div>
-<div class="card">${icon('clock')}<h3>Seguimiento de cotizaciones</h3><p>Las cotizaciones abiertas reciben un seguimiento amable por texto y por correo electrónico, para que la cotización de un cambio de sistema no se quede en silencio.</p></div>
+<div class="card">${icon('clock')}<h3>Seguimiento de estimados</h3><p>Los estimados abiertos reciben un seguimiento amable por texto y por correo electrónico, para que el estimado de un cambio de sistema no se quede en silencio.</p></div>
 <div class="card">${icon('star')}<h3>Solicitudes de reseñas</h3><p>Cuando termina un trabajo, el cliente recibe un enlace sencillo para dejar una reseña en Google. Más reseñas honestas le ayudan a ganar la próxima llamada.</p></div>
 <div class="card">${icon('cal')}<h3>Recordatorios de temporada</h3><p>Sus clientes anteriores saben de usted antes del verano y del invierno para el mantenimiento, y las semanas lentas se llenan con gente que ya confía en usted.</p></div>
 </div></div></section>
@@ -130,13 +131,14 @@ ${reviewsBlockEs()}
 <div><span class="eyebrow">Para empezar</span><h2 id="cta-h">Veamos qué hace falta para llenar su agenda.</h2>
 <p class="lead">Cuéntenos un poco de su empresa. Le respondemos con un análisis honesto de su mercado: qué buscan los dueños de casa, qué haría falta y si le conviene ahora.</p>
 <ul class="facts"><li>Sin contratos a largo plazo (mínimo de 3 meses)</li><li>Llamada gratis de 15 minutos</li><li>Anuncios activos en 5 a 7 días hábiles</li><li>Seguimiento de llamadas incluido</li></ul>
-<div class="btn-row">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llamar al ' + SITE.phoneDisplay)}</div></div>
+<div class="btn-row">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llamar al ' + SITE.phoneDisplay)}</div>
+<p class="es-line">${ES_TRUST}</p></div>
 ${leadFormEs({ location: 'es_home_bottom', page: '/es/', heading: 'Envíenos unos datos' })}
 </div></section>`,
 };
 
 const lpFaq = [
-  ['¿Qué incluye la auditoría gratis?', 'Revisamos su Perfil de Empresa de Google, su sitio web, los anuncios que tenga ahora y cómo se les da seguimiento a las llamadas perdidas y a las cotizaciones abiertas. Usted recibe una lista corta y en lenguaje sencillo de lo que arreglaríamos primero, contrate o no con nosotros.'],
+  ['¿Qué incluye la auditoría gratis?', 'Revisamos su Perfil de Empresa de Google, su sitio web, los anuncios que tenga ahora y cómo se les da seguimiento a las llamadas perdidas y a los estimados abiertos. Usted recibe una lista corta y en lenguaje sencillo de lo que arreglaríamos primero, contrate o no con nosotros.'],
   ['¿Cuánto cuesta?', COST],
   ['¿Tienen reseñas o casos de estudio que pueda leer?', 'Sí, tenemos reseñas de 5 estrellas en Google. Nuestro Perfil de Empresa de Google muestra una calificación de 5.0 con 5 reseñas, y usted las puede leer ahí. Todavía no tenemos casos de estudio públicos con números concretos, y los compartiremos cuando los tengamos.'],
   ['¿Tengo que firmar un contrato largo?', CONTRACT],
@@ -152,16 +154,17 @@ export const landingEs = {
   body: `<section class="hero" aria-labelledby="lp-h"><div class="wrap hero-grid">
 <div>{{crumbs}}<span class="eyebrow">Para dueños de negocios de HVAC</span>
 <h1 id="lp-h">Marketing para HVAC que agenda trabajos, <span class="hl">no solo clics.</span></h1>
-<p class="lead">Publicidad en Google para contratistas de aire acondicionado y calefacción. Reserve una llamada gratis de 15 minutos y reciba una auditoría gratis de sus anuncios y de su seguimiento. Le mostramos dónde se están escapando las llamadas y las cotizaciones, y qué haríamos al respecto.</p>
+<p class="lead">Publicidad en Google para contratistas de aire acondicionado y calefacción. Reserve una llamada gratis de 15 minutos y reciba una auditoría gratis de sus anuncios y de su seguimiento. Le mostramos dónde se están escapando las llamadas y los estimados, y qué haríamos al respecto.</p>
 <ul class="facts"><li>Al menos un trabajo agendado en 30 días, o el segundo mes de administración es gratis</li><li>Usted es dueño de sus cuentas de anuncios</li><li>Seguimiento de llamadas incluido</li><li>Activo en 5 a 7 días hábiles</li></ul>
-<div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llamar al ' + SITE.phoneDisplay)}</div></div>
+<div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llamar al ' + SITE.phoneDisplay)}</div>
+<p class="es-line">${ES_TRUST}</p></div>
 ${leadFormEs({ location: 'es_lp_hero', page: '/es/marketing-hvac/', heading: 'Reciba su auditoría gratis', sub: 'Toma cerca de un minuto. Revisamos sus anuncios, su perfil de Google y su seguimiento, y le llamamos con lo que encontramos.' })}
 </div></section>
 
 <section aria-labelledby="au-h"><div class="wrap split">
 <div><span class="eyebrow">La auditoría gratis</span><h2 id="au-h">Qué revisamos, sin costo</h2>
 <p class="lead">Usted se queda con los resultados, trabaje con nosotros o no.</p></div>
-<ul class="check"><li><strong>Sus anuncios:</strong> en qué está gastando, qué búsquedas los activan y dónde se desperdicia dinero.</li><li><strong>Su Perfil de Empresa de Google:</strong> categorías, área de servicio, fotos y reseñas.</li><li><strong>Su sitio web:</strong> velocidad en el celular, llamar con un toque y si los visitantes pueden pedir una cotización en segundos.</li><li><strong>Su seguimiento:</strong> qué pasa con una llamada perdida, una cotización abierta y los clientes del año pasado.</li></ul>
+<ul class="check"><li><strong>Sus anuncios:</strong> en qué está gastando, qué búsquedas los activan y dónde se desperdicia dinero.</li><li><strong>Su Perfil de Empresa de Google:</strong> categorías, área de servicio, fotos y reseñas.</li><li><strong>Su sitio web:</strong> velocidad en el celular, llamar con un toque y si los visitantes pueden pedir un estimado en segundos.</li><li><strong>Su seguimiento:</strong> qué pasa con una llamada perdida, un estimado abierto y los clientes del año pasado.</li></ul>
 </div></section>
 
 <section class="bg-grey" aria-labelledby="ga-h"><div class="wrap split">
@@ -187,7 +190,7 @@ ${leadFormEs({ location: 'es_lp_hero', page: '/es/marketing-hvac/', heading: 'Re
 <p class="lead">Dos cosas hacen la diferencia: que lo encuentren cuando buscan, y que no se pierda el trabajo después de la llamada.</p>
 <div class="grid g2">
 <div class="card"><h3>Que lo encuentren</h3><ul class="check"><li>Google Ads para reparaciones, emergencias y cambios de sistema</li><li>Anuncios de Servicios Locales en la parte de arriba de Google</li><li>Perfil de Empresa de Google y SEO local</li><li>Anuncios en Meta para mantenimientos y ofertas de temporada</li></ul></div>
-<div class="card"><h3>Que no se pierda el trabajo</h3><ul class="check"><li>Mensaje de texto a llamadas perdidas</li><li>Seguimiento de cotizaciones por texto y por correo electrónico</li><li>Solicitud de reseñas después de cada trabajo</li><li>Recordatorios de temporada a clientes anteriores</li></ul></div>
+<div class="card"><h3>Que no se pierda el trabajo</h3><ul class="check"><li>Mensaje de texto a llamadas perdidas</li><li>Seguimiento de estimados por texto y por correo electrónico</li><li>Solicitud de reseñas después de cada trabajo</li><li>Recordatorios de temporada a clientes anteriores</li></ul></div>
 </div></div></section>
 
 <section class="dark" aria-labelledby="hw-h"><div class="wrap"><span class="eyebrow">Cómo funciona</span><h2 id="hw-h">Cuatro pasos, sin sorpresas</h2>
@@ -213,7 +216,8 @@ ${faq(lpFaq)}</div></section>
 <section class="dark" aria-labelledby="lc-h"><div class="wrap hero-grid">
 <div><span class="eyebrow">Auditoría gratis</span><h2 id="lc-h">Descubra dónde se le están escapando las llamadas.</h2>
 <p class="lead">Quince minutos, sin presión. Si no somos la mejor opción, se lo decimos y lo orientamos hacia algo mejor.</p>
-<div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llamar al ' + SITE.phoneDisplay)}</div></div>
+<div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llamar al ' + SITE.phoneDisplay)}</div>
+<p class="es-line">${ES_TRUST}</p></div>
 ${leadFormEs({ location: 'es_lp_bottom', page: '/es/marketing-hvac/', heading: 'Envíe sus datos para una auditoría gratis', sub: 'Le llamamos con lo que encontramos.' })}
 </div></section>`,
 };

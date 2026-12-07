@@ -69,6 +69,7 @@ const ICONS = {
 };
 export const icon = (n) => `<div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg></div>`;
 
+export const ES_TRUST = 'Hablamos español: su llamada es en español.';
 let formCount = 0;
 export function leadForm({ location, page, heading = 'Get your free marketing plan', sub = 'Takes about a minute. We call you back with an honest look at your market.', h = 'h2' }) {
   const n = ++formCount;
@@ -119,6 +120,7 @@ export function leadFormEs({ location, page, heading = 'Reciba su plan de market
 <div class="full"><label for="${id('notes')}">¿Qué quiere más? <span style="font-weight:500">(opcional)</span></label><textarea id="${id('notes')}" name="notes" placeholder="Por ejemplo: más cambios de sistema, menos llamadas perdidas"></textarea></div>
 </div>
 <button class="btn btn-primary" type="submit">Quiero mi plan gratis</button>
+<p class="es-line">${ES_TRUST}</p>
 <p class="form-note">Usamos su información solo para comunicarnos con usted sobre su plan. Sin spam, y nunca vendemos sus datos. Vea nuestra <a href="/privacy/" lang="en">política de privacidad (en inglés)</a>.</p>
 </form>`;
 }
@@ -229,7 +231,7 @@ function footerEs() {
 }
 
 const ES_ORG_DESC = 'Marketing y generación de clientes para empresas de HVAC: Google Ads, Anuncios de Servicios Locales, anuncios en Meta, SEO, sitios web, Perfil de Empresa de Google y sistemas de seguimiento. Con base en Clayton, Carolina del Norte, trabajando con empresas de HVAC en Carolina del Norte y en todo el país.';
-const ES_REVIEW_NOTE = 'NEEDS FLUENT SPANISH REVIEW BEFORE LAUNCH. Drafted by Ford (Onstra web agent). Least certain phrases are listed in plans/spanish-review-notes.md.';
+const ES_REVIEW_NOTE = 'NEEDS FLUENT SPANISH REVIEW BEFORE LAUNCH. Reviewer: Christopher (native Spanish speaker). Partly reviewed Dec 7, 2026: estimados and dueños de casa approved. Still open: trabajos agendados, tarifa de administración, una empresa basada en la fe. Notes: plans/spanish-review-notes.md.';
 
 export function render(p) {
   const es = p.lang === 'es';
