@@ -1,0 +1,8 @@
+# Static site. Pages are prebuilt and committed (node tools/build.mjs), so Netlify has nothing to build.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

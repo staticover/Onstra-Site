@@ -1,0 +1,24 @@
+// Build: node tools/build.mjs  (no dependencies, output is committed so Netlify runs no build)
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { render } from '../src/layout.mjs';
+import { SITE } from '../src/config.mjs';
+import { home, services } from '../src/pages-a.mjs';
+import { packages, howItWorks, about, contact } from '../src/pages-b.mjs';
+import { landing, privacy, thanks, notFound } from '../src/pages-c.mjs';
+import { northCarolina, clayton, raleigh, charlotte, durham, greensboro, fayetteville, wilmington, greenville, areas } from '../src/pages-geo.mjs';
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const pages = [home, services, packages, howItWorks, about, contact, landing, northCarolina, clayton, raleigh, charlotte, durham, greensboro, fayetteville, wilmington, greenville, areas, privacy, thanks, notFound];
+const today = '2026-12-07';
+for (const p of pages) {
+  const file = p.file || join(p.path.replace(/^\//, ''), 'index.html');
+  const out = join(root, file);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, render(p));
+  console.log('built', file);
+}
+const urls = pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${SITE.origin}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /thanks/\nDisallow: /src/\nDisallow: /tools/\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
+console.log('built sitemap.xml robots.txt');

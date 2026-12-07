@@ -1,0 +1,11 @@
+# Old thank you page
+/thanks.html   /thanks/   301!
+# Build sources are not part of the public site
+/src/*         /404.html  404!
+/tools/*       /404.html  404!
+
+# Old region pages, folded into the statewide NC page
+/hvac-marketing-triangle-nc/   /hvac-marketing-north-carolina/   301!
+/hvac-marketing-triangle-nc    /hvac-marketing-north-carolina/   301!
+/hvac-marketing-eastern-nc/    /hvac-marketing-north-carolina/   301!
+/hvac-marketing-eastern-nc     /hvac-marketing-north-carolina/   301!
