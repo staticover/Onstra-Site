@@ -290,13 +290,13 @@ ${es ? '<a class="skip" href="#main">Saltar al contenido</a>' : '<a class="skip"
 ${langLink}
 <a class="btn btn-solid btn-sm head-cta" href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>${es ? 'Reservar llamada gratis' : 'Book a free call'}</a>
 <details class="menu"><summary><span class="bars" aria-hidden="true"></span>${es ? 'Menú' : 'Menu'}</summary>
-<nav class="menu-panel" aria-label="${es ? 'Móvil' : 'Mobile'}">${navLinks}${es ? '' : '<a href="/areas/">Areas we serve</a><a href="/hvac-marketing/">HVAC marketing</a>'}${langItem}<a class="btn btn-solid" href="tel:${SITE.phoneE164}">${es ? 'Llamar' : 'Call'} ${SITE.phoneDisplay}</a></nav></details>
+<nav class="menu-panel" aria-label="${es ? 'Móvil' : 'Mobile'}">${navLinks}${es ? '' : '<a href="/areas/">Areas we serve</a><a href="/hvac-marketing/">HVAC marketing</a>'}${langItem}<a class="btn btn-solid" href="tel:${SITE.phoneE164}">${es ? 'Llama' : 'Call'} ${SITE.phoneDisplay}</a></nav></details>
 </div></header>
 <main id="main">
 ${body}
 </main>
 ${es ? footerEs() : footerEn(p, langLink)}
-<div class="mbar">${es ? tel('Llamar ahora', 'btn btn-ghost') + book('Reservar llamada', 'btn btn-solid') : tel('Call now', 'btn btn-ghost') + book('Book a call', 'btn btn-solid')}</div>
+<div class="mbar">${es ? tel('Llama ahora', 'btn btn-ghost') + book('Reservar llamada', 'btn btn-solid') : tel('Call now', 'btn btn-ghost') + book('Book a call', 'btn btn-solid')}</div>
 ${trackingScript()}
 </body>
 </html>

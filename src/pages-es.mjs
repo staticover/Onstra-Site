@@ -46,7 +46,7 @@ export const homeEs = {
 <div><span class="eyebrow">Marketing para contratistas de HVAC en Carolina del Norte y todo el país</span>
 <h1 id="hero-h">Más trabajos agendados para su negocio de HVAC. <span class="hl">Con garantía en sus primeros 30 días.</span></h1>
 <p class="lead">Le ayudamos a conseguir más clientes para su negocio de aire acondicionado y calefacción con publicidad en Google, anuncios y seguimiento a su propia lista de clientes. Somos un socio de crecimiento, no gurús que le hablan de "escalar su marca".</p>
-<div class="btn-row">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llamar al ' + SITE.phoneDisplay)}</div>
+<div class="btn-row">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p>
 <ul class="facts"><li>Una tarifa mensual fija, nunca un porcentaje de la inversión en anuncios</li><li>Usted es dueño de sus cuentas de anuncios</li><li>Seguimiento de llamadas incluido</li><li>Anuncios activos en 5 a 7 días hábiles</li></ul></div>
 ${leadFormEs({ location: 'es_home_hero', page: '/es/' })}
@@ -131,7 +131,7 @@ ${reviewsBlockEs()}
 <div><span class="eyebrow">Para empezar</span><h2 id="cta-h">Veamos qué hace falta para llenar su agenda.</h2>
 <p class="lead">Cuéntenos un poco de su empresa. Le respondemos con un análisis honesto de su mercado: qué buscan los dueños de casa, qué haría falta y si le conviene ahora.</p>
 <ul class="facts"><li>Sin contratos a largo plazo (mínimo de 3 meses)</li><li>Llamada gratis de 15 minutos</li><li>Anuncios activos en 5 a 7 días hábiles</li><li>Seguimiento de llamadas incluido</li></ul>
-<div class="btn-row">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llamar al ' + SITE.phoneDisplay)}</div>
+<div class="btn-row">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p></div>
 ${leadFormEs({ location: 'es_home_bottom', page: '/es/', heading: 'Envíenos unos datos' })}
 </div></section>`,
@@ -156,7 +156,7 @@ export const landingEs = {
 <h1 id="lp-h">Marketing para HVAC que agenda trabajos, <span class="hl">no solo clics.</span></h1>
 <p class="lead">Publicidad en Google para contratistas de aire acondicionado y calefacción. Reserve una llamada gratis de 15 minutos y reciba una auditoría gratis de sus anuncios y de su seguimiento. Le mostramos dónde se están escapando las llamadas y los estimados, y qué haríamos al respecto.</p>
 <ul class="facts"><li>Al menos un trabajo agendado en 30 días, o el segundo mes de administración es gratis</li><li>Usted es dueño de sus cuentas de anuncios</li><li>Seguimiento de llamadas incluido</li><li>Activo en 5 a 7 días hábiles</li></ul>
-<div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llamar al ' + SITE.phoneDisplay)}</div>
+<div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p></div>
 ${leadFormEs({ location: 'es_lp_hero', page: '/es/marketing-hvac/', heading: 'Reciba su auditoría gratis', sub: 'Toma cerca de un minuto. Revisamos sus anuncios, su perfil de Google y su seguimiento, y le llamamos con lo que encontramos.' })}
 </div></section>
@@ -216,7 +216,7 @@ ${faq(lpFaq)}</div></section>
 <section class="dark" aria-labelledby="lc-h"><div class="wrap hero-grid">
 <div><span class="eyebrow">Auditoría gratis</span><h2 id="lc-h">Descubra dónde se le están escapando las llamadas.</h2>
 <p class="lead">Quince minutos, sin presión. Si no somos la mejor opción, se lo decimos y lo orientamos hacia algo mejor.</p>
-<div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llamar al ' + SITE.phoneDisplay)}</div>
+<div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p></div>
 ${leadFormEs({ location: 'es_lp_bottom', page: '/es/marketing-hvac/', heading: 'Envíe sus datos para una auditoría gratis', sub: 'Le llamamos con lo que encontramos.' })}
 </div></section>`,
@@ -229,6 +229,6 @@ export const thanksEs = {
   body: `<section class="page-hero"><div class="wrap center"><h1>Gracias, ya recibimos su información.</h1>
 <p class="lead">Christopher o alguien de nuestro equipo revisará su área de servicio y se comunicará pronto con un análisis honesto de lo que nuestro marketing podría hacer por usted.</p>
 <p class="lead">¿Prefiere hablar ya?</p>
-<div class="btn-row" style="justify-content:center">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llamar al ' + SITE.phoneDisplay)}</div></div></section>
+<div class="btn-row" style="justify-content:center">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llama al ' + SITE.phoneDisplay)}</div></div></section>
 <section><div class="wrap center"><p><a class="btn btn-ghost" href="/es/">Volver al inicio</a></p></div></section>`,
 };
