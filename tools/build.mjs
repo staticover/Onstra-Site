@@ -11,7 +11,7 @@ import { homeEs, landingEs, thanksEs } from '../src/pages-es.mjs';
 import { northCarolina, clayton, raleigh, charlotte, durham, greensboro, fayetteville, wilmington, greenville, areas } from '../src/pages-geo.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pages = [home, services, packages, howItWorks, about, contact, landing, northCarolina, clayton, raleigh, charlotte, durham, greensboro, fayetteville, wilmington, greenville, areas, privacy, thanks, notFound, homeEs, landingEs, thanksEs];
-const today = '2026-12-07';
+const today = '2026-12-10';
 for (const p of pages) {
   const file = p.file || join(p.path.replace(/^\//, ''), 'index.html');
   const out = join(root, file);

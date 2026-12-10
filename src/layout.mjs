@@ -5,7 +5,7 @@ const logo = readFileSync(new URL('./logo.svg', import.meta.url), 'utf8').trim()
 const logoNoAria = logo.replace('role="img" aria-label="Onstra"', 'aria-hidden="true"');
 
 export const NAV = [
-  ['/services/', 'Services'], ['/packages/', 'Packages'], ['/how-it-works/', 'How it works'],
+  ['/hvac-marketing-services-north-carolina/', 'Services'], ['/packages/', 'Packages'], ['/how-it-works/', 'How it works'],
   ['/about/', 'About'], ['/contact/', 'Contact'],
 ];
 
@@ -29,7 +29,7 @@ export function reviewsBlock() {
 </div>`;
 }
 
-export const NAV_ES = [['/es/', 'Inicio'], ['/es/marketing-hvac/', 'Marketing para HVAC']];
+export const NAV_ES = [['/es/', 'Inicio'], ['/es/anuncios-en-google-hvac-carolina-del-norte/', 'Marketing para HVAC']];
 // Same three Google reviews as the English block. Quotes stay in English (as written), with a labeled Spanish translation.
 export function reviewsBlockEs() {
   const u = GOOGLE_REVIEWS_URL;
@@ -196,7 +196,7 @@ function footerEn(p, _l) {
 <div><a class="brand" href="/" aria-label="Onstra home">${logoNoAria}</a>
 <p style="margin-top:12px">We get HVAC shops more booked jobs from Google, ads, and their own customer list. Based in Clayton, Johnston County, North Carolina, working with HVAC companies nationwide.</p>
 <p><a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
-<div><h2>Services</h2><ul><li><a href="/services/#google-ads">Google Ads</a></li><li><a href="/services/#local-services-ads">Local Services Ads</a></li><li><a href="/services/#meta-ads">Meta ads</a></li><li><a href="/services/#seo">SEO</a></li><li><a href="/services/#websites">Websites</a></li><li><a href="/services/#follow-up">Follow up system</a></li></ul></div>
+<div><h2>Services</h2><ul><li><a href="/hvac-marketing-services-north-carolina/#google-ads">Google Ads</a></li><li><a href="/hvac-marketing-services-north-carolina/#local-services-ads">Local Services Ads</a></li><li><a href="/hvac-marketing-services-north-carolina/#meta-ads">Meta ads</a></li><li><a href="/hvac-marketing-services-north-carolina/#seo">SEO</a></li><li><a href="/hvac-marketing-services-north-carolina/#websites">Websites</a></li><li><a href="/hvac-marketing-services-north-carolina/#follow-up">Follow up system</a></li></ul></div>
 <div><h2>Areas</h2><ul>
 <li><a href="/areas/">Areas we serve</a></li>
 <li><a href="/hvac-marketing-clayton-nc/">Clayton, NC</a></li>
@@ -222,7 +222,7 @@ function footerEs() {
 <div><a class="brand" href="/es/" aria-label="Inicio de Onstra">${logoNoAria}</a>
 <p style="margin-top:12px">Ayudamos a las empresas de HVAC a conseguir más trabajos agendados con Google, anuncios y su propia lista de clientes. Con base en Clayton, condado de Johnston, Carolina del Norte, trabajando con empresas de HVAC en todo el país.</p>
 <p><a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
-<div><h2>Páginas</h2><ul><li><a href="/es/">Inicio</a></li><li><a href="/es/marketing-hvac/">Marketing para HVAC</a></li><li><a href="/privacy/" lang="en">Política de privacidad (en inglés)</a></li></ul></div>
+<div><h2>Páginas</h2><ul><li><a href="/es/">Inicio</a></li><li><a href="/es/anuncios-en-google-hvac-carolina-del-norte/">Marketing para HVAC</a></li><li><a href="/privacy/" lang="en">Política de privacidad (en inglés)</a></li></ul></div>
 <div><h2>Sitio en inglés</h2><ul><li><a href="/" lang="en">Onstra in English</a></li><li><a href="/packages/" lang="en">Packages</a></li><li><a href="/areas/" lang="en">Areas we serve</a></li></ul></div>
 </div>
 <div class="foot-base"><span>&copy; ${SITE.year} Onstra. Todos los derechos reservados.</span>
@@ -272,7 +272,7 @@ ${p.preload || ''}
 <meta property="og:image" content="${SITE.origin}${SITE.ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${es ? 'Onstra: más trabajos agendados para empresas de HVAC' : 'Onstra: more booked jobs for HVAC companies'}">
+<meta property="og:image:alt" content="${p.ogAlt || (es ? 'Onstra: más trabajos agendados para empresas de HVAC' : 'Onstra: more booked jobs for HVAC companies')}">
 <meta property="og:locale" content="${es ? 'es_US' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${p.ogTitle || title}">
@@ -290,7 +290,7 @@ ${es ? '<a class="skip" href="#main">Saltar al contenido</a>' : '<a class="skip"
 ${langLink}
 <a class="btn btn-solid btn-sm head-cta" href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>${es ? 'Reservar llamada gratis' : 'Book a free call'}</a>
 <details class="menu"><summary><span class="bars" aria-hidden="true"></span>${es ? 'Menú' : 'Menu'}</summary>
-<nav class="menu-panel" aria-label="${es ? 'Móvil' : 'Mobile'}">${navLinks}${es ? '' : '<a href="/areas/">Areas we serve</a><a href="/hvac-marketing/">HVAC marketing</a>'}${langItem}<a class="btn btn-solid" href="tel:${SITE.phoneE164}">${es ? 'Llama' : 'Call'} ${SITE.phoneDisplay}</a></nav></details>
+<nav class="menu-panel" aria-label="${es ? 'Móvil' : 'Mobile'}">${navLinks}${es ? '' : '<a href="/areas/">Areas we serve</a><a href="/google-ads-for-hvac-companies-north-carolina/">HVAC marketing</a>'}${langItem}<a class="btn btn-solid" href="tel:${SITE.phoneE164}">${es ? 'Llama' : 'Call'} ${SITE.phoneDisplay}</a></nav></details>
 </div></header>
 <main id="main">
 ${body}

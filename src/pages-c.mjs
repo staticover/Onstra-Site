@@ -11,16 +11,16 @@ const lpFaq = [
   ['Do you only work in North Carolina?', 'No. We are based in Clayton, in Johnston County, and we work with HVAC companies across North Carolina and nationwide. If you are close by we can meet in person. Everywhere else we work by phone and video.'],
 ];
 export const landing = {
-  path: '/hvac-marketing/', es: '/es/marketing-hvac/', title: 'HVAC Marketing That Books Jobs | Free Audit | Onstra',
+  path: '/google-ads-for-hvac-companies-north-carolina/', es: '/es/anuncios-en-google-hvac-carolina-del-norte/', title: 'Google Ads for HVAC Companies in North Carolina | Free Audit | Onstra',
   desc: 'HVAC marketing built around booked jobs: Google Ads, Local Services Ads, SEO, and follow up. Free 15 minute call and free audit. 30 day guarantee.',
-  crumbs: [['HVAC marketing', '/hvac-marketing/']], schema: [faqSchema(lpFaq), { '@type': 'Service', name: 'HVAC marketing', serviceType: 'HVAC marketing', provider: { '@id': `${SITE.origin}/#business` }, areaServed: [{ '@type': 'State', name: 'North Carolina' }, { '@type': 'Country', name: 'United States' }] }],
+  crumbs: [['HVAC marketing', '/google-ads-for-hvac-companies-north-carolina/']], schema: [faqSchema(lpFaq), { '@type': 'Service', name: 'HVAC marketing', serviceType: 'HVAC marketing', provider: { '@id': `${SITE.origin}/#business` }, areaServed: [{ '@type': 'State', name: 'North Carolina' }, { '@type': 'Country', name: 'United States' }] }],
   body: `<section class="hero" aria-labelledby="lp-h"><div class="wrap hero-grid">
 <div>{{crumbs}}<span class="eyebrow">For HVAC owners</span>
-<h1 id="lp-h">HVAC marketing that books jobs, <span class="hl">not just clicks.</span></h1>
-<p class="lead">Get a free 15 minute call and a free audit of your ads and follow up. We show you where calls and estimates are slipping away, and what we would do about it.</p>
+<h1 id="lp-h">Google Ads for HVAC companies in North Carolina that book jobs, <span class="hl">not just clicks.</span></h1>
+<p class="lead">We manage Google Ads for HVAC companies in North Carolina and across the country. Get a free 15 minute call and a free audit of your ads and follow up. We show you where calls and estimates are slipping away, and what we would do about it.</p>
 <ul class="facts"><li>At least one booked job in 30 days, or month two management is free</li><li>You own your ad accounts</li><li>Call tracking included</li><li>Live in 5 to 7 business days</li></ul>
 <div class="btn-row">${book('Book my free audit call')}${tel()}</div></div>
-${leadForm({ location: 'lp_hero', page: '/hvac-marketing/', heading: 'Get your free audit', sub: 'Takes about a minute. We look at your ads, Google profile, and follow up, then call you with what we found.' })}
+${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-carolina/', heading: 'Get your free audit', sub: 'Takes about a minute. We look at your ads, Google profile, and follow up, then call you with what we found.' })}
 </div></section>
 
 <section aria-labelledby="au-h"><div class="wrap split">
@@ -42,12 +42,12 @@ ${leadForm({ location: 'lp_hero', page: '/hvac-marketing/', heading: 'Get your f
 </div></div></section>
 
 <section aria-labelledby="fx-h"><div class="wrap">
-<span class="eyebrow">What we fix</span><h2 id="fx-h">More calls in, fewer jobs lost</h2>
+<span class="eyebrow">What we fix</span><h2 id="fx-h">Google Ads for HVAC companies in North Carolina: more calls in, fewer jobs lost</h2>
 <div class="grid g2">
 <div class="card"><h3>Get found</h3><ul class="check"><li>Google Ads for repair, emergency, and replacement searches</li><li>Local Services Ads at the top of Google</li><li>Google Business Profile and local SEO</li><li>Meta ads for tune ups and seasonal offers</li></ul></div>
 <div class="card"><h3>Keep the work</h3><ul class="check"><li>Missed call text back</li><li>Estimate follow up by text and email</li><li>Review requests after every job</li><li>Seasonal reminders to past customers</li></ul></div>
 </div>
-<p style="margin-top:20px"><a class="btn btn-ghost" href="/services/">All services</a> <a class="btn btn-ghost" href="/packages/">Packages</a></p></div></section>
+<p style="margin-top:20px"><a class="btn btn-ghost" href="/hvac-marketing-services-north-carolina/">All services</a> <a class="btn btn-ghost" href="/packages/">Packages</a></p></div></section>
 
 <section class="dark" aria-labelledby="hw-h"><div class="wrap"><span class="eyebrow">How it works</span><h2 id="hw-h">Four steps, no surprises</h2>
 <ol class="steps four"><li><h3>Free call</h3><p>15 minutes on your towns, jobs, and budget.</p></li><li><h3>Free audit</h3><p>An honest look at your ads, profile, site, and follow up.</p></li><li><h3>Launch</h3><p>Accounts in your name, tracking set, live in 5 to 7 business days.</p></li><li><h3>Report</h3><p>Monthly: spend, calls, booked jobs, and next steps.</p></li></ol></div></section>
@@ -55,7 +55,7 @@ ${leadForm({ location: 'lp_hero', page: '/hvac-marketing/', heading: 'Get your f
 <section aria-labelledby="ck-h"><div class="wrap split">
 <div><span class="eyebrow">Checking us out?</span><h2 id="ck-h">Good. You should.</h2>
 <p class="lead">Before you hire anyone to spend your money, look them up. Here is where to start with us.</p>
-<div class="mini-founder">${smallPhoto}<div><strong>Christopher Nieves</strong><br>Founder and CEO. <a href="/about/">Read our story</a></div></div>
+<div class="mini-founder">${smallPhoto.replace('alt="Christopher Nieves, founder of Onstra"', 'alt="Christopher Nieves, founder of Onstra, which manages Google Ads for HVAC companies in North Carolina"')}<div><strong>Christopher Nieves</strong><br>Founder and CEO. <a href="/about/">Read our story</a></div></div>
 <p style="margin-top:18px"><a href="/about/">Read about us</a> or <a href="/how-it-works/">see exactly how we work</a>.</p></div>
 <div class="card accent"><h3>What you can hold us to</h3><ul class="check"><li>A written guarantee: at least one booked job in 30 days, or month two management is free</li><li>Ad accounts and call tracking numbers in your name</li><li>A monthly report with spend, calls, missed calls, and booked jobs</li><li>No long term contracts beyond a 3 month minimum. You give 1 month (30 days) notice before you cancel</li><li>Someone you can call: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
 </div></section>
@@ -73,7 +73,7 @@ ${faq(lpFaq)}</div></section>
 <div><span class="eyebrow">Free audit</span><h2 id="lc-h">Find out where your calls are slipping away.</h2>
 <p class="lead">Fifteen minutes, no pressure. If we are not a fit, we will tell you and point you in a better direction.</p>
 <div class="btn-row">${book('Book my free audit call')}${tel()}</div></div>
-${leadForm({ location: 'lp_bottom', page: '/hvac-marketing/', heading: 'Send your details for a free audit', sub: 'We call you back with what we found.' })}
+${leadForm({ location: 'lp_bottom', page: '/google-ads-for-hvac-companies-north-carolina/', heading: 'Send your details for a free audit', sub: 'We call you back with what we found.' })}
 </div></section>`,
 };
 
@@ -107,5 +107,5 @@ export const notFound = {
   desc: 'This page could not be found.',
   body: `<section class="page-hero"><div class="wrap center"><span class="eyebrow">404</span><h1>We could not find that page.</h1>
 <p class="lead">It may have moved. Here are the most useful places to go next.</p>
-<div class="btn-row" style="justify-content:center"><a class="btn btn-solid" href="/">Homepage</a><a class="btn btn-ghost" href="/services/">Services</a><a class="btn btn-ghost" href="/contact/">Contact</a></div></div></section>`,
+<div class="btn-row" style="justify-content:center"><a class="btn btn-solid" href="/">Homepage</a><a class="btn btn-ghost" href="/hvac-marketing-services-north-carolina/">Services</a><a class="btn btn-ghost" href="/contact/">Contact</a></div></div></section>`,
 };

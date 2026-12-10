@@ -12,6 +12,7 @@ const link = (href, label) => `<a class="more" href="${href}">${label}</a>`;
 export const northCarolina = {
   path: '/hvac-marketing-north-carolina/',
   title: 'HVAC Marketing for North Carolina Contractors | Onstra',
+  ogAlt: 'Onstra: HVAC marketing for North Carolina contractors',
   desc: 'HVAC marketing for North Carolina contractors. We are based in Clayton and plan Google Ads, Local Services Ads, SEO, and follow up for shops across the state.',
   crumbs: [['Areas we serve', '/areas/'], ['North Carolina', '/hvac-marketing-north-carolina/']],
   schema: [faqSchema([
@@ -21,7 +22,7 @@ export const northCarolina = {
   ]), { '@type': 'Service', name: 'HVAC marketing in North Carolina', serviceType: 'HVAC marketing', provider: { '@id': `${SITE.origin}/#business` }, areaServed: [{ '@type': 'State', name: 'North Carolina' }, { '@type': 'AdministrativeArea', name: 'Johnston County, NC' }, { '@type': 'City', name: 'Clayton, NC' }] }],
   body: `<section class="page-hero"><div class="wrap">{{crumbs}}<span class="eyebrow">North Carolina</span>
 <h1>HVAC marketing for North Carolina contractors.</h1>
-<p class="lead">North Carolina is not one HVAC market. The coast, the Piedmont, and the mountains have different weather, different housing, and different levels of competition. We are based in Clayton, and we plan your ads, Google profile, and follow up around the towns you serve.</p>
+<p class="lead">HVAC marketing for North Carolina contractors starts with one fact: North Carolina is not one HVAC market. The coast, the Piedmont, and the mountains have different weather, different housing, and different levels of competition. We are based in Clayton, and we plan your ads, Google profile, and follow up around the towns you serve.</p>
 <div class="btn-row">${book()}${tel()}</div></div></section>
 
 <section aria-labelledby="cl-h"><div class="wrap split">
@@ -44,7 +45,7 @@ export const northCarolina = {
 </div></div></section>
 
 <section aria-labelledby="cov-h"><div class="wrap">
-<span class="eyebrow">Coverage</span><h2 id="cov-h">North Carolina, by area of the state.</h2>
+<span class="eyebrow">Coverage</span><h2 id="cov-h">HVAC marketing for North Carolina contractors, by area of the state.</h2>
 <p class="lead">This is a planning map, not a promise that we already run ads in every town. Your plan is built around the towns you want to drive to.</p>
 
 <h3>Our home base</h3>
@@ -91,7 +92,8 @@ ${band({ title: 'Running an HVAC shop in North Carolina?', text: 'Book a free 15
 const claytonTowns = ['Clayton', 'Smithfield', 'Selma', 'Benson', 'Four Oaks', 'Kenly', 'Princeton', 'Pine Level', 'Archer Lodge', "Wilson's Mills", 'Cleveland', 'Garner'];
 export const clayton = {
   path: '/hvac-marketing-clayton-nc/',
-  title: 'HVAC Marketing in Clayton and Johnston County, NC | Onstra',
+  title: 'HVAC Marketing in Clayton, NC | Onstra',
+  ogAlt: 'Onstra: HVAC marketing in Clayton, NC',
   desc: 'HVAC marketing for Clayton, Smithfield, Selma, Benson, and the rest of Johnston County. We are based here, know the market, and can meet in person.',
   crumbs: [['Areas we serve', '/areas/'], ['Clayton, NC', '/hvac-marketing-clayton-nc/']],
   schema: [faqSchema([
@@ -100,8 +102,8 @@ export const clayton = {
     ['Can you help a shop that also runs into Garner or southeast Raleigh?', 'Yes, if those are towns you actually want to drive to. A lot of Johnston County shops pull some work toward the Wake County line, and we plan for that on purpose instead of treating it as an afterthought.'],
   ]), { '@type': 'Service', name: 'HVAC marketing in Clayton and Johnston County, NC', serviceType: 'HVAC marketing', provider: { '@id': `${SITE.origin}/#business` }, areaServed: served(claytonTowns, ['Johnston', 'Wake']) }],
   body: `<section class="page-hero"><div class="wrap">{{crumbs}}<span class="eyebrow">Clayton and Johnston County</span>
-<h1>HVAC marketing in Clayton and Johnston County.</h1>
-<p class="lead">This is home for us. We are based in Clayton, NC, and we work with HVAC shops in Smithfield, Selma, Benson, and the rest of Johnston County. If you are close by, we can meet in person.</p>
+<h1>HVAC marketing in Clayton, NC and Johnston County.</h1>
+<p class="lead">This is home for us. We provide HVAC marketing in Clayton, NC, and we work with HVAC shops in Smithfield, Selma, Benson, and the rest of Johnston County. If you are close by, we can meet in person.</p>
 <div class="btn-row">${book()}${tel()}</div></div></section>
 
 <section aria-labelledby="hm-h"><div class="wrap split">
@@ -133,15 +135,15 @@ ${towns(claytonTowns)}
 </div></section>
 
 <section aria-labelledby="pl-h"><div class="wrap split">
-<div><span class="eyebrow">What we prioritize here</span><h2 id="pl-h">A local plan, not a generic metro plan.</h2></div>
+<div><span class="eyebrow">What we prioritize here</span><h2 id="pl-h">HVAC marketing in Clayton, NC: a local plan, not a generic metro plan.</h2></div>
 <ul class="check"><li>Google Business Profile cleanup so Clayton and Johnston County homeowners can find you and trust you</li><li>Local Services Ads for the towns you want, not a map that sends you across the whole Triangle</li><li>Google Ads split by repair, emergency, and replacement, limited to your drive time</li><li>Missed call text back and estimate follow up, because a lead in Clayton will not wait long</li><li>Review requests after every job, which matter in a county where people still ask their neighbors</li></ul>
 </div></section>
 ${band({ title: 'Running an HVAC shop in Clayton or Johnston County?', text: 'Book a free 15 minute call. If you are close by, we are happy to meet in person.' })}`,
 };
 
-function cityPage({ path, title, desc, crumb, h1, eyebrow, lead, schemaCities, schemaCounties, faqItems, bodyMain }) {
+function cityPage({ path, title, ogAlt, desc, crumb, h1, eyebrow, lead, schemaCities, schemaCounties, faqItems, bodyMain }) {
   return {
-    path, title, desc,
+    path, title, ogAlt, desc,
     crumbs: [['Areas we serve', '/areas/'], ['North Carolina', '/hvac-marketing-north-carolina/'], [crumb, path]],
     schema: [faqSchema(faqItems), { '@type': 'Service', name: title.replace(' | Onstra', ''), serviceType: 'HVAC marketing', provider: { '@id': `${SITE.origin}/#business` }, areaServed: served(schemaCities, schemaCounties) }],
     body: `<section class="page-hero"><div class="wrap">{{crumbs}}<span class="eyebrow">${eyebrow}</span>
@@ -156,9 +158,10 @@ ${band({ title: 'Running an HVAC shop in this market?', text: 'Book a free 15 mi
 export const raleigh = cityPage({
   path: '/hvac-marketing-raleigh-nc/',
   title: 'HVAC Marketing in Raleigh, NC | Onstra',
+  ogAlt: 'Onstra: HVAC marketing in Raleigh, NC',
   desc: 'HVAC marketing for Raleigh and Wake County. Google Ads, Local Services Ads, reviews, and follow up for a crowded Triangle market. Based in Clayton, NC.',
   crumb: 'Raleigh, NC', h1: 'HVAC marketing in Raleigh, NC.', eyebrow: 'Raleigh and Wake County',
-  lead: 'Raleigh is one of the most competitive HVAC markets in North Carolina. Homeowners often compare companies on their phone before they call, and a loose campaign wastes money fast. We plan tight targeting, strong reviews, and follow up that does not let a lead go cold.',
+  lead: 'We provide HVAC marketing in Raleigh, NC, one of the most competitive HVAC markets in North Carolina. Homeowners often compare companies on their phone before they call, and a loose campaign wastes money fast. We plan tight targeting, strong reviews, and follow up that does not let a lead go cold.',
   schemaCities: ['Raleigh', 'Cary', 'Apex', 'Holly Springs', 'Fuquay Varina', 'Garner', 'Knightdale', 'Wake Forest', 'Morrisville', 'Rolesville', 'Wendell', 'Zebulon'],
   schemaCounties: ['Wake'],
   faqItems: [
@@ -166,7 +169,7 @@ export const raleigh = cityPage({
     ['Should a Raleigh shop advertise across all of Wake County?', 'Usually not. Wake County is large, and traffic can turn a "nearby" lead into a long drive. We target the parts of Raleigh and the suburbs you actually want to work.'],
   ],
   bodyMain: `<section aria-labelledby="mk-h"><div class="wrap">
-<span class="eyebrow">The market</span><h2 id="mk-h">A crowded capital city, with suburbs that keep growing</h2>
+<span class="eyebrow">The market</span><h2 id="mk-h">HVAC marketing in Raleigh, NC: a crowded capital city, with suburbs that keep growing</h2>
 <p class="lead">Raleigh sits at the center of Wake County and the Triangle. Established companies and national brands bid on the same searches, so every wasted click hurts more here than it does in a smaller market. New neighborhoods in places like Apex, Holly Springs, Fuquay Varina, Knightdale, and Wake Forest also mean a steady stream of homeowners who do not have an HVAC company yet. They search Google and read reviews before they call.</p>
 <div class="grid g2">
 <div class="card accent">${icon('chart')}<h3>Competition and search costs</h3><p>We will not invent a cost per click for you. What we can say is qualitative and consistent: Raleigh search costs are among the highest in the state, and bidding on all of Wake County as one blob is a fast way to spend money on jobs you will not take. We split campaigns by job type and by town, and we cut waste quickly.</p></div>
@@ -188,9 +191,10 @@ ${towns(['Raleigh', 'Cary', 'Apex', 'Holly Springs', 'Fuquay Varina', 'Garner', 
 export const charlotte = cityPage({
   path: '/hvac-marketing-charlotte-nc/',
   title: 'HVAC Marketing in Charlotte, NC | Onstra',
+  ogAlt: 'Onstra: HVAC marketing in Charlotte, NC',
   desc: 'HVAC marketing for Charlotte and the surrounding towns. Tight Google Ads and Local Services Ads, reviews, and follow up in a competitive metro. Based in Clayton, NC.',
   crumb: 'Charlotte, NC', h1: 'HVAC marketing in Charlotte, NC.', eyebrow: 'Charlotte and Mecklenburg County',
-  lead: 'Charlotte is the largest city in North Carolina and one of the hardest HVAC markets to waste money in. Big brands and long standing local companies show up on the same searches. We keep your targeting tight, your profile strong, and your follow up fast.',
+  lead: 'We provide HVAC marketing in Charlotte, NC, the largest city in the state and one of the hardest HVAC markets to waste money in. Big brands and long standing local companies show up on the same searches. We keep your targeting tight, your profile strong, and your follow up fast.',
   schemaCities: ['Charlotte', 'Concord', 'Matthews', 'Mint Hill', 'Huntersville', 'Cornelius', 'Davidson', 'Monroe', 'Indian Trail', 'Gastonia', 'Belmont', 'Mooresville'],
   schemaCounties: ['Mecklenburg', 'Cabarrus', 'Union', 'Gaston'],
   faqItems: [
@@ -198,7 +202,7 @@ export const charlotte = cityPage({
     ['Can you cover the whole Charlotte metro with one campaign?', 'We would not recommend it. The metro sprawls into several counties. A lead in Gastonia or Concord is not the same as a lead in south Charlotte. We target the towns you want.'],
   ],
   bodyMain: `<section aria-labelledby="mk-h"><div class="wrap">
-<span class="eyebrow">The market</span><h2 id="mk-h">A big metro, with long drives if the map is sloppy</h2>
+<span class="eyebrow">The market</span><h2 id="mk-h">HVAC marketing in Charlotte, NC: a big metro, with long drives if the map is sloppy</h2>
 <p class="lead">Charlotte sits in Mecklenburg County and pulls work from Cabarrus, Union, Gaston, and Iredell. National brands and large local companies bid heavily here. Homeowners on the south side, the University area, or north toward Huntersville are not interchangeable, and a single wide radius will send you across town for jobs you may not want.</p>
 <div class="grid g2">
 <div class="card accent">${icon('chart')}<h3>A competitive auction for attention</h3><p>Search costs in Charlotte are high compared with most of the state. We will not invent a number. We will keep campaigns split by repair, emergency, and replacement, limited to the towns and sides of the city you serve, and we will cut search terms that attract job seekers or do it yourself traffic.</p></div>
@@ -220,9 +224,10 @@ ${towns(['Charlotte', 'Concord', 'Kannapolis', 'Matthews', 'Mint Hill', 'Hunters
 export const durham = cityPage({
   path: '/hvac-marketing-durham-nc/',
   title: 'HVAC Marketing in Durham, NC | Onstra',
+  ogAlt: 'Onstra: HVAC marketing in Durham, NC',
   desc: 'HVAC marketing for Durham, Chapel Hill, and nearby Triangle towns. Reviews, Local Services Ads, and follow up for a university and medical market. Based in Clayton, NC.',
   crumb: 'Durham, NC', h1: 'HVAC marketing in Durham, NC.', eyebrow: 'Durham and nearby Triangle towns',
-  lead: 'Durham is a research and medical city, with university and hospital communities alongside long time neighborhoods and new builds. Many homeowners here read carefully before they call. Your marketing has to hold up to that kind of inspection.',
+  lead: 'We provide HVAC marketing in Durham, NC, a research and medical city, with university and hospital communities alongside long time neighborhoods and new builds. Many homeowners here read carefully before they call. Your marketing has to hold up to that kind of inspection.',
   schemaCities: ['Durham', 'Chapel Hill', 'Hillsborough', 'Morrisville', 'Creedmoor'],
   schemaCounties: ['Durham', 'Orange'],
   faqItems: [
@@ -230,7 +235,7 @@ export const durham = cityPage({
     ['Do you also cover Chapel Hill?', 'If that is part of your service area, yes. Durham and Chapel Hill are close, and many shops serve both. We only add a town if you actually want the drive.'],
   ],
   bodyMain: `<section aria-labelledby="mk-h"><div class="wrap">
-<span class="eyebrow">The market</span><h2 id="mk-h">A university and medical market, not just another Triangle suburb</h2>
+<span class="eyebrow">The market</span><h2 id="mk-h">HVAC marketing in Durham, NC: a university and medical market, not just another Triangle suburb</h2>
 <p class="lead">Durham is home to Duke University and a large medical community, and Chapel Hill sits next door. That shapes the audience. Faculty, hospital staff, students' families, and people who moved here for work often research a company before they pick up the phone. Older neighborhoods and newer builds around the city also mean different kinds of systems and different kinds of jobs.</p>
 <div class="grid g2">
 <div class="card accent">${icon('screen')}<h3>People who read the listing first</h3><p>In a market like this, a complete Google Business Profile, recent reviews, and a clear website do more than look nice. They are often the reason you get the call instead of the next company. We will not pretend that ads alone cover for a weak listing.</p></div>
@@ -252,9 +257,10 @@ ${towns(['Durham', 'Chapel Hill', 'Hillsborough', 'Morrisville', 'Creedmoor', 'R
 export const greensboro = cityPage({
   path: '/hvac-marketing-greensboro-nc/',
   title: 'HVAC Marketing in Greensboro, NC | Onstra',
+  ogAlt: 'Onstra: HVAC marketing in Greensboro, NC',
   desc: 'HVAC marketing for Greensboro and the Triad, including High Point and Winston Salem. Google profile work, Local Services Ads, and follow up. Based in Clayton, NC.',
   crumb: 'Greensboro, NC', h1: 'HVAC marketing in Greensboro, NC.', eyebrow: 'Greensboro and the Triad',
-  lead: 'Greensboro sits at the center of the Triad, with High Point and Winston Salem close by. The market has real local competition, but it is usually less saturated than Charlotte or Raleigh. The shops that show up clearly, answer the phone, and follow up tend to win more than the ones that only spend more on ads.',
+  lead: 'We provide HVAC marketing in Greensboro, NC, which sits at the center of the Triad, with High Point and Winston Salem close by. The market has real local competition, but it is usually less saturated than Charlotte or Raleigh. The shops that show up clearly, answer the phone, and follow up tend to win more than the ones that only spend more on ads.',
   schemaCities: ['Greensboro', 'High Point', 'Winston Salem', 'Kernersville', 'Burlington', 'Summerfield', 'Jamestown'],
   schemaCounties: ['Guilford', 'Forsyth', 'Alamance'],
   faqItems: [
@@ -262,7 +268,7 @@ export const greensboro = cityPage({
     ['Should a Greensboro shop also advertise in Winston Salem or High Point?', 'Only if you want those drives. The three cities are close on a map and far enough in traffic that we treat them as a choice, not a default.'],
   ],
   bodyMain: `<section aria-labelledby="mk-h"><div class="wrap">
-<span class="eyebrow">The market</span><h2 id="mk-h">The Triad is its own market, not a smaller Charlotte</h2>
+<span class="eyebrow">The market</span><h2 id="mk-h">HVAC marketing in Greensboro, NC: the Triad is its own market, not a smaller Charlotte</h2>
 <p class="lead">Greensboro is the largest city in Guilford County and a hub for the Triad. High Point is next door, and Winston Salem is a short drive west. Established local companies already have their names out there. What is often weaker is the online side: thin websites, quiet Google profiles, and ads that cover too much ground. That is where a careful plan can help, without pretending the market is empty.</p>
 <div class="grid g2">
 <div class="card accent">${icon('search')}<h3>Room to stand out online</h3><p>Search is competitive here, but not always as crowded as Raleigh or Charlotte. A complete Google Business Profile, clear service pages, and honest reviews can move the needle sooner. We still keep paid ads tight, because a loose Triad radius can send you from Burlington to Winston Salem in the same afternoon.</p></div>
@@ -284,9 +290,10 @@ ${towns(['Greensboro', 'High Point', 'Winston Salem', 'Kernersville', 'Burlingto
 export const fayetteville = cityPage({
   path: '/hvac-marketing-fayetteville-nc/',
   title: 'HVAC Marketing in Fayetteville, NC | Onstra',
+  ogAlt: 'Onstra: HVAC marketing in Fayetteville, NC',
   desc: 'HVAC marketing for Fayetteville and Cumberland County, including shops that serve the Fort Liberty area. Google profile, Local Services Ads, and follow up. Based in Clayton, NC.',
   crumb: 'Fayetteville, NC', h1: 'HVAC marketing in Fayetteville, NC.', eyebrow: 'Fayetteville and Cumberland County',
-  lead: 'Fayetteville is shaped by Cumberland County and by the large military community at Fort Liberty, west of the city. Families move in and out through the year, and many of them need an HVAC company quickly. Being easy to find on Google, and fast to answer, matters here.',
+  lead: 'We provide HVAC marketing in Fayetteville, NC, a city shaped by Cumberland County and by the large military community at Fort Liberty, west of the city. Families move in and out through the year, and many of them need an HVAC company quickly. Being easy to find on Google, and fast to answer, matters here.',
   schemaCities: ['Fayetteville', 'Hope Mills', 'Spring Lake', 'Raeford', 'Eastover', 'Stedman'],
   schemaCounties: ['Cumberland', 'Hoke'],
   faqItems: [
@@ -294,7 +301,7 @@ export const fayetteville = cityPage({
     ['Do you advertise on the base?', 'No. We help your company show up on Google and in ads for the towns you serve, including areas near Fort Liberty when that is part of your service area. We do not sell on base advertising.'],
   ],
   bodyMain: `<section aria-labelledby="mk-h"><div class="wrap">
-<span class="eyebrow">The market</span><h2 id="mk-h">A city with a steady flow of new households</h2>
+<span class="eyebrow">The market</span><h2 id="mk-h">HVAC marketing in Fayetteville, NC: a city with a steady flow of new households</h2>
 <p class="lead">Fayetteville is the heart of Cumberland County. Fort Liberty sits just west of the city, and the surrounding towns include Hope Mills, Spring Lake, and Raeford in nearby Hoke County. Permanent residents and military families share the same search results. People who just arrived often do not have a trusted HVAC company yet, so they look on Google, read reviews, and call the shop that looks ready.</p>
 <div class="grid g2">
 <div class="card accent">${icon('pin')}<h3>The Fort Liberty area</h3><p>We are not a military contractor, and we will not claim work on the post. What is true is simpler: when families move to the area, they search for local service the same way everyone else does. A complete Google profile, clear service pages, and fast follow up help you be the company they find.</p></div>
@@ -316,9 +323,10 @@ ${towns(['Fayetteville', 'Hope Mills', 'Spring Lake', 'Raeford', 'Eastover', 'St
 export const wilmington = cityPage({
   path: '/hvac-marketing-wilmington-nc/',
   title: 'HVAC Marketing in Wilmington, NC | Onstra',
+  ogAlt: 'Onstra: HVAC marketing in Wilmington, NC',
   desc: 'HVAC marketing for Wilmington and the NC coast. Plans that account for humidity, salt air, and storm season, plus Google Ads, Local Services Ads, and follow up. Based in Clayton, NC.',
   crumb: 'Wilmington, NC', h1: 'HVAC marketing in Wilmington, NC.', eyebrow: 'Wilmington and the coast',
-  lead: 'Wilmington is a coastal market. Humidity, salt air, and hurricane season shape the work, and the calendar is not the same as Charlotte or the mountains. We plan your ads, Google profile, and follow up for a beach city and the towns around it, not for a generic metro.',
+  lead: 'We provide HVAC marketing in Wilmington, NC, a coastal market. Humidity, salt air, and hurricane season shape the work, and the calendar is not the same as Charlotte or the mountains. We plan your ads, Google profile, and follow up for a beach city and the towns around it, not for a generic metro.',
   schemaCities: ['Wilmington', 'Leland', 'Hampstead', 'Carolina Beach', 'Wrightsville Beach', 'Southport', 'Ogden'],
   schemaCounties: ['New Hanover', 'Brunswick', 'Pender'],
   faqItems: [
@@ -326,7 +334,7 @@ export const wilmington = cityPage({
     ['Do you serve the beach towns and Brunswick County too?', 'If those towns are in your service area, yes. Wrightsville Beach, Carolina Beach, Leland, Hampstead, and Southport are common additions. We only include the drives you want.'],
   ],
   bodyMain: `<section aria-labelledby="mk-h"><div class="wrap">
-<span class="eyebrow">The market</span><h2 id="mk-h">A port city, beach towns, and a long cooling season</h2>
+<span class="eyebrow">The market</span><h2 id="mk-h">HVAC marketing in Wilmington, NC: a port city, beach towns, and a long cooling season</h2>
 <p class="lead">Wilmington sits in New Hanover County, with Wrightsville Beach and Carolina Beach nearby, Leland just over the line in Brunswick County, and Hampstead in Pender County. Year round residents, new movers, and visitors all use Google when something breaks. A shop here is often covering a mix of in town jobs and coastal drives, and the marketing should respect that map.</p>
 <div class="grid g2">
 <div class="card accent">${icon('snow')}<h3>Humidity, salt air, and storm season</h3><p>Coastal humidity keeps air conditioning in demand for a long season. Salt air is hard on outdoor units, especially closer to the water, which can mean more service and earlier replacements. Hurricane season can bring outages and storm wear. If we help you follow up after a storm, it is with honest checkup offers to people you already serve, never scare tactics.</p></div>
@@ -348,9 +356,10 @@ ${towns(['Wilmington', 'Leland', 'Hampstead', 'Ogden', 'Myrtle Grove', 'Castle H
 export const greenville = cityPage({
   path: '/hvac-marketing-greenville-nc/',
   title: 'HVAC Marketing in Greenville, NC | Onstra',
+  ogAlt: 'Onstra: HVAC marketing in Greenville, NC',
   desc: 'HVAC marketing for Greenville and Pitt County, including the university and medical community. Google profile work, Local Services Ads, and follow up. Based in Clayton, NC.',
   crumb: 'Greenville, NC', h1: 'HVAC marketing in Greenville, NC.', eyebrow: 'Greenville and Pitt County',
-  lead: 'Greenville is the hub of Pitt County and a university and medical city, anchored by East Carolina University and a large health system. The market is smaller than the Triangle, and a shop that is easy to find, well reviewed, and quick to follow up can stand out.',
+  lead: 'We provide HVAC marketing in Greenville, NC, the hub of Pitt County and a university and medical city, anchored by East Carolina University and a large health system. The market is smaller than the Triangle, and a shop that is easy to find, well reviewed, and quick to follow up can stand out.',
   schemaCities: ['Greenville', 'Winterville', 'Ayden', 'Farmville', 'Grifton', 'Washington'],
   schemaCounties: ['Pitt', 'Beaufort'],
   faqItems: [
@@ -358,7 +367,7 @@ export const greenville = cityPage({
     ['Is Greenville big enough for paid ads?', 'Often yes, especially when we group nearby towns you already serve, like Winterville, Ayden, or Farmville. We will tell you if the search volume in your towns is too thin for the budget you have in mind.'],
   ],
   bodyMain: `<section aria-labelledby="mk-h"><div class="wrap">
-<span class="eyebrow">The market</span><h2 id="mk-h">A smaller metro with a university and medical core</h2>
+<span class="eyebrow">The market</span><h2 id="mk-h">HVAC marketing in Greenville, NC: a smaller metro with a university and medical core</h2>
 <p class="lead">Greenville is not Raleigh, and it should not be treated like it. East Carolina University and the medical community bring students, staff, and families into the city, alongside long time residents in Pitt County. Many of those households still search Google the same way a Triangle homeowner does, and they read reviews. Around the city, work often spreads to Winterville, Ayden, Farmville, and sometimes Washington or Kinston.</p>
 <div class="grid g2">
 <div class="card accent">${icon('screen')}<h3>A careful audience, on a smaller stage</h3><p>University and hospital communities tend to look a company up before they call. That makes your Google Business Profile, reviews, and a clear website especially useful. You do not need Charlotte level ad spend to look like the obvious choice in Greenville, but you do need the basics done well.</p></div>

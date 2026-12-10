@@ -146,19 +146,19 @@ const lpFaq = [
 ];
 
 export const landingEs = {
-  path: '/es/marketing-hvac/', lang: 'es', en: '/hvac-marketing/',
-  title: 'Marketing para HVAC con Anuncios en Google | Onstra',
+  path: '/es/anuncios-en-google-hvac-carolina-del-norte/', lang: 'es', en: '/google-ads-for-hvac-companies-north-carolina/',
+  title: 'Anuncios en Google para Empresas de HVAC en Carolina del Norte | Onstra',
   desc: 'Marketing para negocios de HVAC: anuncios en Google, Anuncios de Servicios Locales, SEO local y seguimiento de clientes. Llamada y auditoría gratis.',
-  crumbs: [['Marketing para HVAC', '/es/marketing-hvac/']],
+  crumbs: [['Marketing para HVAC', '/es/anuncios-en-google-hvac-carolina-del-norte/']],
   schema: [faqEs(lpFaq), serviceSchema('Marketing para HVAC')],
   body: `<section class="hero" aria-labelledby="lp-h"><div class="wrap hero-grid">
 <div>{{crumbs}}<span class="eyebrow">Para dueños de negocios de HVAC</span>
-<h1 id="lp-h">Marketing para HVAC que agenda trabajos, <span class="hl">no solo clics.</span></h1>
-<p class="lead">Publicidad en Google para contratistas de aire acondicionado y calefacción. Reserve una llamada gratis de 15 minutos y reciba una auditoría gratis de sus anuncios y de su seguimiento. Le mostramos dónde se están escapando las llamadas y los estimados, y qué haríamos al respecto.</p>
+<h1 id="lp-h">Anuncios en Google para empresas de HVAC en Carolina del Norte que agendan trabajos, <span class="hl">no solo clics.</span></h1>
+<p class="lead">Manejamos anuncios en Google para empresas de HVAC en Carolina del Norte y en todo el país. Reserve una llamada gratis de 15 minutos y reciba una auditoría gratis de sus anuncios y de su seguimiento. Le mostramos dónde se están escapando las llamadas y los estimados, y qué haríamos al respecto.</p>
 <ul class="facts"><li>Al menos un trabajo agendado en 30 días, o el segundo mes de administración es gratis</li><li>Usted es dueño de sus cuentas de anuncios</li><li>Seguimiento de llamadas incluido</li><li>Activo en 5 a 7 días hábiles</li></ul>
 <div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p></div>
-${leadFormEs({ location: 'es_lp_hero', page: '/es/marketing-hvac/', heading: 'Reciba su auditoría gratis', sub: 'Toma cerca de un minuto. Revisamos sus anuncios, su perfil de Google y su seguimiento, y le llamamos con lo que encontramos.' })}
+${leadFormEs({ location: 'es_lp_hero', page: '/es/anuncios-en-google-hvac-carolina-del-norte/', heading: 'Reciba su auditoría gratis', sub: 'Toma cerca de un minuto. Revisamos sus anuncios, su perfil de Google y su seguimiento, y le llamamos con lo que encontramos.' })}
 </div></section>
 
 <section aria-labelledby="au-h"><div class="wrap split">
@@ -186,7 +186,7 @@ ${leadFormEs({ location: 'es_lp_hero', page: '/es/marketing-hvac/', heading: 'Re
 </div></div></section>
 
 <section class="bg-grey" aria-labelledby="fx-h"><div class="wrap">
-<span class="eyebrow">Qué arreglamos</span><h2 id="fx-h">Cómo conseguir más clientes para su negocio de HVAC</h2>
+<span class="eyebrow">Qué arreglamos</span><h2 id="fx-h">Anuncios en Google para empresas de HVAC en Carolina del Norte: cómo conseguir más clientes</h2>
 <p class="lead">Dos cosas hacen la diferencia: que lo encuentren cuando buscan, y que no se pierda el trabajo después de la llamada.</p>
 <div class="grid g2">
 <div class="card"><h3>Que lo encuentren</h3><ul class="check"><li>Google Ads para reparaciones, emergencias y cambios de sistema</li><li>Anuncios de Servicios Locales en la parte de arriba de Google</li><li>Perfil de Empresa de Google y SEO local</li><li>Anuncios en Meta para mantenimientos y ofertas de temporada</li></ul></div>
@@ -199,7 +199,7 @@ ${leadFormEs({ location: 'es_lp_hero', page: '/es/marketing-hvac/', heading: 'Re
 <section aria-labelledby="ck-h"><div class="wrap split">
 <div><span class="eyebrow">¿Nos está investigando?</span><h2 id="ck-h">Bien. Debería hacerlo.</h2>
 <p class="lead">Antes de contratar a alguien para que gaste su dinero, búsquelo. Aquí tiene por dónde empezar con nosotros.</p>
-<div class="mini-founder">${smallPhotoEs}<div><strong>Christopher Nieves</strong><br>Fundador y director general (CEO).</div></div>
+<div class="mini-founder">${smallPhotoEs.replace('alt="Christopher Nieves, fundador de Onstra"', 'alt="Christopher Nieves, fundador de Onstra, que maneja anuncios en Google para empresas de HVAC en Carolina del Norte"')}<div><strong>Christopher Nieves</strong><br>Fundador y director general (CEO).</div></div>
 <p style="margin-top:18px"><a href="/es/">Conozca más sobre Onstra en la página de inicio</a>.</p></div>
 <div class="card accent"><h3>Lo que puede exigirnos</h3><ul class="check"><li>Una garantía por escrito: al menos un trabajo agendado en 30 días, o el segundo mes de administración es gratis</li><li>Cuentas de anuncios y números de seguimiento de llamadas a su nombre</li><li>Un reporte mensual con inversión, llamadas, llamadas perdidas y trabajos agendados</li><li>Sin contratos a largo plazo más allá de un mínimo de 3 meses. Usted avisa con 1 mes (30 días) de anticipación antes de cancelar</li><li>Alguien a quien llamar: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
 </div></section>
@@ -218,7 +218,7 @@ ${faq(lpFaq)}</div></section>
 <p class="lead">Quince minutos, sin presión. Si no somos la mejor opción, se lo decimos y lo orientamos hacia algo mejor.</p>
 <div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p></div>
-${leadFormEs({ location: 'es_lp_bottom', page: '/es/marketing-hvac/', heading: 'Envíe sus datos para una auditoría gratis', sub: 'Le llamamos con lo que encontramos.' })}
+${leadFormEs({ location: 'es_lp_bottom', page: '/es/anuncios-en-google-hvac-carolina-del-norte/', heading: 'Envíe sus datos para una auditoría gratis', sub: 'Le llamamos con lo que encontramos.' })}
 </div></section>`,
 };
 

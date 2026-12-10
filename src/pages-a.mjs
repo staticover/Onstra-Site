@@ -45,9 +45,9 @@ ${leadForm({ location: 'home_hero', page: '/' })}
 <h2 id="src-h">Three places your next jobs come from.</h2>
 <p class="lead">Most HVAC marketing stops at getting the phone to ring. We work on all three sources of work, then make sure the calls turn into jobs on your calendar.</p>
 <div class="grid g3">
-<div class="card accent">${icon('search')}<h3>Google</h3><p>Show up when homeowners search for AC repair, furnace repair, or a new system. That means your Google Business Profile, Local Services Ads, and SEO for the towns you serve.</p><a class="more" href="/services/#seo">SEO and Google profile</a></div>
-<div class="card accent">${icon('chart')}<h3>Ads</h3><p>Google Ads and Meta ads aimed at the jobs you want most, like repairs, emergency calls, and replacements, in the towns you want to work.</p><a class="more" href="/services/#google-ads">Google Ads and Meta ads</a></div>
-<div class="card warm">${icon('chat')}<h3>Your own customer list</h3><p>The customers you already served are the cheapest jobs you will ever book. Seasonal reminders, review requests, and estimate follow up bring them back.</p><a class="more" href="/services/#follow-up">The follow up system</a></div>
+<div class="card accent">${icon('search')}<h3>Google</h3><p>Show up when homeowners search for AC repair, furnace repair, or a new system. That means your Google Business Profile, Local Services Ads, and SEO for the towns you serve.</p><a class="more" href="/hvac-marketing-services-north-carolina/#seo">SEO and Google profile</a></div>
+<div class="card accent">${icon('chart')}<h3>Ads</h3><p>Google Ads and Meta ads aimed at the jobs you want most, like repairs, emergency calls, and replacements, in the towns you want to work.</p><a class="more" href="/hvac-marketing-services-north-carolina/#google-ads">Google Ads and Meta ads</a></div>
+<div class="card warm">${icon('chat')}<h3>Your own customer list</h3><p>The customers you already served are the cheapest jobs you will ever book. Seasonal reminders, review requests, and estimate follow up bring them back.</p><a class="more" href="/hvac-marketing-services-north-carolina/#follow-up">The follow up system</a></div>
 </div></div></section>
 
 <section class="bg-grey" aria-labelledby="leak-h"><div class="wrap split">
@@ -55,7 +55,7 @@ ${leadForm({ location: 'home_hero', page: '/' })}
 <h2 id="leak-h">More leads will not help if the follow up leaks.</h2>
 <p class="lead">A lot of HVAC shops pay for calls and then lose them after the phone rings. A missed call on a busy afternoon. An estimate that never got a second call. A customer from three summers ago who forgot your name.</p>
 <p>We set up simple follow up that runs in the background, so more of the work you already paid for ends up on the schedule.</p>
-<a class="btn btn-solid" href="/services/#follow-up">See the follow up system</a></div>
+<a class="btn btn-solid" href="/hvac-marketing-services-north-carolina/#follow-up">See the follow up system</a></div>
 <div class="grid g2" style="margin-top:0">
 <div class="card">${icon('phone')}<h3>Missed call text back</h3><p>When you cannot pick up, the caller gets a text from your business right away, so they wait for you instead of calling the next company.</p></div>
 <div class="card">${icon('clock')}<h3>Estimate follow up</h3><p>Open estimates get a polite follow up by text and email, so a replacement quote does not just go quiet.</p></div>
@@ -136,17 +136,18 @@ const svcFaq = [
   ['Is call tracking extra?', 'No. Call tracking is included, so every call from your marketing is counted and you can see which source it came from.'],
 ];
 export const services = {
-  path: '/services/', title: 'HVAC Marketing Services: Google Ads, LSA, SEO | Onstra',
+  path: '/hvac-marketing-services-north-carolina/', title: 'HVAC Marketing Services in North Carolina | Onstra',
+  ogAlt: 'Onstra: HVAC marketing services in North Carolina',
   desc: 'Google Ads, Local Services Ads, Meta ads, SEO, websites, Google Business Profile, and a follow up system for HVAC companies. Call tracking included.',
-  crumbs: [['Services', '/services/']],
+  crumbs: [['Services', '/hvac-marketing-services-north-carolina/']],
   schema: [{ '@type': 'ItemList', name: 'Onstra HVAC marketing services', itemListElement: ['Google Ads management', 'Local Services Ads management', 'Meta ads', 'SEO for HVAC companies', 'HVAC websites', 'Google Business Profile management', 'Follow up system: missed call text back, estimate follow up, review requests, seasonal reminders'].map((n, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: n, provider: { '@id': `${SITE.origin}/#business` }, serviceType: 'HVAC marketing' } })) }, faqSchema(svcFaq)],
   body: `<section class="page-hero"><div class="wrap">{{crumbs}}<span class="eyebrow">Services</span>
-<h1>HVAC marketing services that end in booked jobs.</h1>
-<p class="lead">We bring in calls from Google and ads, then make sure fewer of them slip away. Every plan includes call tracking, plain English reporting, and accounts in your name.</p>
+<h1>HVAC marketing services in North Carolina that end in booked jobs.</h1>
+<p class="lead">Our HVAC marketing services in North Carolina bring in calls from Google and ads, then make sure fewer of them slip away. Every plan includes call tracking, plain English reporting, and accounts in your name.</p>
 <div class="btn-row">${book()}${tel()}</div></div></section>
 
 <section aria-labelledby="g1"><div class="wrap">
-<span class="eyebrow">Get found</span><h2 id="g1">Calls from Google and ads</h2>
+<span class="eyebrow">Get found</span><h2 id="g1">HVAC marketing services in North Carolina: calls from Google and ads</h2>
 <div class="grid g2">
 <div class="card accent" id="google-ads">${icon('search')}<h3>Google Ads (PPC)</h3><p>Puts your company at the top of Google when homeowners search for AC repair, furnace repair, heat pump service, or a new system. You pay per click, and we build campaigns around the jobs you want and the towns you serve.</p><ul class="check"><li>Search campaigns split by repair, emergency, and replacement</li><li>Negative keywords so you are not paying for job seekers and DIY searches</li><li>Ad spend paid straight to Google in your account</li></ul></div>
 <div class="card accent" id="local-services-ads">${icon('shield')}<h3>Local Services Ads</h3><p>The Google Guaranteed listings at the very top of results, where homeowners can call you directly. You pay per lead, not per click. We handle setup, verification help, budgets, and lead disputes.</p><ul class="check"><li>Help getting through Google screening</li><li>Service and town settings matched to the work you want</li><li>Weekly check on lead quality</li></ul></div>

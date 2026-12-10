@@ -9,3 +9,11 @@
 /hvac-marketing-triangle-nc    /hvac-marketing-north-carolina/   301!
 /hvac-marketing-eastern-nc/    /hvac-marketing-north-carolina/   301!
 /hvac-marketing-eastern-nc     /hvac-marketing-north-carolina/   301!
+
+# Keyword URLs (service plus location). Old URLs 301 to the new ones.
+/services/            /hvac-marketing-services-north-carolina/            301!
+/services             /hvac-marketing-services-north-carolina/            301!
+/hvac-marketing/      /google-ads-for-hvac-companies-north-carolina/      301!
+/hvac-marketing       /google-ads-for-hvac-companies-north-carolina/      301!
+/es/marketing-hvac/   /es/anuncios-en-google-hvac-carolina-del-norte/     301!
+/es/marketing-hvac    /es/anuncios-en-google-hvac-carolina-del-norte/     301!

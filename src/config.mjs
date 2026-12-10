@@ -14,7 +14,7 @@ export const SITE = {
   year: 2026,
   // Spanish is planned for a later phase (written by a fluent speaker). Reserved paths:
   //   /es/                 Spanish home
-  //   /es/marketing-hvac/  Spanish HVAC landing page
+  //   /es/anuncios-en-google-hvac-carolina-del-norte/  Spanish HVAC landing page
   // When a page gets a Spanish twin, set its `es` field in pages.mjs; hreflang tags and the
   // hidden language switch in the footer turn on automatically for that page.
   spanishEnabled: true, // Spanish pages live at /es/ (see src/pages-es.mjs)

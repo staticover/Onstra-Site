@@ -7,7 +7,7 @@ Plain static HTML. Shared header, footer, CSS, and tracking live in `src/`. Run 
 Checks: `node tools/check-dashes.mjs` (no dashes or hyphens in visible copy), `node tools/check-links.mjs`.
 
 ## Pages
-/ , /services/ , /packages/ , /how-it-works/ , /about/ , /contact/ , /hvac-marketing/ ,
+/ , /hvac-marketing-services-north-carolina/ , /packages/ , /how-it-works/ , /about/ , /contact/ , /google-ads-for-hvac-companies-north-carolina/ ,
 /hvac-marketing-north-carolina/ , /hvac-marketing-clayton-nc/ , /hvac-marketing-raleigh-nc/ , /hvac-marketing-charlotte-nc/ , /hvac-marketing-durham-nc/ , /hvac-marketing-greensboro-nc/ , /hvac-marketing-fayetteville-nc/ , /hvac-marketing-wilmington-nc/ , /hvac-marketing-greenville-nc/ , /privacy/ , /thanks/ (noindex) , /404.html (noindex).
 `_redirects` sends the old /thanks.html to /thanks/.
 
@@ -41,9 +41,9 @@ Hidden fields `form_location` and `page` say which form and page sent it.
 Removed for now. When results are ready, add a page object in src/pages-b.mjs, add it to tools/build.mjs and NAV in src/layout.mjs.
 
 ## Spanish
-Live paths: /es/ (home), /es/marketing-hvac/ (HVAC landing), /es/gracias/ (thanks, noindex). Source: `src/pages-es.mjs`; Spanish header, footer, sticky bar, form, and reviews block live in `src/layout.mjs`.
+Live paths: /es/ (home), /es/anuncios-en-google-hvac-carolina-del-norte/ (HVAC landing), /es/gracias/ (thanks, noindex). Source: `src/pages-es.mjs`; Spanish header, footer, sticky bar, form, and reviews block live in `src/layout.mjs`.
 Needs a fluent review before launch: each Spanish page has an HTML comment at the top (no visible banner). The phrases to check are in plans/spanish-review-notes.md (kept outside the repo).
-The English home and /hvac-marketing/ have `es` set, and the Spanish pages have `en` set, so hreflang (en, es, x-default), the sitemap alternates, and the language switch use them. Other English pages show a footer Español link to /es/.
+The English home and /google-ads-for-hvac-companies-north-carolina/ have `es` set, and the Spanish pages have `en` set, so hreflang (en, es, x-default), the sitemap alternates, and the language switch use them. Other English pages show a footer Español link to /es/.
 The Spanish form is the same Netlify form `hvac-lead` with the same field names, action /es/gracias/. `form_location` starts with `es_`.
 
 ## Google reviews
@@ -55,3 +55,14 @@ Rating 5.0 from 5 reviews. Site quotes Alex, Blake, and Connie only (first names
 ## Area pages
 Old /hvac-marketing-triangle-nc/ and /hvac-marketing-eastern-nc/ 301 to /hvac-marketing-north-carolina/.
 Home base is /hvac-marketing-clayton-nc/. Statewide is /hvac-marketing-north-carolina/. City pages exist for Raleigh, Charlotte, Durham, Greensboro, Fayetteville, Wilmington, and Greenville.
+
+## Keyword placement (local SEO)
+One primary keyword per target page, placed once each in the H1, the first paragraph, one H2, the URL slug, and an image alt (og:image:alt where the page has no content image). `node tools/check-keywords.mjs` checks it.
+| Page | Keyword |
+| --- | --- |
+| /hvac-marketing-services-north-carolina/ (was /services/) | HVAC marketing services in North Carolina |
+| /google-ads-for-hvac-companies-north-carolina/ (was /hvac-marketing/) | Google Ads for HVAC companies in North Carolina |
+| /es/anuncios-en-google-hvac-carolina-del-norte/ (was /es/marketing-hvac/) | anuncios en Google para empresas de HVAC en Carolina del Norte |
+| /hvac-marketing-north-carolina/ | HVAC marketing for North Carolina contractors |
+| /hvac-marketing-{city}-nc/ | HVAC marketing in {City}, NC |
+Old URLs 301 in `_redirects`. The home page, /es/, /areas/, packages, how it works, about, contact and privacy are not keyword target pages.
