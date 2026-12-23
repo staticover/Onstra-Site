@@ -8,8 +8,10 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.6}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--blue);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .dark a:focus-visible,.hero a:focus-visible,.page-hero a:focus-visible,.site-footer a:focus-visible,.mbar a:focus-visible{outline-color:#fff}
+/* links on the white form card keep the blue ring, even when the card sits inside a dark hero */
+.form-card a:focus-visible{outline-color:var(--blue)}
 h1,h2,h3{line-height:1.1;letter-spacing:-.025em;margin:0 0 14px;color:inherit}
 h1{font-size:clamp(2.1rem,6.6vw,3.8rem);font-weight:900}
 h2{font-size:clamp(1.65rem,4.6vw,2.6rem);font-weight:850}
@@ -105,7 +107,7 @@ section{padding:64px 0}
 .fields{display:grid;gap:12px}
 @media (min-width:600px){.fields{grid-template-columns:1fr 1fr}.fields .full{grid-column:1/-1}}
 label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}
-input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #CFCFCF;border-radius:12px;background:#fff;color:var(--ink);min-height:50px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #767676;border-radius:12px;background:#fff;color:var(--ink);min-height:50px}
 textarea{min-height:96px;resize:vertical}
 .form-card .btn{width:100%;margin-top:16px}
 .form-note{font-size:.85rem;color:var(--grey);margin:12px 0 0}

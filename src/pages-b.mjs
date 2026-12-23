@@ -32,7 +32,7 @@ export const packages = {
 </div></section>
 
 <section class="bg-grey" aria-labelledby="cmp-h"><div class="wrap"><h2 id="cmp-h">Compare plans</h2>
-<div class="table-wrap"><table class="wide-table"><thead><tr><th scope="col">Included</th><th scope="col">Starter</th><th scope="col">Growth</th><th scope="col">Summit</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0"><table class="wide-table"><thead><tr><th scope="col">Included</th><th scope="col">Starter</th><th scope="col">Growth</th><th scope="col">Summit</th></tr></thead><tbody>
 <tr><td>Monthly fee</td><td>One flat monthly fee</td><td>One flat monthly fee</td><td>One flat monthly fee</td></tr>
 <tr><td>Call tracking</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Google Business Profile</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>

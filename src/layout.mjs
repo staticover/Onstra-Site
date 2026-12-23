@@ -185,6 +185,7 @@ function openCal(url){if(window.Calendly){Calendly.initPopupWidget({url:url});re
 document.querySelectorAll('a[data-calendly]').forEach(function(a){a.addEventListener('click',function(e){trackLead('booking');e.preventDefault();openCal(a.href);});});
 window.addEventListener('message',function(e){if(e.origin!=='https://calendly.com'||!e.data||typeof e.data.event!=='string')return;if(e.data.event==='calendly.event_scheduled'){dataLayer.push({event:'booking_scheduled',page_path:location.pathname});if(typeof gtag==='function')gtag('event','booking_scheduled',{page_path:location.pathname});}});
 var m=document.querySelector('.menu');if(m)m.addEventListener('click',function(e){if(e.target.closest('a'))m.removeAttribute('open');});
+if(m)document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open){m.removeAttribute('open');m.querySelector('summary').focus();}});
 })();
 </script>`;
 }
@@ -292,11 +293,11 @@ ${langLink}
 <details class="menu"><summary><span class="bars" aria-hidden="true"></span>${es ? 'Menú' : 'Menu'}</summary>
 <nav class="menu-panel" aria-label="${es ? 'Móvil' : 'Mobile'}">${navLinks}${es ? '' : '<a href="/areas/">Areas we serve</a><a href="/google-ads-for-hvac-companies-north-carolina/">HVAC marketing</a>'}${langItem}<a class="btn btn-solid" href="tel:${SITE.phoneE164}">${es ? 'Llama' : 'Call'} ${SITE.phoneDisplay}</a></nav></details>
 </div></header>
-<main id="main">
+<main id="main" tabindex="-1">
 ${body}
 </main>
 ${es ? footerEs() : footerEn(p, langLink)}
-<div class="mbar">${es ? tel('Llama ahora', 'btn btn-ghost') + book('Reservar llamada', 'btn btn-solid') : tel('Call now', 'btn btn-ghost') + book('Book a call', 'btn btn-solid')}</div>
+<nav class="mbar" aria-label="${es ? 'Llamar o reservar' : 'Call or book'}">${es ? tel('Llama ahora', 'btn btn-ghost') + book('Reservar llamada', 'btn btn-solid') : tel('Call now', 'btn btn-ghost') + book('Book a call', 'btn btn-solid')}</nav>
 ${trackingScript()}
 </body>
 </html>
