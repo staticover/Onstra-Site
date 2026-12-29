@@ -297,6 +297,9 @@ ${p.preload || ''}
 <meta name="twitter:description" content="${p.desc}">
 <meta name="twitter:image" content="${SITE.origin}${SITE.ogImage}">
 ${ld}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>${css}</style>
 </head>
 <body>
@@ -306,7 +309,7 @@ ${es ? '<a class="skip" href="#main">Saltar al contenido</a>' : '<a class="skip"
 <a class="brand" href="${es ? '/es/' : '/'}" aria-label="${es ? 'Inicio de Onstra' : 'Onstra home'}">${logoNoAria}</a>
 <nav class="nav" aria-label="${es ? 'Principal' : 'Main'}">${navLinks}</nav>
 ${langLink}
-<a class="btn btn-solid btn-sm head-cta" href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>${es ? 'Reservar llamada gratis' : 'Book a free call'}</a>
+<a class="btn btn-solid btn-sm head-cta" href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>${es ? 'Reservar llamada' : 'Get In Touch'}</a>
 <details class="menu"><summary><span class="bars" aria-hidden="true"></span>${es ? 'Menú' : 'Menu'}</summary>
 <nav class="menu-panel" aria-label="${es ? 'Móvil' : 'Mobile'}">${navLinks}${es ? '' : '<a href="/areas/">Areas we serve</a><a href="/google-ads-for-hvac-companies-north-carolina/">HVAC marketing</a>'}${langItem}<a class="btn btn-solid" href="tel:${SITE.phoneE164}">${es ? 'Llama' : 'Call'} ${SITE.phoneDisplay}</a></nav></details>
 </div></header>
@@ -314,7 +317,7 @@ ${langLink}
 ${body}
 </main>
 ${es ? footerEs() : footerEn(p, langLink)}
-<nav class="mbar" aria-label="${es ? 'Llamar o reservar' : 'Call or book'}">${es ? tel('Llama ahora', 'btn btn-ghost') + book('Reservar llamada', 'btn btn-solid') : tel('Call now', 'btn btn-ghost') + book('Book a call', 'btn btn-solid')}</nav>
+<nav class="mbar" aria-label="${es ? 'Llamar o reservar' : 'Call or book'}">${es ? tel('Llama ahora', 'btn btn-ghost') + book('Reservar llamada', 'btn btn-solid') : tel('(919) 295 0791', 'btn btn-ghost') + book('Schedule a Call', 'btn btn-solid')}</nav>
 ${trackingScript()}
 </body>
 </html>

@@ -21,63 +21,174 @@ export const guaranteeSection = (dark = true) => `<section class="${dark ? 'dark
 </ul>
 </div></section>`;
 
+const homeFaqItems = [["How does your 30 day booked job guarantee work?","On paid ad plans, if we do not bring your business at least one booked job in your first 30 days, your second month of management is free. We want our work tied to real jobs on your calendar, not empty clicks."],["Do I have to sign a long term contract?","No long term contracts. We ask for a fair 3 month minimum so campaigns have time to build momentum, then it is month to month with 1 month notice before canceling."],["Who owns my Google Ads account and website?","You do. Your Google Ads account, call tracking data, and website stay in your name from day one. We never hold client accounts hostage."],["How fast can we launch after kickoff?","Google Ads campaigns go live within 5 to 7 business days after kickoff, with call tracking and conversion tracking already set up."],["Do you work outside North Carolina and in Spanish?","Yes. We are home based in Clayton, North Carolina and serve local service businesses nationwide by phone and video. Se habla español: our founder is a native Spanish speaker."]];
+
 export const home = {
   path: '/',
   es: '/es/',
-  title: 'Onstra Marketing | Get Found and Get Booked for Local Service Businesses',
+  title: 'Onstra Marketing | Local Service Marketing That Gets You Booked',
   desc: 'Onstra helps local service businesses nationwide get found and get booked with Google Ads, Google Business Profile, local SEO, and fast websites. 30 day guarantee. Se habla español.',
-  ogTitle: 'Onstra Marketing | Local Service Businesses Get Found and Get Booked',
+  ogTitle: 'Onstra Marketing | Local Service Marketing That Gets You Booked',
   ogAlt: 'Onstra Marketing for local service businesses nationwide',
-  body: `<!-- Section 1: Hero -->
-<section class="hero" aria-labelledby="h1">
+  schema: [faqSchema(homeFaqItems)],
+  body: `<!-- Section 1: Red Shark Architectural Hero (Onstra Cobalt Glow + Deep Slate) -->
+<section class="hero hero-rs" aria-labelledby="h1">
 <div class="wrap">
-<div class="hero-inner">
-<span class="eyebrow">Local service marketing · Nationwide</span>
-<h1 id="h1">We help local service businesses <span class="hl">get found and get booked.</span></h1>
-<p class="lead">Honest Google Ads, Google Business Profile optimization, local SEO, and fast websites for local service companies across the country. Built to bring in real phone calls and booked jobs, with zero hype and clear reporting.</p>
+<span class="eyebrow">Local Service Marketing · Nationwide</span>
+<h1 id="h1">A Marketing Agency Built to Get Local Service Businesses Booked</h1>
+<p class="lead">Honest Google Ads, Google Business Profile optimization, local SEO, and fast websites for local service companies nationwide. Built to bring in real calls and booked jobs, with zero hype and clear reporting.</p>
 <div class="btn-row">
-<a class="btn btn-primary" href="#lead-form">Get your free plan</a>
-${book('Book a 15 minute call', 'btn btn-solid')}
-${tel(`Call ${SITE.phoneDisplay}`, 'btn btn-ghost')}
+${book('Schedule Your First Call', 'btn btn-solid')}
+<a class="btn btn-ghost" href="#work">View Our Work</a>
 </div>
-<div class="hero-sub-meta">
-<span><span class="dot" aria-hidden="true"></span><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 on Google (5 reviews)</a></span>
-<span><span class="dot" aria-hidden="true"></span>30 day booked job guarantee</span>
-<span><span class="dot" aria-hidden="true"></span>You own your accounts</span>
-<span><span class="dot" aria-hidden="true"></span>Se habla español</span>
+<ul class="hero-checks">
+<li>Google Ads and local SEO</li>
+<li>30 day booked job guarantee</li>
+<li><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 on Google (5 reviews)</a></li>
+<li>Se habla español</li>
+</ul>
+<div class="hero-strip" aria-label="Key Onstra standards">
+<div class="strip-card"><span class="k">01 · Guarantee</span><strong>1 Booked Job in 30 Days</strong><span>Or your second month of management is free.</span></div>
+<div class="strip-card"><span class="k">02 · Ownership</span><strong>100% Client Owned</strong><span>Your Google Ads account and data stay in your name.</span></div>
+<div class="strip-card"><span class="k">03 · Speed</span><strong>Live in 5 to 7 Days</strong><span>Call tracking included from day one after kickoff.</span></div>
+<div class="strip-card"><span class="k">04 · Bilingual</span><strong>English and Spanish</strong><span>Native Spanish support for calls, sites, and ads.</span></div>
+</div>
+</div>
+</section>
+
+<!-- Section 2: Pain Point Overview (mirroring Red Shark's dark rotating pain section) -->
+<section class="dark overview-band" id="overview" aria-labelledby="ov-h">
+<div class="wrap">
+<div class="overview-wrap">
+<h2 class="overview-title" id="ov-h">Frustrated with your current marketing because your
+<span class="pain-rotator" id="pain-rotator">Google Ads are burning budget without booked jobs?</span></h2>
+<p class="lead">Most local service owners are tired of agencies that hide behind click reports, lock up ad accounts, and overpromise. We are a faith based, serve first team based in Clayton, NC, partnering with local service businesses across the country to build steady inbound calls and booked work.</p>
+<p class="lead" style="margin-top:12px">If now is not the right time to spend on ads, we will tell you honestly on our first call.</p>
+<ul class="pain-pills">
+<li>30 day booked job guarantee</li>
+<li>No long term contracts</li>
+<li>Call tracking included</li>
+</ul>
+<div class="btn-row">
+<a class="btn btn-solid" href="#lead-form">Get Your Free Plan</a>
 </div>
 </div>
 </div>
 </section>
 
-<!-- Section 2: Live Google Reviews + Spanish Support -->
+<!-- Section 3: Filterable Work & Industries Index (mirroring Red Shark's iconic interactive dark list) -->
+<section class="dark work-band" id="work" aria-labelledby="work-h">
+<div class="wrap">
+<span class="eyebrow">Our Work and Proof Industry</span>
+<h2 id="work-h">HVAC Proof and Local Trades We Serve</h2>
+<div class="filter-bar" role="group" aria-label="Filter projects and industries">
+<button type="button" class="filter-btn" data-filter="all" aria-pressed="true">ALL [6]</button>
+<button type="button" class="filter-btn" data-filter="hvac" aria-pressed="false">HVAC PROOF [2]</button>
+<button type="button" class="filter-btn" data-filter="trades" aria-pressed="false">LOCAL TRADES [4]</button>
+</div>
+<div class="work-list" id="work-list">
+<div class="work-row" data-cat="hvac">
+<details open>
+<summary><span class="w-left"><span class="w-plus" aria-hidden="true">+</span><span class="w-title">Top Air HVAC</span></span><span class="w-meta">Smithfield, NC · Live Site &amp; GBP</span></summary>
+<div class="work-detail">
+<p>Full rebuild of topairllc.com into a fast, multi page bilingual English and Spanish website with GA4 call and form tracking, paired with a complete Google Business Profile optimization in December 2026.</p>
+<a href="https://topairllc.com/" target="_blank" rel="noopener">Visit topairllc.com</a>
+</div>
+</details>
+</div>
+<div class="work-row" data-cat="hvac">
+<details>
+<summary><span class="w-left"><span class="w-plus" aria-hidden="true">+</span><span class="w-title">Mars Heating and Air</span></span><span class="w-meta">Clayton, NC · 19 Page Custom Build</span></summary>
+<div class="work-detail">
+<p>Ground up 19 page custom HVAC website featuring real crew and Bryant equipment photography, verified 5 out of 5 customer reviews, local service area pages, and full WCAG 2.1 AA accessibility, currently in final pre launch review.</p>
+</div>
+</details>
+</div>
+<div class="work-row" data-cat="trades">
+<details>
+<summary><span class="w-left"><span class="w-plus" aria-hidden="true">+</span><span class="w-title">Heating and Air Conditioning</span></span><span class="w-meta">Proof Industry · Nationwide</span></summary>
+<div class="work-detail">
+<p>Google Ads, Local Services Ads, Google Business Profile, and fast conversion websites tailored for residential repair calls and high ticket system replacements.</p>
+<a href="/google-ads-for-hvac-companies-north-carolina/">Explore HVAC Marketing</a>
+</div>
+</details>
+</div>
+<div class="work-row" data-cat="trades">
+<details>
+<summary><span class="w-left"><span class="w-plus" aria-hidden="true">+</span><span class="w-title">Plumbing and Electrical</span></span><span class="w-meta">Home Services · Nationwide</span></summary>
+<div class="work-detail">
+<p>High intent Google Search campaigns and clean Map Pack positioning that capture urgent local service calls when homeowners need a licensed technician today.</p>
+<a href="#lead-form">Request a Market Audit</a>
+</div>
+</details>
+</div>
+<div class="work-row" data-cat="trades">
+<details>
+<summary><span class="w-left"><span class="w-plus" aria-hidden="true">+</span><span class="w-title">Roofing and Exterior Trades</span></span><span class="w-meta">Home Services · Nationwide</span></summary>
+<div class="work-detail">
+<p>Exclusive inbound search leads and fast quote websites so your team books inspections directly without competing on shared lead lists.</p>
+<a href="#lead-form">Request a Market Audit</a>
+</div>
+</details>
+</div>
+<div class="work-row" data-cat="trades">
+<details>
+<summary><span class="w-left"><span class="w-plus" aria-hidden="true">+</span><span class="w-title">Local Service Businesses</span></span><span class="w-meta">English &amp; Spanish · Nationwide</span></summary>
+<div class="work-detail">
+<p>Home based in Clayton, NC and working nationwide by phone and video with honest local service owners who want a clear, accountable marketing partner.</p>
+<a href="/hvac-marketing-services-north-carolina/">See All Services</a>
+</div>
+</details>
+</div>
+</div>
+<div class="btn-row">
+<a class="btn btn-ghost" href="/google-ads-for-hvac-companies-north-carolina/">Explore Our HVAC Proof Page</a>
+</div>
+</div>
+</section>
+
+<!-- Section 4: Dark Trust Bar (mirroring Red Shark's [ OUR CLIENTS ] strip, adapted honestly) -->
+<section class="dark trust-bar" aria-labelledby="trust-h">
+<div class="wrap">
+<span class="eyebrow">Plain Terms</span>
+<h2 id="trust-h" style="font-size:clamp(1.4rem,2.6vw,1.9rem)">Built on Transparency, Zero Hostage Accounts</h2>
+<div class="trust-grid">
+<div class="trust-item"><strong>5.0 on Google</strong><span>5 verified 5 star client reviews on our Business Profile.</span></div>
+<div class="trust-item"><strong>3 Month Minimum</strong><span>No long term contracts. Just 1 month notice to cancel.</span></div>
+<div class="trust-item"><strong>You Own Everything</strong><span>Ad accounts, call data, and websites stay in your name.</span></div>
+<div class="trust-item"><strong>Se Habla Español</strong><span>Native Spanish support from our founder and team.</span></div>
+</div>
+</div>
+</section>
+
+<!-- Section 5: Verified Google Reviews (mirroring Red Shark's "A Reputation Driven by Results") -->
 <section id="reviews" aria-labelledby="rev-h">
 <div class="wrap">
-<div class="reviews-head">
-<div>
-<span class="eyebrow">Verified Google reviews</span>
-<h2 id="rev-h">Trusted by local business owners.</h2>
-</div>
-<div class="rating-badge">
-${FIVE_STARS}
-<span>5.0 on Google · 5 reviews</span>
-</div>
+<div class="center">
+<span class="eyebrow">Verified Google Reviews</span>
+<h2 id="rev-h">A Reputation Built on Serving First</h2>
+<p class="lead">5.0 on Google from 5 verified reviews. Read what business owners have shared on our Google Business Profile.</p>
 </div>
 <div class="quotes">
 <figure>
+${FIVE_STARS}
 <blockquote><p>Onstra helped us grow our business in a huge way.</p></blockquote>
-<figcaption><span>Alex</span><span>Verified Google review</span></figcaption>
+<figcaption><span>Alex</span><span>Google Review</span></figcaption>
 </figure>
 <figure>
+${FIVE_STARS}
 <blockquote><p>Onstra helped setup my small coffee business in clayton i didn’t know where to start and they were so patient and knowledgeable, cant recommend them enough!</p></blockquote>
-<figcaption><span>Blake</span><span>Verified Google review</span></figcaption>
+<figcaption><span>Blake</span><span>Google Review</span></figcaption>
 </figure>
 <figure>
+${FIVE_STARS}
 <blockquote><p>I HIGHLY RECOMMEND this company to anyone starting a business!</p></blockquote>
-<figcaption><span>Connie</span><span>Verified Google review</span></figcaption>
+<figcaption><span>Connie</span><span>Google Review</span></figcaption>
 </figure>
 </div>
-<p style="margin-top:20px;font-weight:700"><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">See all reviews on Google</a></p>
+<div class="center" style="margin-top:34px">
+<a class="btn btn-primary" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Read All Reviews on Google</a>
+</div>
 <div class="es-callout">
 <p><strong>Se habla español.</strong> Our founder is a native Spanish speaker, so your strategy call, website, and ads can be handled in English or Spanish.</p>
 <a href="/es/">Ver sitio en español</a>
@@ -85,143 +196,119 @@ ${FIVE_STARS}
 </div>
 </section>
 
-<!-- Section 3: What We Do & How It Works -->
-<section class="bg-mist" id="what-we-do" aria-labelledby="svc-h">
+<!-- Section 6: 3-Column Tinted Services Grid (mirroring Red Shark's Services section) -->
+<section id="services" aria-labelledby="svc-h" style="padding-top:24px">
 <div class="wrap">
-<span class="eyebrow">What we do</span>
-<h2 id="svc-h">Four clear ways we keep your schedule full.</h2>
-<p class="lead">No bloated retainers or confusing jargon. We focus on the channels that put your business in front of people ready to hire today.</p>
-<div class="svc-grid">
-<div class="svc-item">
-<span class="svc-num">01</span>
-<h3>Google Ads that bring in real calls</h3>
-<p>High intent search campaigns built around booked jobs, not wasted clicks. Call tracking is included, you own your ad account, and campaigns go live within 5 to 7 business days of kickoff.</p>
+<div class="center">
+<span class="eyebrow">What We Do</span>
+<h2 id="svc-h">Marketing Services That Bring In Real Calls and Booked Jobs</h2>
+<p class="lead">We focus on the core local search channels that put your business in front of customers ready to hire today.</p>
 </div>
-<div class="svc-item">
-<span class="svc-num">02</span>
-<h3>Google Business Profile and local SEO</h3>
-<p>Clean categories, service areas, weekly updates, and local pages that help your company show up when nearby customers search Google Maps.</p>
-</div>
-<div class="svc-item">
-<span class="svc-num">03</span>
-<h3>Fast, accessible websites built to convert</h3>
-<p>Mobile first websites that load quickly, meet WCAG 2.1 AA accessibility standards, and make calling or requesting a quote effortless on a phone.</p>
-</div>
-<div class="svc-item">
-<span class="svc-num">04</span>
-<h3>Simple three step process</h3>
-<p>Start with a free 15 minute audit call. We launch within 5 to 7 business days and report back clearly on real calls and booked jobs each month.</p>
-</div>
-</div>
-<div class="btn-row">
-<a class="btn btn-solid" href="/hvac-marketing-services-north-carolina/">See all services</a>
-<a class="btn btn-ghost" href="/how-it-works/">See how it works</a>
-</div>
-</div>
-</section>
-
-<!-- Section 4: HVAC Proof Industry -->
-<section id="hvac-proof" aria-labelledby="proof-h">
-<div class="wrap">
-<span class="eyebrow">Our proof industry · HVAC</span>
-<h2 id="proof-h">Built and tested in one of the toughest local trades.</h2>
-<p class="lead">When a homeowner has a broken air conditioner or furnace, they call the company that shows up first and earns trust fastest. We sharpened our system in HVAC, and we bring that same focus to local service companies nationwide.</p>
-<div class="proof-grid">
-<article class="proof-card">
-<div class="proof-meta">
-<span>Smithfield and Johnston County, NC</span>
-<span class="proof-tag">Live site and GBP</span>
-</div>
-<h3>Top Air HVAC</h3>
-<p>Rebuilt topairllc.com from the ground up into a fast, multi page bilingual English and Spanish website with GA4 call and form tracking, paired with a full Google Business Profile optimization in December 2026.</p>
-<ul class="proof-list">
-<li>Multi page bilingual English and Spanish architecture</li>
-<li>Tracked phone links, quote forms, and UTM tagged GBP website link</li>
-<li>Expanded Google Business Profile categories, services, service area, and weekly posts</li>
-</ul>
-<a class="more" href="https://topairllc.com/" target="_blank" rel="noopener">Visit topairllc.com</a>
+<div class="rs-services">
+<article class="rs-svc">
+<h3>Google Ads Management</h3>
+<p>High intent search campaigns built around booked jobs, not wasted clicks. Call tracking is included, you own your ad account, and campaigns launch within 5 to 7 business days.</p>
+<a class="svc-more" href="/hvac-marketing-services-north-carolina/#google-ads">[ Learn More About Google Ads ]</a>
 </article>
-<article class="proof-card">
-<div class="proof-meta">
-<span>Clayton, NC</span>
-<span class="proof-tag">19 page custom build</span>
-</div>
-<h3>Mars Heating and Air</h3>
-<p>Designed and built a 19 page custom HVAC website featuring real crew and equipment photography, verified customer reviews, local service area pages, and full WCAG 2.1 AA accessibility, currently in final pre launch review.</p>
-<ul class="proof-list">
-<li>19 dedicated service and local town pages structured for search</li>
-<li>Real truck, crew, and Bryant equipment photography throughout</li>
-<li>Verified 5 out of 5 customer reviews and accessible Google Map embed</li>
-</ul>
+<article class="rs-svc">
+<h3>Google Business Profile and Local SEO</h3>
+<p>Accurate categories, service areas, weekly updates, and local pages structured to help your business rank in the Google Map Pack across the towns you serve.</p>
+<a class="svc-more" href="/hvac-marketing-services-north-carolina/#google-business-profile">[ Learn More About Local SEO ]</a>
+</article>
+<article class="rs-svc">
+<h3>Fast, Accessible Websites</h3>
+<p>Mobile first websites built cleanly to WCAG 2.1 AA standards that load fast on a phone and turn local search visitors into phone calls and quote requests.</p>
+<a class="svc-more" href="/hvac-marketing-services-north-carolina/#websites">[ Learn More About Websites ]</a>
 </article>
 </div>
+</div>
+</section>
+
+<!-- Section 7: Split FAQ Section (mirroring Red Shark's exact 2-column FAQ layout) -->
+<section id="faqs" aria-labelledby="faq-h">
+<div class="wrap faq-split">
+<div>
+<span class="eyebrow">FAQs</span>
+<h2 id="faq-h">Local Marketing FAQs</h2>
+<p class="lead">Straight answers about our guarantee, plain terms, launch timeline, and how we work with service companies nationwide.</p>
 <div class="btn-row">
-<a class="btn btn-solid" href="/google-ads-for-hvac-companies-north-carolina/">Explore our HVAC marketing page</a>
+${book('Schedule a 15 Minute Call', 'btn btn-primary')}
+</div>
+</div>
+<div class="faq-list">
+${homeFaqItems.map(([q, a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join('')}
 </div>
 </div>
 </section>
 
-<!-- Section 5: Guarantee & Plain Terms -->
-<section class="dark" id="guarantee" aria-labelledby="g-h">
-<div class="wrap">
-<span class="eyebrow">Our promise</span>
-<h2 id="g-h">At least one booked job in 30 days, or month two management is free.</h2>
-<p class="lead">We are a faith based, serve first company. We believe marketing should be transparent, fair, and grounded in real work.</p>
-<div class="promise-grid">
-<div class="promise-card">
-<h3>No long term contracts</h3>
-<p>${CONTRACT}</p>
-</div>
-<div class="promise-card">
-<h3>You own every asset</h3>
-<p>Your Google Ads account, call tracking data, and website belong to your business from day one. We never hold accounts hostage.</p>
-</div>
-<div class="promise-card">
-<h3>Honest counsel first</h3>
-<p>If your business is not ready for paid ads yet, we will tell you straight on our first call and point you to what to fix first.</p>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Section 6: Service Area & Map -->
-<section id="service-area" aria-labelledby="area-h">
+<!-- Section 8: Service Area & Clayton NC Map -->
+<section class="bg-mist" id="service-area" aria-labelledby="area-h">
 <div class="wrap map-split">
 <div>
-<span class="eyebrow">Where we work</span>
-<h2 id="area-h">Home based in Clayton, NC. Serving local service businesses nationwide.</h2>
+<span class="eyebrow">Where We Work</span>
+<h2 id="area-h">Home Based in Clayton, NC. Serving Local Service Businesses Nationwide.</h2>
 <p class="lead">We are rooted in Clayton and Johnston County, North Carolina, and we partner with local service businesses across the United States by phone and video.</p>
-<p>Whether you run an HVAC crew down the road in Eastern North Carolina or a home service company across the country, you work directly with a team that answers the phone, speaks plain English or Spanish, and cares about your reputation.</p>
-<p style="font-weight:700;margin-top:16px">Se habla español · Call <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></p>
+<p>Whether you run a crew down the road in Eastern North Carolina or a home service company across the country, you work directly with a team that answers the phone, speaks plain English or Spanish, and stands behind its work.</p>
+<p style="font-family:var(--mono);font-size:.9rem;font-weight:600;margin-top:18px">Se habla español · <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></p>
 </div>
 <div class="location-map">
 <div class="location-map-frame">
 <iframe src="https://www.google.com/maps?q=Clayton%2C%20NC&amp;z=11&amp;hl=en&amp;output=embed" title="Map of Onstra Marketing service area around Clayton, North Carolina" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div>
 <div class="location-map-bar">
-<span>Service area based in Clayton, NC · Nationwide</span>
+<span>Clayton, NC · Serving Nationwide</span>
 <a class="location-map-link" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Open in Maps</a>
 </div>
 </div>
 </div>
 </section>
 
-<!-- Section 7: Short Bottom Lead Form -->
-<section class="bg-mist" id="lead-form" aria-labelledby="lead-h">
+<!-- Section 9: Bottom Conversion & Short Lead Form -->
+<section class="dark" id="lead-form" aria-labelledby="lead-h">
 <div class="wrap lead-split">
 <div>
-<span class="eyebrow">Start the conversation</span>
-<h2 id="lead-h">Ready for an honest look at your marketing?</h2>
+<span class="eyebrow">Start the Conversation</span>
+<h2 id="lead-h">Ready for an Honest Look at Your Marketing?</h2>
 <p class="lead">Tell us a little about your business and what you want more of. We will review your market, your Google Business Profile, and your website, then call you back with clear next steps.</p>
 <div class="contact-direct">
-<a class="phone-link" href="tel:${SITE.phoneE164}">Call ${SITE.phoneDisplay}</a>
-<p style="margin:0;color:var(--grey)">Or <a href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>book a free 15 minute call on Calendly</a>.</p>
-<p style="margin:0;color:var(--grey)"><strong>Se habla español:</strong> We are happy to take your call in English or Spanish.</p>
+<a class="phone-link" href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a>
+<p style="margin:0;color:#CBD5E1">Or <a href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>schedule a free 15 minute call on Calendly</a>.</p>
+<p style="margin:0;color:#CBD5E1"><strong>Se habla español:</strong> We are happy to take your call in English or Spanish.</p>
 </div>
 </div>
-${leadForm({ location: 'home_bottom', page: '/', heading: 'Request your free plan', sub: 'Short form, takes under a minute. No pressure and no pitch deck.', h: 'h3' })}
+${leadForm({ location: 'home_bottom', page: '/', heading: 'Request Your Free Plan', sub: 'Short form, takes under a minute. No pressure and no pitch deck.', h: 'h3' })}
 </div>
-</section>`,
+</section>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.filter-btn');
+  var rows = document.querySelectorAll('.work-row');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.getAttribute('data-filter');
+      btns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      rows.forEach(function(r){
+        var match = f === 'all' || r.getAttribute('data-cat') === f;
+        r.hidden = !match;
+      });
+    });
+  });
+  var rot = document.getElementById('pain-rotator');
+  if (rot && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var lines = [
+      'Google Ads are burning budget without booked jobs?',
+      'Google Business Profile is invisible in the Map Pack?',
+      'website feels outdated and loses calls on mobile?'
+    ];
+    var idx = 0;
+    setInterval(function(){
+      idx = (idx + 1) % lines.length;
+      rot.textContent = lines[idx];
+    }, 3600);
+  }
+})();
+</script>`,
 };
 
 const svcFaq = [
