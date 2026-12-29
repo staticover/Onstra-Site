@@ -30,16 +30,36 @@ export const home = {
   ogTitle: 'Onstra Marketing | Local Service Businesses Get Found and Get Booked',
   ogAlt: 'Onstra Marketing for local service businesses nationwide',
   body: `<!-- 1 Hero -->
-<section class="hero hero-rs" aria-labelledby="h1">
-<div class="wrap">
+<section class="hero hero-rs hero-prem" aria-labelledby="h1">
+<div class="wrap hero-prem-grid">
+<div class="hero-copy">
 <span class="eyebrow">Local Service Marketing · Nationwide</span>
-<h1 id="h1">Get found.<br>Get booked.</h1>
-<p class="lead">We help local service businesses turn Google searches into booked jobs.</p>
+<h1 id="h1">Get found.<br><span class="h1-accent">Get booked.</span></h1>
+<p class="lead">Honest marketing for local service businesses. More calls, more booked jobs.</p>
 <div class="btn-row">
 ${book('Schedule Your First Call', 'btn btn-solid')}
 <a class="btn btn-ghost" href="#work">See Our Work</a>
 </div>
-<p class="hero-trust"><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 on Google</a> · 30 day guarantee · Se habla español</p>
+<p class="hero-trust"><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 on Google</a><span>30 day guarantee</span><span>Se habla español</span></p>
+</div>
+<div class="hero-visual" aria-hidden="true">
+<div class="hv-card hv-search">
+<div class="hv-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>ac repair near me</span></div>
+<div class="hv-ad"><span class="hv-tag">Sponsored</span><span class="hv-line w80"></span><span class="hv-line w55"></span></div>
+<div class="hv-row"><span class="hv-line w65"></span></div>
+</div>
+<div class="hv-phone">
+<div class="hv-notch"></div>
+<div class="hv-call">
+<span class="hv-call-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+<span class="hv-call-t">Incoming call</span>
+<span class="hv-call-s">From your Google Ads</span>
+</div>
+<div class="hv-booked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Job booked</span></div>
+<div class="hv-slot"><span class="hv-line w70"></span><span class="hv-line w45"></span></div>
+</div>
+<span class="hv-example">Example</span>
+</div>
 </div>
 </section>
 
@@ -55,27 +75,42 @@ ${book('Schedule Your First Call', 'btn btn-solid')}
 <figure><blockquote><p>Onstra helped setup my small coffee business in clayton i didn’t know where to start and they were so patient and knowledgeable, cant recommend them enough!</p></blockquote><figcaption>Blake</figcaption></figure>
 <figure><blockquote><p>I HIGHLY RECOMMEND this company to anyone starting a business!</p></blockquote><figcaption>Connie</figcaption></figure>
 </div>
-<p class="sec-foot"><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">See all reviews on Google</a></p>
+<p class="sec-foot"><a class="ulink" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">See all reviews on Google</a></p>
 </div>
 </section>
 
 <!-- 3 Services -->
 <section class="bg-grey" id="services" aria-labelledby="svc-h">
 <div class="wrap">
-<div class="sec-head center">
+<div class="sec-head">
 <span class="eyebrow">What We Do</span>
 <h2 id="svc-h">Three ways we bring in jobs</h2>
 </div>
 <div class="svc3">
-<article class="svc-card">${iconEl('ads')}<h3>Google Ads</h3><p>Ads that bring calls from people ready to hire.</p></article>
-<article class="svc-card">${iconEl('pin')}<h3>Google Profile and Local SEO</h3><p>Show up on Maps when nearby customers search.</p></article>
-<article class="svc-card">${iconEl('code')}<h3>Websites</h3><p>Fast, clear sites built to turn visits into calls.</p></article>
+<article class="svc-card"><span class="svc-no">01</span>${iconEl('ads')}<h3>Google Ads</h3><p>Ads that bring calls from people ready to hire.</p></article>
+<article class="svc-card"><span class="svc-no">02</span>${iconEl('pin')}<h3>Google Profile and Local SEO</h3><p>Show up on Maps when nearby customers search.</p></article>
+<article class="svc-card"><span class="svc-no">03</span>${iconEl('code')}<h3>Websites</h3><p>Fast, clear sites built to turn visits into calls.</p></article>
 </div>
-<p class="sec-foot center"><a href="/hvac-marketing-services-north-carolina/">See all services</a></p>
+<p class="sec-foot"><a class="ulink" href="/hvac-marketing-services-north-carolina/">See all services</a></p>
 </div>
 </section>
 
-<!-- 4 HVAC proof -->
+<!-- 4 How it works -->
+<section id="process" aria-labelledby="proc-h">
+<div class="wrap">
+<div class="sec-head">
+<span class="eyebrow">How It Works</span>
+<h2 id="proc-h">Three simple steps</h2>
+</div>
+<ol class="steps3">
+<li><span class="step-no">01</span><h3>Free audit</h3><p>We review your ads, Google profile, and website, honestly.</p></li>
+<li><span class="step-no">02</span><h3>Launch in 5 to 7 business days</h3><p>Your Google Ads go live with call tracking included.</p></li>
+<li><span class="step-no">03</span><h3>Get booked</h3><p>We track real calls and booked jobs.</p></li>
+</ol>
+</div>
+</section>
+
+<!-- 5 HVAC proof -->
 <section class="dark" id="work" aria-labelledby="work-h">
 <div class="wrap">
 <div class="sec-head">
@@ -87,7 +122,7 @@ ${book('Schedule Your First Call', 'btn btn-solid')}
 <p class="proof-kicker">Smithfield, NC</p>
 <h3>Top Air HVAC</h3>
 <p>New bilingual website with call and form tracking, plus a full Google Business Profile update.</p>
-<a href="https://topairllc.com/" target="_blank" rel="noopener">Visit topairllc.com</a>
+<a class="ulink" href="https://topairllc.com/" target="_blank" rel="noopener">Visit topairllc.com</a>
 </article>
 <article class="proof-tile">
 <p class="proof-kicker">Clayton, NC</p>
@@ -95,32 +130,38 @@ ${book('Schedule Your First Call', 'btn btn-solid')}
 <p>A 19 page website with real job photos and verified reviews. Not launched yet.</p>
 </article>
 </div>
-<p class="sec-foot"><a href="/google-ads-for-hvac-companies-north-carolina/">More about our HVAC work</a></p>
+<p class="sec-foot"><a class="ulink" href="/google-ads-for-hvac-companies-north-carolina/">More about our HVAC work</a></p>
 </div>
 </section>
 
-<!-- 5 Why Onstra + guarantee -->
+<!-- 6 Uniques + guarantee -->
 <section id="why" aria-labelledby="why-h">
 <div class="wrap">
-<div class="sec-head center">
+<div class="sec-head">
 <span class="eyebrow">Why Onstra</span>
-<h2 id="why-h">Honest terms, in writing</h2>
+<h2 id="why-h">Finally, someone honest you can trust</h2>
 </div>
-<div class="why3">
-<div class="why-item">${iconEl('shield')}<h3>30 day guarantee</h3><p>At least one booked job in 30 days, or month two management is free.</p></div>
-<div class="why-item">${iconEl('key')}<h3>You own your accounts</h3><p>Your Google Ads account stays in your name. No long term contracts.</p></div>
-<div class="why-item">${iconEl('chat')}<h3>Se habla español</h3><p>Work with us in English or Spanish.</p></div>
+<div class="why3 uniq">
+<div class="why-item"><span class="uniq-no">01</span><h3>We tell you the truth</h3><p>Clear reports on real calls and booked jobs. If ads are not right for you, we say so.</p></div>
+<div class="why-item"><span class="uniq-no">02</span><h3>We spot what others miss</h3><p>We look from the ad to the phone call and find where jobs slip away.</p></div>
+<div class="why-item"><span class="uniq-no">03</span><h3>We treat your business like ours</h3><p>Your accounts stay yours, and your results matter to us like our own.</p></div>
+</div>
+<div class="guar-callout">
+<div class="guar-ico">${iconEl('shield')}</div>
+<div><p class="guar-k">Our guarantee</p><p class="guar-t">At least one booked job in your first 30 days, or month two of management is free.</p></div>
+<a class="btn btn-primary" href="#lead-form">Get Your Free Plan</a>
 </div>
 </div>
 </section>
 
-<!-- 6 Service area + map -->
+<!-- 7 Service area + map -->
 <section class="bg-grey" id="service-area" aria-labelledby="area-h">
 <div class="wrap map-split">
 <div>
 <span class="eyebrow">Where We Work</span>
 <h2 id="area-h">Based in Clayton, NC. Serving businesses nationwide.</h2>
 <p class="lead">We meet nearby clients in person and work with everyone else by phone and video.</p>
+<p class="es-inline"><strong>Se habla español.</strong> Work with us in English or Spanish.</p>
 </div>
 <div class="location-map">
 <div class="location-map-frame">
@@ -134,7 +175,7 @@ ${book('Schedule Your First Call', 'btn btn-solid')}
 </div>
 </section>
 
-<!-- 7 Lead form -->
+<!-- 8 Lead form -->
 <section class="dark" id="lead-form" aria-labelledby="lead-h">
 <div class="wrap lead-split">
 <div>
@@ -143,7 +184,7 @@ ${book('Schedule Your First Call', 'btn btn-solid')}
 <p class="lead">We will call you back with an honest look at your market.</p>
 <div class="contact-direct">
 <a class="phone-link" href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a>
-<p style="margin:0"><a href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>Or schedule a free 15 minute call</a></p>
+<p style="margin:0"><a class="ulink" href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>Or schedule a free 15 minute call</a></p>
 </div>
 </div>
 ${leadForm({ location: 'home_bottom', page: '/', heading: 'Request your free plan', sub: 'Takes under a minute.', h: 'h3' })}

@@ -298,6 +298,7 @@ function footerEn(p, _l) {
 </ul></div>
 <div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/packages/">Packages</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/privacy/#cookies">Cookies</a></li><li><button type="button" class="link-btn" data-cookie-open>Cookie preferences</button></li></ul></div>
 </div>
+<p class="foot-faith">A faith based company. We help businesses grow so communities prosper.</p>
 <div class="foot-base"><span>&copy; ${SITE.year} Onstra. All rights reserved.</span>
 <div class="lang-switch"><a href="${switchHrefEn}" hreflang="es" lang="es">Español</a></div></div>
 </div></footer>`;
@@ -390,6 +391,17 @@ ${es ? footerEs() : footerEn(p, langLink)}
 ${cookieBanner(es)}
 ${trackingScript()}
 ${COOKIE_SCRIPT}
+<script>
+(function(){
+if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=[].slice.call(document.querySelectorAll('main section:not(.hero) .sec-head, main .svc-card, main .steps3 li, main .proof-tile, main .why-item, main .guar-callout, main .quotes figure'));
+if(!els.length)return;
+document.documentElement.classList.add('rv');
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+els.forEach(function(el){el.classList.add('reveal');io.observe(el);});
+window.onstraReveal=true;
+})();
+</script>
 </body>
 </html>
 `;
