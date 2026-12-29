@@ -9,8 +9,37 @@ const photo = (w, h, sizes) => `<picture>
 const smallPhoto = photo(160, 170, '80px');
 export { photo, smallPhoto };
 
-const ICONS = {"ads":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\"/><path d=\"M12 3v2M21 12h-2\"/>","pin":"<path d=\"M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>","code":"<path d=\"M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15\"/>","shield":"<path d=\"M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3z\"/><path d=\"m8.8 12 2.2 2.2 4.3-4.4\"/>","key":"<circle cx=\"8\" cy=\"14\" r=\"4\"/><path d=\"m11 11 9-9M17 5l2.5 2.5M14.5 7.5 17 10\"/>","chat":"<path d=\"M4 5h16v11H9l-5 4V5z\"/><path d=\"M8 9h8M8 12.5h5\"/>"};
+const ICONS = {
+  seo: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M8 11.5l2 2 3.5-4"/>',
+  meta: '<path d="M4 14c0-4 1.6-7 4-7 3.5 0 4.5 10 8 10 2.4 0 4-3 4-7s-1.6-7-4-7c-3.5 0-4.5 10-8 10-2.4 0-4-3-4-6z"/>',
+  social: '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/>',
+  ppc: '<path d="M5 4.5 18.5 12 12 13.8 9.6 20z"/><path d="m12.5 14.5 3.5 5"/>',"ads":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\"/><path d=\"M12 3v2M21 12h-2\"/>","pin":"<path d=\"M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>","code":"<path d=\"M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15\"/>","shield":"<path d=\"M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3z\"/><path d=\"m8.8 12 2.2 2.2 4.3-4.4\"/>","key":"<circle cx=\"8\" cy=\"14\" r=\"4\"/><path d=\"m11 11 9-9M17 5l2.5 2.5M14.5 7.5 17 10\"/>","chat":"<path d=\"M4 5h16v11H9l-5 4V5z\"/><path d=\"M8 9h8M8 12.5h5\"/>"};
 const iconEl = (n) => '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[n] + '</svg></span>';
+
+
+const TBC = '<span class="price-tbc">Price to confirm</span>';
+export const PACKAGES = [
+  { tag: 'Start here', name: 'Foundation', price: '$1,500', unit: 'One time fee', note: '50% deposit to start, 50% on delivery',
+    intro: 'Look established online before you spend on ads.',
+    items: ['Professional website with click to call and a contact form', 'Google Business Profile setup and optimization', 'Facebook business page and Instagram profile setup', 'You own every account and login'] },
+  { tag: 'Paid ads', name: 'Leads', price: '$2,000', unit: 'Per month, plus your ad spend', note: '3 month minimum',
+    intro: 'Google Ads management built around booked jobs.',
+    items: ['Google Ads setup and ongoing management', 'Call tracking included', 'You own your Google Ads account', 'At least one booked job in 30 days, or month two management is free', 'Live within 5 to 7 business days of kickoff'] },
+  { tag: 'Full service', name: 'Growth', price: '', unit: 'Per month', note: '',
+    intro: 'SEO, ads, and your Google profile managed together.',
+    items: ['SEO', 'Google Ads and PPC', 'Meta Ads', 'Google Business Profile', 'Web Design', 'Social Media'] },
+];
+export function packageCards() {
+  return PACKAGES.map((p, i) => `<article class="ptier${i === 2 ? ' pop' : ''}">
+<span class="ptier-tag">${p.tag}</span>
+<h3>${p.name}</h3>
+<p class="ptier-price">${p.price ? `<b>${p.price}</b>` : TBC}<span>${p.unit}</span></p>
+${p.note ? `<p class="ptier-note">${p.note}</p>` : ''}
+<p class="ptier-intro">${p.intro}</p>
+<ul class="check">${p.items.map((x) => `<li>${x}</li>`).join('')}</ul>
+${book('Book a free consultation', i === 2 ? 'btn btn-primary' : 'btn btn-solid')}
+</article>`).join('\n');
+}
 
 export const guaranteeSection = (dark = true) => `<section class="${dark ? 'dark' : 'bg-grey'}" id="guarantee" aria-labelledby="g-h"><div class="wrap split">
 <div><span class="eyebrow">Our guarantee</span><h2 id="g-h">At least one booked job in 30 days, or month two management is free.</h2>
@@ -25,38 +54,43 @@ export const guaranteeSection = (dark = true) => `<section class="${dark ? 'dark
 export const home = {
   path: '/',
   es: '/es/',
-  title: 'Onstra Marketing | Local Service Businesses Get Found and Get Booked',
-  desc: 'Onstra helps local service businesses nationwide get found and get booked with Google Ads, Google Business Profile, local SEO, and websites. 30 day guarantee. Se habla español.',
-  ogTitle: 'Onstra Marketing | Local Service Businesses Get Found and Get Booked',
+  title: 'Trusted Paid Ads and SEO Marketing Agency in Raleigh, North Carolina | Onstra',
+  desc: 'Trusted paid ads and SEO marketing agency in Raleigh, North Carolina. Onstra helps local service businesses nationwide with SEO, Google Ads, Meta Ads, and web design.',
+  ogTitle: 'Trusted Paid Ads and SEO Marketing Agency in Raleigh, North Carolina',
   ogAlt: 'Onstra Marketing for local service businesses nationwide',
   body: `<!-- 1 Hero -->
 <section class="hero hero-rs hero-prem" aria-labelledby="h1">
 <div class="wrap hero-prem-grid">
 <div class="hero-copy">
-<span class="eyebrow">Local Service Marketing · Nationwide</span>
-<h1 id="h1">Get found.<br><span class="h1-accent">Get booked.</span></h1>
+<span class="eyebrow">Full Service Marketing · Nationwide</span>
+<h1 id="h1">Trusted Paid Ads and SEO Marketing Agency in <span class="h1-accent">Raleigh, North Carolina</span></h1>
 <p class="lead">Honest marketing for local service businesses. More calls, more booked jobs.</p>
 <div class="btn-row">
-${book('Schedule Your First Call', 'btn btn-solid')}
-<a class="btn btn-ghost" href="#work">See Our Work</a>
+${book('Book a free consultation', 'btn btn-solid')}
+${tel('Call now', 'btn btn-ghost')}
 </div>
 <p class="hero-trust"><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 on Google</a><span>30 day guarantee</span><span>Se habla español</span></p>
 </div>
-<div class="hero-visual" aria-hidden="true">
-<div class="hv-card hv-search">
+<div class="hero-visual hv2" aria-hidden="true">
+<div class="sr-window">
+<div class="sr-top"><span class="sr-dots"><i></i><i></i><i></i></span><span class="sr-brand">Google</span></div>
 <div class="hv-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>ac repair near me</span></div>
-<div class="hv-ad"><span class="hv-tag">Sponsored</span><span class="hv-line w80"></span><span class="hv-line w55"></span></div>
-<div class="hv-row"><span class="hv-line w65"></span></div>
+<div class="sr-tabs"><span class="on">All</span><span>Maps</span><span>Images</span></div>
+<div class="sr-ad">
+<span class="sr-sponsored">Sponsored</span>
+<span class="sr-url">yourcompany.com</span>
+<span class="sr-title">AC Repair and Installation</span>
+<span class="sr-meta">Your Google Ads result, shown to people searching right now</span>
 </div>
-<div class="hv-phone">
-<div class="hv-notch"></div>
-<div class="hv-call">
-<span class="hv-call-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-<span class="hv-call-t">Incoming call</span>
-<span class="hv-call-s">From your Google Ads</span>
+<div class="sr-pack">
+<span class="sr-pack-h">Map results</span>
+<div class="sr-map"></div>
+<div class="sr-biz">
+<span class="sr-biz-name">Your Business</span>
+<span class="sr-stars"><svg viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.3 5 16.9l.9-5.6-4-3.9 5.6-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.3 5 16.9l.9-5.6-4-3.9 5.6-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.3 5 16.9l.9-5.6-4-3.9 5.6-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.3 5 16.9l.9-5.6-4-3.9 5.6-.8z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.3 5 16.9l.9-5.6-4-3.9 5.6-.8z"/></svg><b>5.0</b></span>
+<span class="sr-biz-sub">Google Business Profile</span>
 </div>
-<div class="hv-booked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Job booked</span></div>
-<div class="hv-slot"><span class="hv-line w70"></span><span class="hv-line w45"></span></div>
+</div>
 </div>
 <span class="hv-example">Example</span>
 </div>
@@ -84,12 +118,15 @@ ${book('Schedule Your First Call', 'btn btn-solid')}
 <div class="wrap">
 <div class="sec-head">
 <span class="eyebrow">What We Do</span>
-<h2 id="svc-h">Three ways we bring in jobs</h2>
+<h2 id="svc-h">Full service marketing for local businesses</h2>
 </div>
-<div class="svc3">
-<article class="svc-card"><span class="svc-no">01</span>${iconEl('ads')}<h3>Google Ads</h3><p>Ads that bring calls from people ready to hire.</p></article>
-<article class="svc-card"><span class="svc-no">02</span>${iconEl('pin')}<h3>Google Profile and Local SEO</h3><p>Show up on Maps when nearby customers search.</p></article>
-<article class="svc-card"><span class="svc-no">03</span>${iconEl('code')}<h3>Websites</h3><p>Fast, clear sites built to turn visits into calls.</p></article>
+<div class="svc3 svc6">
+<article class="svc-card">${iconEl('seo')}<h3>SEO</h3><p>Rank higher in Google for the searches that bring customers.</p></article>
+<article class="svc-card">${iconEl('ads')}<h3>Google Ads</h3><p>Search ads that bring calls from people ready to hire.</p></article>
+<article class="svc-card">${iconEl('meta')}<h3>Meta Ads</h3><p>Facebook and Instagram ads that keep your name in front of local customers.</p></article>
+<article class="svc-card">${iconEl('pin')}<h3>Google Business Profile</h3><p>Show up on Maps when nearby customers search.</p></article>
+<article class="svc-card">${iconEl('ppc')}<h3>PPC</h3><p>Pay per click campaigns managed around real leads, not clicks.</p></article>
+<article class="svc-card">${iconEl('code')}<h3>Web Design</h3><p>Fast, clear websites built to turn visits into calls.</p></article>
 </div>
 <p class="sec-foot"><a class="ulink" href="/hvac-marketing-services-north-carolina/">See all services</a></p>
 </div>
@@ -127,7 +164,7 @@ ${book('Schedule Your First Call', 'btn btn-solid')}
 <article class="proof-tile">
 <p class="proof-kicker">Clayton, NC</p>
 <h3>Mars Heating and Air</h3>
-<p>A 19 page website with real job photos and verified reviews. Not launched yet.</p>
+<p>A 19 page website with real job photos, service and town pages, and verified reviews.</p>
 </article>
 </div>
 <p class="sec-foot"><a class="ulink" href="/google-ads-for-hvac-companies-north-carolina/">More about our HVAC work</a></p>
@@ -151,6 +188,21 @@ ${book('Schedule Your First Call', 'btn btn-solid')}
 <div><p class="guar-k">Our guarantee</p><p class="guar-t">At least one booked job in your first 30 days, or month two of management is free.</p></div>
 <a class="btn btn-primary" href="#lead-form">Get Your Free Plan</a>
 </div>
+</div>
+</section>
+
+<!-- Packages -->
+<section class="dark pkg-sec" id="packages" aria-labelledby="pkg-h">
+<div class="wrap">
+<div class="sec-head">
+<span class="eyebrow">Packages</span>
+<h2 id="pkg-h">Pick the plan that fits your business</h2>
+<p class="lead">Clear packages, from building your online foundation to running your ads and SEO together.</p>
+</div>
+<div class="ptiers">
+${packageCards()}
+</div>
+<p class="sec-foot"><a class="ulink" href="/packages/">Compare packages</a></p>
 </div>
 </section>
 
@@ -184,7 +236,7 @@ ${book('Schedule Your First Call', 'btn btn-solid')}
 <p class="lead">We will call you back with an honest look at your market.</p>
 <div class="contact-direct">
 <a class="phone-link" href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a>
-<p style="margin:0"><a class="ulink" href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>Or schedule a free 15 minute call</a></p>
+<p style="margin:0"><a class="ulink" href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>Or book a free consultation</a></p>
 </div>
 </div>
 ${leadForm({ location: 'home_bottom', page: '/', heading: 'Request your free plan', sub: 'Takes under a minute.', h: 'h3' })}
@@ -198,24 +250,24 @@ const svcFaq = [
   ['Is call tracking extra?', 'No. Call tracking is included, so every call from your marketing is counted and you can see which source it came from.'],
 ];
 export const services = {
-  path: '/hvac-marketing-services-north-carolina/', title: 'HVAC Marketing Services in North Carolina | Onstra',
-  ogAlt: 'Onstra: HVAC marketing services in North Carolina',
-  desc: 'Google Ads, Local Services Ads, Meta ads, SEO, websites, Google Business Profile, and a follow up system for HVAC companies. Call tracking included.',
+  path: '/hvac-marketing-services-north-carolina/', title: 'Marketing Services: SEO, Google Ads, Meta Ads and Web Design | Onstra',
+  ogAlt: 'Onstra: marketing services for local service businesses',
+  desc: 'Full service marketing for local service businesses: SEO, Google Ads, PPC, Meta Ads, Google Business Profile, web design, and social media. Call tracking included.',
   crumbs: [['Services', '/hvac-marketing-services-north-carolina/']],
-  schema: [{ '@type': 'ItemList', name: 'Onstra HVAC marketing services', itemListElement: ['Google Ads management', 'Local Services Ads management', 'Meta ads', 'SEO for HVAC companies', 'HVAC websites', 'Google Business Profile management', 'Follow up system: missed call text back, estimate follow up, review requests, seasonal reminders'].map((n, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: n, provider: { '@id': `${SITE.origin}/#business` }, serviceType: 'HVAC marketing' } })) }, faqSchema(svcFaq)],
+  schema: [{ '@type': 'ItemList', name: 'Onstra marketing services', itemListElement: ['Google Ads management', 'Local Services Ads management', 'Meta ads', 'SEO', 'Web design', 'Google Business Profile management', 'Follow up system: missed call text back, estimate follow up, review requests, seasonal reminders'].map((n, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: n, provider: { '@id': `${SITE.origin}/#business` }, serviceType: 'HVAC marketing' } })) }, faqSchema(svcFaq)],
   body: `<section class="page-hero"><div class="wrap">{{crumbs}}<span class="eyebrow">Services</span>
-<h1>HVAC marketing services in North Carolina that end in booked jobs.</h1>
-<p class="lead">Our HVAC marketing services in North Carolina bring in calls from Google and ads, then make sure fewer of them slip away. Every plan includes call tracking, plain English reporting, and accounts in your name.</p>
+<h1>Full service marketing that ends in booked jobs.</h1>
+<p class="lead">We help local service businesses get found with SEO, Google Ads, Meta Ads, and web design, then make sure fewer calls slip away. Every plan includes call tracking, plain English reporting, and accounts in your name.</p>
 <div class="btn-row">${book()}${tel()}</div></div></section>
 
 <section aria-labelledby="g1"><div class="wrap">
-<span class="eyebrow">Get found</span><h2 id="g1">HVAC marketing services in North Carolina: calls from Google and ads</h2>
+<span class="eyebrow">Get found</span><h2 id="g1">Get found: SEO, Google Ads, and your Google profile</h2>
 <div class="grid g2">
 <div class="card accent" id="google-ads">${icon('search')}<h3>Google Ads (PPC)</h3><p>Puts your company at the top of Google when homeowners search for AC repair, furnace repair, heat pump service, or a new system. You pay per click, and we build campaigns around the jobs you want and the towns you serve.</p><ul class="check"><li>Search campaigns split by repair, emergency, and replacement</li><li>Negative keywords so you are not paying for job seekers and DIY searches</li><li>Ad spend paid straight to Google in your account</li></ul></div>
 <div class="card accent" id="local-services-ads">${icon('shield')}<h3>Local Services Ads</h3><p>The Google Guaranteed listings at the very top of results, where homeowners can call you directly. You pay per lead, not per click. We handle setup, verification help, budgets, and lead disputes.</p><ul class="check"><li>Help getting through Google screening</li><li>Service and town settings matched to the work you want</li><li>Weekly check on lead quality</li></ul></div>
 <div class="card accent" id="meta-ads">${icon('meta')}<h3>Meta ads (Facebook and Instagram)</h3><p>Keeps your name in front of homeowners in your service area before they need you, with tune up offers, replacement financing promos, and seasonal pushes.</p><ul class="check"><li>Offers built for your slow months</li><li>Audiences limited to your towns</li><li>Leads sent to you right away</li></ul></div>
 <div class="card accent" id="google-business-profile">${icon('pin')}<h3>Google Business Profile</h3><p>Your listing in Google Maps is often the first thing a homeowner sees. We clean it up, keep it active with photos and posts, and make sure your services and service area are right.</p><ul class="check"><li>Categories, services, and service area set correctly</li><li>Regular posts and photos</li><li>Review replies drafted for you</li></ul></div>
-<div class="card accent" id="seo">${icon('chart')}<h3>SEO for HVAC companies</h3><p>Helps you rank in the map pack and organic results for your services and towns, so more calls come in without paying per click. It takes longer than ads, and we will be honest about the timeline.</p><ul class="check"><li>Service and town pages written for real homeowners</li><li>Technical fixes, speed, and schema</li><li>Listings with the same name, address, and phone everywhere</li></ul></div>
+<div class="card accent" id="seo">${icon('chart')}<h3>SEO</h3><p>Helps you rank in the map pack and organic results for your services and towns, so more calls come in without paying per click. It takes longer than ads, and we will be honest about the timeline.</p><ul class="check"><li>Service and town pages written for real homeowners</li><li>Technical fixes, speed, and schema</li><li>Listings with the same name, address, and phone everywhere</li></ul></div>
 <div class="card accent" id="websites">${icon('screen')}<h3>Websites</h3><p>A fast, mobile first site built to turn visitors into calls, with your phone number and a short form front and center. Built to load quickly on a phone in a parking lot.</p><ul class="check"><li>Click to call and short quote forms</li><li>Pages for each service and main town</li><li>Tracking so you know which page brought the call</li></ul></div>
 </div></div></section>
 

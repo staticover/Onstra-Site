@@ -86,7 +86,7 @@ ${towns(['Asheville', 'Hendersonville', 'Boone', 'Waynesville', 'Brevard', 'Blac
 <p class="lead">If your shop is in another state, we can still run ads, Local Services Ads, follow up, and reporting by phone and video. Your campaigns target your towns.</p></div>
 <p><a class="btn btn-ghost" href="/areas/">See all areas we serve</a></p>
 </div></section>
-${band({ title: 'Running an HVAC shop in North Carolina?', text: 'Book a free 15 minute call. We will look at your towns and tell you honestly how we would plan the work.' })}`,
+${band({ title: 'Running an HVAC shop in North Carolina?', text: 'Book a free consultation. We will look at your towns and tell you honestly how we would plan the work.' })}`,
 };
 
 const claytonTowns = ['Clayton', 'Smithfield', 'Selma', 'Benson', 'Four Oaks', 'Kenly', 'Princeton', 'Pine Level', 'Archer Lodge', "Wilson's Mills", 'Cleveland', 'Garner'];
@@ -138,7 +138,7 @@ ${towns(claytonTowns)}
 <div><span class="eyebrow">What we prioritize here</span><h2 id="pl-h">HVAC marketing in Clayton, NC: a local plan, not a generic metro plan.</h2></div>
 <ul class="check"><li>Google Business Profile cleanup so Clayton and Johnston County homeowners can find you and trust you</li><li>Local Services Ads for the towns you want, not a map that sends you across the whole Triangle</li><li>Google Ads split by repair, emergency, and replacement, limited to your drive time</li><li>Missed call text back and estimate follow up, because a lead in Clayton will not wait long</li><li>Review requests after every job, which matter in a county where people still ask their neighbors</li></ul>
 </div></section>
-${band({ title: 'Running an HVAC shop in Clayton or Johnston County?', text: 'Book a free 15 minute call. If you are close by, we are happy to meet in person.' })}`,
+${band({ title: 'Running an HVAC shop in Clayton or Johnston County?', text: 'Book a free consultation. If you are close by, we are happy to meet in person.' })}`,
 };
 
 function cityPage({ path, title, ogAlt, desc, crumb, h1, eyebrow, lead, schemaCities, schemaCounties, faqItems, bodyMain }) {
@@ -151,7 +151,7 @@ function cityPage({ path, title, ogAlt, desc, crumb, h1, eyebrow, lead, schemaCi
 <p class="lead">${lead}</p>
 <div class="btn-row">${book()}${tel()}</div></div></section>
 ${bodyMain}
-${band({ title: 'Running an HVAC shop in this market?', text: 'Book a free 15 minute call. We will look at your towns and tell you honestly how we would start.' })}`,
+${band({ title: 'Running an HVAC shop in this market?', text: 'Book a free consultation. We will look at your towns and tell you honestly how we would start.' })}`,
   };
 }
 
@@ -420,5 +420,5 @@ export const areas = {
 <p class="lead">If your HVAC shop is in another state, we can still run your ads, Local Services Ads, follow up, and reporting by phone and video. Your campaigns target the towns you serve. The same guarantee applies on paid ad plans with at least $1,000 a month in ad spend.</p></div>
 <div class="btn-row">${book()}${tel()}</div>
 </div></section>
-${band({ title: 'Not sure which page fits your towns?', text: 'Book a free 15 minute call. We will look at your service area and tell you honestly how we would plan it.' })}`,
+${band({ title: 'Not sure which page fits your towns?', text: 'Book a free consultation. We will look at your service area and tell you honestly how we would plan it.' })}`,
 };

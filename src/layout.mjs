@@ -5,7 +5,7 @@ const logo = readFileSync(new URL('./logo.svg', import.meta.url), 'utf8').trim()
 const logoNoAria = logo.replace('role="img" aria-label="Onstra"', 'aria-hidden="true"');
 
 export const NAV = [
-  ['/hvac-marketing-services-north-carolina/', 'Services'], ['/google-ads-for-hvac-companies-north-carolina/', 'HVAC'], ['/how-it-works/', 'How it works'],
+  ['/hvac-marketing-services-north-carolina/', 'Services'], ['/packages/', 'Packages'], ['/google-ads-for-hvac-companies-north-carolina/', 'HVAC'], ['/how-it-works/', 'How it works'],
   ['/about/', 'About'], ['/contact/', 'Contact'],
 ];
 
@@ -47,9 +47,9 @@ export function reviewsBlockEs() {
 </div>`;
 }
 
-export const tel = (label = `Call ${SITE.phoneDisplay}`, cls = 'btn btn-ghost') =>
+export const tel = (label = 'Call now', cls = 'btn btn-ghost') =>
   `<a class="${cls}" href="tel:${SITE.phoneE164}" data-track="call">${label}</a>`;
-export const book = (label = 'Book a free 15 minute call', cls = 'btn btn-solid') =>
+export const book = (label = 'Book a free consultation', cls = 'btn btn-solid') =>
   `<a class="${cls}" href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>${label}</a>`;
 
 const ICONS = {
@@ -72,38 +72,38 @@ export const icon = (n) => `<div class="icon" aria-hidden="true"><svg viewBox="0
 
 export const ES_TRUST = 'Hablamos español: su llamada es en español.';
 let formCount = 0;
-export function leadForm({ location, page, heading = 'Get your free marketing plan', sub = 'Takes under a minute. We review your market and call you back with honest next steps.', h = 'h2' }) {
+export function leadForm({ location, page, heading = 'Tell us about your business', sub = 'A few details help us prepare an honest plan before we call.', h = 'h2' }) {
   const n = ++formCount;
   const id = (f) => `f${n}-${f}`;
-  return `<form class="form-card" name="hvac-lead" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website" aria-labelledby="${id('h')}">
+  const services = ['Google Ads', 'Meta Ads', 'SEO', 'Google Business Profile', 'PPC', 'Web Design', 'Social Media'];
+  return `<form class="form-card form-prequal" name="hvac-lead" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website" aria-labelledby="${id('h')}">
 <input type="hidden" name="form-name" value="hvac-lead">
 <input type="hidden" name="form_location" value="${location}">
 <input type="hidden" name="page" value="${page}">
 <p class="hidden"><label>Leave this empty <input type="text" name="company-website" tabindex="-1" autocomplete="off"></label></p>
 <${h} id="${id('h')}">${heading}</${h}>
 <p class="sub">${sub}</p>
-<p class="guar-chip">At least one booked job in your first 30 days, or month two management is free.</p>
 <div class="fields">
 <div><label for="${id('name')}">Your name</label><input id="${id('name')}" name="name" type="text" autocomplete="name" required></div>
-<div><label for="${id('phone')}">Phone number</label><input id="${id('phone')}" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-<div class="full"><label for="${id('company')}">Business name</label><input id="${id('company')}" name="company" type="text" autocomplete="organization" required></div>
-<div><label for="${id('need')}">What do you need help with?</label><select id="${id('need')}" name="service_need" required>
-<option value="">Choose one</option>
-<option>Google Ads</option>
-<option>Google Business Profile and local SEO</option>
-<option>New website</option>
-<option>Full marketing setup</option>
-<option>Not sure yet</option>
-</select></div>
+<div><label for="${id('company')}">Business name</label><input id="${id('company')}" name="company" type="text" autocomplete="organization" required></div>
+<div><label for="${id('phone')}">Phone</label><input id="${id('phone')}" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div><label for="${id('email')}">Email</label><input id="${id('email')}" name="email" type="email" autocomplete="email" required></div>
+<div class="full"><label for="${id('desc')}">Describe your business</label><input id="${id('desc')}" name="business_description" type="text" placeholder="For example: family owned plumbing company in Raleigh"></div>
+<div><label for="${id('budget')}">Monthly marketing budget</label><select id="${id('budget')}" name="monthly_marketing_budget" required>
+<option value="">Choose one</option><option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 or more</option><option>Not sure yet</option></select></div>
+<div><label for="${id('years')}">Years in business</label><select id="${id('years')}" name="years_in_business">
+<option value="">Choose one</option><option>Less than 1 year</option><option>1 to 3 years</option><option>3 to 5 years</option><option>5 to 10 years</option><option>More than 10 years</option></select></div>
+<div><label for="${id('start')}">Looking to start when?</label><select id="${id('start')}" name="start_timing">
+<option value="">Choose one</option><option>ASAP</option><option>Within 30 days</option><option>1 to 3 months</option><option>Just researching</option></select></div>
 <div><label for="${id('heard')}">How did you hear about us?</label><select id="${id('heard')}" name="referral_source">
-<option value="">Choose one</option>
-<option>Google Search</option>
-<option>Google Maps</option>
-<option>Referral</option>
-<option>Social media</option>
-<option>Email or outreach</option>
-<option>Other</option>
-</select></div>
+<option value="">Choose one</option><option>Google Search</option><option>Google Maps</option><option>Referral</option><option>Social media</option><option>Email or outreach</option><option>Other</option></select></div>
+<fieldset class="full svc-checks">
+<legend>Services interested in</legend>
+<div class="svc-check-grid">
+${services.map((sv, i) => `<label class="svc-check" for="${id('svc' + i)}"><input id="${id('svc' + i)}" type="checkbox" name="services_interested" value="${sv}"><span>${sv}</span></label>`).join('')}
+</div>
+</fieldset>
+<div class="full"><label for="${id('help')}">How can we help?</label><textarea id="${id('help')}" name="help_needed"></textarea></div>
 </div>
 <div class="consent-row">
 <input id="${id('sms')}" name="sms_consent" type="checkbox" value="yes">
@@ -142,8 +142,8 @@ export function leadFormEs({ location, page, heading = 'Reciba su plan de market
 </form>`;
 }
 
-export function band({ title = 'Want an honest look at your marketing?', text = 'Book a free 15 minute call. We look at your ads, your Google listing, and how your calls get followed up, and tell you what we would change. If we are not the right fit, we will say so.' } = {}) {
-  return `<section><div class="wrap"><div class="band"><div><h2>${title}</h2><p class="lead">${text}</p></div><div class="btn-row">${book()}${tel(`Call ${SITE.phoneDisplay}`, 'btn btn-ghost')}</div></div></div></section>`;
+export function band({ title = 'Want an honest look at your marketing?', text = 'Book a free consultation. We look at your ads, your Google listing, and how your calls get followed up, and tell you what we would change. If we are not the right fit, we will say so.' } = {}) {
+  return `<section><div class="wrap"><div class="band"><div><h2>${title}</h2><p class="lead">${text}</p></div><div class="btn-row">${book()}${tel('Call now', 'btn btn-ghost')}</div></div></div></section>`;
 }
 
 export function faq(items) {
@@ -155,7 +155,7 @@ const ORG = {
   '@type': 'ProfessionalService', '@id': `${SITE.origin}/#business`, name: 'Onstra', alternateName: 'Onstra Marketing',
   url: `${SITE.origin}/`, telephone: '+1-919-295-0791', email: SITE.email,
   image: `${SITE.origin}${SITE.ogImage}`, logo: `${SITE.origin}/assets/onstra-logo.svg`,
-  description: 'Digital marketing for local service businesses nationwide, with deep proof in HVAC: Google Ads, Google Business Profile, local SEO, and fast websites. Home based in Clayton, North Carolina, serving clients in English and Spanish.',
+  description: 'Digital marketing for local service businesses nationwide, with deep proof in HVAC: SEO, Google Ads, Google Business Profile, Meta Ads, and web design. Home based in Clayton, North Carolina, serving clients in English and Spanish.',
   address: { '@type': 'PostalAddress', addressLocality: 'Clayton', addressRegion: 'NC', addressCountry: 'US' },
   areaServed: [{ '@type': 'State', name: 'North Carolina' }, { '@type': 'AdministrativeArea', name: 'Johnston County, NC' }, { '@type': 'City', name: 'Clayton, NC' }, { '@type': 'Country', name: 'United States' }],
   founder: { '@type': 'Person', '@id': `${SITE.origin}/about/#christopher`, name: 'Christopher Nieves', jobTitle: 'CEO' },
@@ -281,7 +281,7 @@ function footerEn(p, _l) {
   return `<footer class="site-footer"><div class="wrap">
 <div class="foot">
 <div><a class="brand" href="/" aria-label="Onstra home">${logoNoAria}</a>
-<p style="margin-top:12px">We help local service businesses nationwide get found and get booked through Google Ads, Google Business Profile, local SEO, and fast websites. Home based in Clayton, North Carolina. Se habla español.</p>
+<p style="margin-top:12px">We help local service businesses nationwide get found and get booked through SEO, Google Ads, Google Business Profile, Meta Ads, and web design. Home based in Clayton, North Carolina. Se habla español.</p>
 <p><a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
 <div><h2>Services</h2><ul><li><a href="/hvac-marketing-services-north-carolina/#google-ads">Google Ads</a></li><li><a href="/hvac-marketing-services-north-carolina/#local-services-ads">Local Services Ads</a></li><li><a href="/hvac-marketing-services-north-carolina/#meta-ads">Meta ads</a></li><li><a href="/hvac-marketing-services-north-carolina/#seo">SEO</a></li><li><a href="/hvac-marketing-services-north-carolina/#websites">Websites</a></li><li><a href="/hvac-marketing-services-north-carolina/#follow-up">Follow up system</a></li></ul></div>
 <div><h2>Areas</h2><ul>
@@ -387,7 +387,7 @@ ${langLink}
 ${body}
 </main>
 ${es ? footerEs() : footerEn(p, langLink)}
-<nav class="mbar" aria-label="${es ? 'Llamar o reservar' : 'Call or book'}">${es ? tel('Llama ahora', 'btn btn-ghost') + book('Reservar llamada', 'btn btn-solid') : tel('(919) 295 0791', 'btn btn-ghost') + book('Schedule a Call', 'btn btn-solid')}</nav>
+<nav class="mbar" aria-label="${es ? 'Llamar o reservar' : 'Call or book'}">${es ? tel('Llama ahora', 'btn btn-ghost') + book('Reservar llamada', 'btn btn-solid') : tel('Call now', 'btn btn-ghost') + book('Book a free consultation', 'btn btn-solid')}</nav>
 ${cookieBanner(es)}
 ${trackingScript()}
 ${COOKIE_SCRIPT}

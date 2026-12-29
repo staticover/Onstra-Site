@@ -46,7 +46,7 @@ export const homeEs = {
 <div><span class="eyebrow">Marketing para contratistas de HVAC en Carolina del Norte y todo el país</span>
 <h1 id="hero-h">Más trabajos agendados para su negocio de HVAC. <span class="hl">Con garantía en sus primeros 30 días.</span></h1>
 <p class="lead">Le ayudamos a conseguir más clientes para su negocio de aire acondicionado y calefacción con publicidad en Google, anuncios y seguimiento a su propia lista de clientes. Somos un socio de crecimiento, no gurús que le hablan de "escalar su marca".</p>
-<div class="btn-row">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
+<div class="btn-row">${book('Reservar una consulta gratis')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p>
 <ul class="facts"><li>Una tarifa mensual fija, nunca un porcentaje de la inversión en anuncios</li><li>Usted es dueño de sus cuentas de anuncios</li><li>Seguimiento de llamadas incluido</li><li>Anuncios activos en 5 a 7 días hábiles</li></ul></div>
 ${leadFormEs({ location: 'es_home_hero', page: '/es/' })}
@@ -89,7 +89,7 @@ ${leadFormEs({ location: 'es_home_hero', page: '/es/' })}
 <section class="bg-grey" aria-labelledby="how-h"><div class="wrap">
 <span class="eyebrow">Cómo funciona</span><h2 id="how-h">Sencillo, y usted siempre sabe lo que está pasando.</h2>
 <ol class="steps four">
-<li><h3>Llamada gratis de 15 minutos</h3><p>Hablamos de sus pueblos, de los trabajos que quiere más y de su presupuesto. Si no somos la mejor opción para usted, se lo decimos.</p></li>
+<li><h3>Consulta gratis</h3><p>Hablamos de sus pueblos, de los trabajos que quiere más y de su presupuesto. Si no somos la mejor opción para usted, se lo decimos.</p></li>
 <li><h3>Auditoría y plan gratis</h3><p>Revisamos sus anuncios, su perfil de Google, su sitio web y cómo se les da seguimiento a las llamadas, y le recomendamos la mezcla correcta.</p></li>
 <li><h3>Activo en 5 a 7 días hábiles</h3><p>Cuentas a su nombre, seguimiento de llamadas listo, seguimiento a clientes activado y campañas en marcha dentro de 5 a 7 días hábiles después del inicio.</p></li>
 <li><h3>Reporte mensual y ajustes</h3><p>Cada mes usted ve lo que se gastó, las llamadas y los trabajos agendados, además de lo que vamos a cambiar después.</p></li>
@@ -130,8 +130,8 @@ ${reviewsBlockEs()}
 <section class="dark" id="empezar" aria-labelledby="cta-h"><div class="wrap hero-grid">
 <div><span class="eyebrow">Para empezar</span><h2 id="cta-h">Veamos qué hace falta para llenar su agenda.</h2>
 <p class="lead">Cuéntenos un poco de su empresa. Le respondemos con un análisis honesto de su mercado: qué buscan los dueños de casa, qué haría falta y si le conviene ahora.</p>
-<ul class="facts"><li>Sin contratos a largo plazo (mínimo de 3 meses)</li><li>Llamada gratis de 15 minutos</li><li>Anuncios activos en 5 a 7 días hábiles</li><li>Seguimiento de llamadas incluido</li></ul>
-<div class="btn-row">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
+<ul class="facts"><li>Sin contratos a largo plazo (mínimo de 3 meses)</li><li>Consulta gratis</li><li>Anuncios activos en 5 a 7 días hábiles</li><li>Seguimiento de llamadas incluido</li></ul>
+<div class="btn-row">${book('Reservar una consulta gratis')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p></div>
 ${leadFormEs({ location: 'es_home_bottom', page: '/es/', heading: 'Envíenos unos datos' })}
 </div></section>`,
@@ -154,7 +154,7 @@ export const landingEs = {
   body: `<section class="hero" aria-labelledby="lp-h"><div class="wrap hero-grid">
 <div>{{crumbs}}<span class="eyebrow">Para dueños de negocios de HVAC</span>
 <h1 id="lp-h">Anuncios en Google para empresas de HVAC en Carolina del Norte que agendan trabajos, <span class="hl">no solo clics.</span></h1>
-<p class="lead">Manejamos anuncios en Google para empresas de HVAC en Carolina del Norte y en todo el país. Reserve una llamada gratis de 15 minutos y reciba una auditoría gratis de sus anuncios y de su seguimiento. Le mostramos dónde se están escapando las llamadas y los estimados, y qué haríamos al respecto.</p>
+<p class="lead">Manejamos anuncios en Google para empresas de HVAC en Carolina del Norte y en todo el país. Reserve una consulta gratis y reciba una auditoría gratis de sus anuncios y de su seguimiento. Le mostramos dónde se están escapando las llamadas y los estimados, y qué haríamos al respecto.</p>
 <ul class="facts"><li>Al menos un trabajo agendado en 30 días, o el segundo mes de administración es gratis</li><li>Usted es dueño de sus cuentas de anuncios</li><li>Seguimiento de llamadas incluido</li><li>Activo en 5 a 7 días hábiles</li></ul>
 <div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p></div>
@@ -194,7 +194,7 @@ ${leadFormEs({ location: 'es_lp_hero', page: '/es/anuncios-en-google-hvac-caroli
 </div></div></section>
 
 <section class="dark" aria-labelledby="hw-h"><div class="wrap"><span class="eyebrow">Cómo funciona</span><h2 id="hw-h">Cuatro pasos, sin sorpresas</h2>
-<ol class="steps four"><li><h3>Llamada gratis</h3><p>15 minutos sobre sus pueblos, sus trabajos y su presupuesto.</p></li><li><h3>Auditoría gratis</h3><p>Un análisis honesto de sus anuncios, su perfil, su sitio y su seguimiento.</p></li><li><h3>Lanzamiento</h3><p>Cuentas a su nombre, seguimiento listo, activo en 5 a 7 días hábiles.</p></li><li><h3>Reporte</h3><p>Cada mes: inversión, llamadas, trabajos agendados y próximos pasos.</p></li></ol></div></section>
+<ol class="steps four"><li><h3>Consulta gratis</h3><p>Hablamos de sus pueblos, sus trabajos y su presupuesto.</p></li><li><h3>Auditoría gratis</h3><p>Un análisis honesto de sus anuncios, su perfil, su sitio y su seguimiento.</p></li><li><h3>Lanzamiento</h3><p>Cuentas a su nombre, seguimiento listo, activo en 5 a 7 días hábiles.</p></li><li><h3>Reporte</h3><p>Cada mes: inversión, llamadas, trabajos agendados y próximos pasos.</p></li></ol></div></section>
 
 <section aria-labelledby="ck-h"><div class="wrap split">
 <div><span class="eyebrow">¿Nos está investigando?</span><h2 id="ck-h">Bien. Debería hacerlo.</h2>
@@ -229,6 +229,6 @@ export const thanksEs = {
   body: `<section class="page-hero"><div class="wrap center"><h1>Gracias, ya recibimos su información.</h1>
 <p class="lead">Christopher o alguien de nuestro equipo revisará su área de servicio y se comunicará pronto con un análisis honesto de lo que nuestro marketing podría hacer por usted.</p>
 <p class="lead">¿Prefiere hablar ya?</p>
-<div class="btn-row" style="justify-content:center">${book('Reservar una llamada gratis de 15 minutos')}${tel('Llama al ' + SITE.phoneDisplay)}</div></div></section>
+<div class="btn-row" style="justify-content:center">${book('Reservar una consulta gratis')}${tel('Llama al ' + SITE.phoneDisplay)}</div></div></section>
 <section><div class="wrap center"><p><a class="btn btn-ghost" href="/es/">Volver al inicio</a></p></div></section>`,
 };

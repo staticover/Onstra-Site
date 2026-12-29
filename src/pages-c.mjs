@@ -12,14 +12,14 @@ const lpFaq = [
 ];
 export const landing = {
   path: '/google-ads-for-hvac-companies-north-carolina/', es: '/es/anuncios-en-google-hvac-carolina-del-norte/', title: 'Google Ads for HVAC Companies in North Carolina | Free Audit | Onstra',
-  desc: 'HVAC marketing built around booked jobs: Google Ads, Local Services Ads, SEO, and follow up. Free 15 minute call and free audit. 30 day guarantee.',
+  desc: 'HVAC marketing built around booked jobs: Google Ads, Local Services Ads, SEO, and follow up. Free consultation and free audit. 30 day guarantee.',
   crumbs: [['HVAC marketing', '/google-ads-for-hvac-companies-north-carolina/']], schema: [faqSchema(lpFaq), { '@type': 'Service', name: 'HVAC marketing', serviceType: 'HVAC marketing', provider: { '@id': `${SITE.origin}/#business` }, areaServed: [{ '@type': 'State', name: 'North Carolina' }, { '@type': 'Country', name: 'United States' }] }],
   body: `<section class="hero" aria-labelledby="lp-h"><div class="wrap hero-grid">
 <div>{{crumbs}}<span class="eyebrow">For HVAC owners</span>
 <h1 id="lp-h">Google Ads for HVAC companies in North Carolina that book jobs, <span class="hl">not just clicks.</span></h1>
-<p class="lead">We manage Google Ads for HVAC companies in North Carolina and across the country. Get a free 15 minute call and a free audit of your ads and follow up. We show you where calls and estimates are slipping away, and what we would do about it.</p>
+<p class="lead">We manage Google Ads for HVAC companies in North Carolina and across the country. Book a free consultation and a free audit of your ads and follow up. We show you where calls and estimates are slipping away, and what we would do about it.</p>
 <ul class="facts"><li>At least one booked job in 30 days, or month two management is free</li><li>You own your ad accounts</li><li>Call tracking included</li><li>Live in 5 to 7 business days</li></ul>
-<div class="btn-row">${book('Book my free audit call')}${tel()}</div></div>
+<div class="btn-row">${book('Book a free consultation')}${tel()}</div></div>
 ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-carolina/', heading: 'Get your free audit', sub: 'Takes about a minute. We look at your ads, Google profile, and follow up, then call you with what we found.' })}
 </div></section>
 
@@ -43,7 +43,7 @@ ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-ca
 <article class="proof-card">
 <div class="proof-meta"><span>Clayton, NC</span><span class="proof-tag">19 page custom build</span></div>
 <h3>Mars Heating and Air</h3>
-<p>Built a custom 19 page HVAC website featuring real crew and Bryant equipment photography, verified 5 out of 5 customer reviews, local town pages, and WCAG 2.1 AA accessibility, currently in pre launch review.</p>
+<p>Built a custom 19 page HVAC website featuring real crew and Bryant equipment photography, verified 5 out of 5 customer reviews, service and town pages, and WCAG 2.1 AA accessibility.</p>
 </article>
 </div>
 </div></section>
@@ -69,7 +69,7 @@ ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-ca
 <p style="margin-top:20px"><a class="btn btn-ghost" href="/hvac-marketing-services-north-carolina/">All services</a> <a class="btn btn-ghost" href="/packages/">Packages</a></p></div></section>
 
 <section class="dark" aria-labelledby="hw-h"><div class="wrap"><span class="eyebrow">How it works</span><h2 id="hw-h">Four steps, no surprises</h2>
-<ol class="steps four"><li><h3>Free call</h3><p>15 minutes on your towns, jobs, and budget.</p></li><li><h3>Free audit</h3><p>An honest look at your ads, profile, site, and follow up.</p></li><li><h3>Launch</h3><p>Accounts in your name, tracking set, live in 5 to 7 business days.</p></li><li><h3>Report</h3><p>Monthly: spend, calls, booked jobs, and next steps.</p></li></ol></div></section>
+<ol class="steps four"><li><h3>Free consultation</h3><p>We talk through your towns, jobs, and budget.</p></li><li><h3>Free audit</h3><p>An honest look at your ads, profile, site, and follow up.</p></li><li><h3>Launch</h3><p>Accounts in your name, tracking set, live in 5 to 7 business days.</p></li><li><h3>Report</h3><p>Monthly: spend, calls, booked jobs, and next steps.</p></li></ol></div></section>
 
 <section aria-labelledby="ck-h"><div class="wrap split">
 <div><span class="eyebrow">Checking us out?</span><h2 id="ck-h">Good. You should.</h2>
@@ -91,7 +91,7 @@ ${faq(lpFaq)}</div></section>
 <section class="dark" aria-labelledby="lc-h"><div class="wrap hero-grid">
 <div><span class="eyebrow">Free audit</span><h2 id="lc-h">Find out where your calls are slipping away.</h2>
 <p class="lead">Fifteen minutes, no pressure. If we are not a fit, we will tell you and point you in a better direction.</p>
-<div class="btn-row">${book('Book my free audit call')}${tel()}</div></div>
+<div class="btn-row">${book('Book a free consultation')}${tel()}</div></div>
 ${leadForm({ location: 'lp_bottom', page: '/google-ads-for-hvac-companies-north-carolina/', heading: 'Send your details for a free audit', sub: 'We call you back with what we found.' })}
 </div></section>`,
 };
