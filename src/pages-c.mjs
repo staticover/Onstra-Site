@@ -74,7 +74,7 @@ ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-ca
 <section aria-labelledby="ck-h"><div class="wrap split">
 <div><span class="eyebrow">Checking us out?</span><h2 id="ck-h">Good. You should.</h2>
 <p class="lead">Before you hire anyone to spend your money, look them up. Here is where to start with us.</p>
-<div class="mini-founder"><div><strong>Christopher Nieves</strong><br>Founder and CEO. <a href="/about/">Read our story</a></div></div>
+<div class="mini-founder">${smallPhoto.replace('alt="Christopher Nieves, founder of Onstra"', 'alt="Christopher Nieves, founder of Onstra, which manages Google Ads for HVAC companies in North Carolina"')}<div><strong>Christopher Nieves</strong><br>Founder and CEO. <a href="/about/">Read our story</a></div></div>
 <p style="margin-top:18px"><a href="/about/">Read about us</a> or <a href="/how-it-works/">see exactly how we work</a>.</p></div>
 <div class="card accent"><h3>What you can hold us to</h3><ul class="check"><li>A written guarantee on monthly plans: 1 call in 30 days or the second month is free</li><li>Ad accounts and call tracking numbers in your name</li><li>A monthly report with spend, calls, missed calls, and booked jobs</li><li>No long term contracts beyond a 3 month minimum. You give 1 month (30 days) notice before you cancel</li><li>Someone you can call: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
 </div></section>

@@ -116,10 +116,11 @@ ${reviewsBlockEs()}
 <p class="lead">${WHERE}</p>
 </div></section>
 
-<section class="bg-grey" aria-labelledby="ab-h"><div class="wrap no-founder">
+<section class="bg-grey" aria-labelledby="ab-h"><div class="wrap split">
 <div><span class="eyebrow">Sobre Onstra</span><h2 id="ab-h">Una empresa basada en la fe que trata su negocio como si fuera propio.</h2>
 <div class="prose">${ABOUT_ES}</div>
 <ul class="values"><li>Servir primero</li><li>Números honestos</li><li>Sin contratos largos</li><li>Hecho para servicios del hogar</li><li>Usted es dueño de sus cuentas</li></ul></div>
+<figure class="portrait sm" style="margin:0">${photoEs(640, 678, '(min-width: 900px) 360px, 92vw')}<figcaption>Christopher Nieves, fundador y director general (CEO)</figcaption></figure>
 </div></section>
 
 <section aria-labelledby="faq-h"><div class="wrap"><div class="center"><span class="eyebrow">Preguntas frecuentes</span><h2 id="faq-h">Respuestas directas</h2></div>${faq(homeFaq)}</div></section>
@@ -196,7 +197,7 @@ ${leadFormEs({ location: 'es_lp_hero', page: '/es/anuncios-en-google-hvac-caroli
 <section aria-labelledby="ck-h"><div class="wrap split">
 <div><span class="eyebrow">¿Nos está investigando?</span><h2 id="ck-h">Bien. Debería hacerlo.</h2>
 <p class="lead">Antes de contratar a alguien para que gaste su dinero, búsquelo. Aquí tiene por dónde empezar con nosotros.</p>
-<div class="mini-founder"><div><strong>Christopher Nieves</strong><br>Fundador y director general (CEO).</div></div>
+<div class="mini-founder">${smallPhotoEs.replace('alt="Christopher Nieves, fundador de Onstra"', 'alt="Christopher Nieves, fundador de Onstra, que maneja anuncios en Google para empresas de HVAC en Carolina del Norte"')}<div><strong>Christopher Nieves</strong><br>Fundador y director general (CEO).</div></div>
 <p style="margin-top:18px"><a href="/es/">Conozca más sobre Onstra en la página de inicio</a>.</p></div>
 <div class="card accent"><h3>Lo que puede exigirnos</h3><ul class="check"><li>Una garantía por escrito: 1 llamada en 30 días o el segundo mes es gratis</li><li>Cuentas de anuncios y números de seguimiento de llamadas a su nombre</li><li>Un reporte mensual con inversión, llamadas, llamadas perdidas y trabajos agendados</li><li>Sin contratos a largo plazo más allá de un mínimo de 3 meses. Usted avisa con 1 mes (30 días) de anticipación antes de cancelar</li><li>Alguien a quien llamar: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
 </div></section>

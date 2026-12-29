@@ -93,13 +93,14 @@ export const about = {
   desc: 'Onstra was started by Christopher Nieves to take marketing off a business owner\'s plate. A faith based marketing agency for local service businesses, based in Clayton, NC.',
   crumbs: [['About', '/about/']],
   schema: [{ '@type': 'AboutPage', '@id': `${SITE.origin}/about/#about`, url: `${SITE.origin}/about/`, about: { '@id': `${SITE.origin}/#business` } },
-    { '@type': 'Person', '@id': `${SITE.origin}/about/#christopher`, name: 'Christopher Nieves', jobTitle: 'Founder and CEO', worksFor: { '@id': `${SITE.origin}/#business` } }],
+    { '@type': 'Person', '@id': `${SITE.origin}/about/#christopher`, name: 'Christopher Nieves', jobTitle: 'Founder and CEO', worksFor: { '@id': `${SITE.origin}/#business` }, image: `${SITE.origin}/assets/img/christopher-nieves-640.webp` }],
   body: `<section class="page-hero"><div class="wrap">{{crumbs}}<span class="eyebrow">About Onstra</span>
 <h1>We take marketing off your plate.</h1>
 <p class="lead">A faith based marketing company for HVAC and home service shops, based in Clayton, North Carolina.</p></div></section>
-<section aria-labelledby="st-h"><div class="wrap"><div class="no-founder">
+<section aria-labelledby="st-h"><div class="wrap split">
+<figure class="portrait" style="margin:0">${photo(640, 678, '(min-width: 900px) 460px, 92vw')}<figcaption>Christopher Nieves, founder and CEO</figcaption></figure>
 <div class="prose"><span class="eyebrow">Our story</span><h2 id="st-h">About our CEO</h2>
-${ABOUT}</div></div>
+${ABOUT}</div>
 </div></section>
 <section class="bg-grey" aria-labelledby="hw-h"><div class="wrap">
 <span class="eyebrow">How we work</span><h2 id="hw-h">What you can expect from us</h2>
