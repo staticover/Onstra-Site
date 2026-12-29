@@ -163,7 +163,14 @@ const ORG = {
 };
 
 function gtmHead() {
-  return `<!-- Google Tag Manager -->
+  return `<!-- Google Consent Mode v2: denied by default, updated from the saved cookie choice -->
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+try{var oc=JSON.parse(localStorage.getItem('onstra_cookie_consent')||'null');if(oc&&typeof oc==='object'){gtag('consent','update',{analytics_storage:oc.analytics?'granted':'denied',ad_storage:oc.marketing?'granted':'denied',ad_user_data:oc.marketing?'granted':'denied',ad_personalization:oc.marketing?'granted':'denied'});}}catch(e){}
+</script>
+<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -207,6 +214,68 @@ if(m)document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.open
 </script>`;
 }
 
+
+function cookieBanner(es) {
+  const t = es ? {
+    label: 'Aviso de cookies', title: 'Cookies en este sitio',
+    text: 'Usamos cookies necesarias para que el sitio funcione. Con su permiso, también usamos cookies de análisis y de marketing para entender cómo se usa el sitio.',
+    accept: 'Aceptar todo', reject: 'Rechazar todo', prefs: 'Preferencias', save: 'Guardar preferencias', close: 'Cerrar preferencias de cookies',
+    nec: 'Necesarias', necD: 'Necesarias para que el sitio funcione y para recordar su elección. Siempre activas.',
+    ana: 'Análisis', anaD: 'Nos ayudan a ver cómo los visitantes usan el sitio, con Google Analytics.',
+    mkt: 'Marketing', mktD: 'Se usan para medir anuncios y mostrar anuncios relevantes.',
+    always: 'Siempre activas', more: 'Lea nuestra política de privacidad (en inglés)', moreHref: '/privacy/#cookies',
+  } : {
+    label: 'Cookie notice', title: 'Cookies on this site',
+    text: 'We use necessary cookies to make this site work. With your permission, we also use analytics and marketing cookies to understand how the site is used.',
+    accept: 'Accept all', reject: 'Reject all', prefs: 'Preferences', save: 'Save preferences', close: 'Close cookie preferences',
+    nec: 'Necessary', necD: 'Needed for the site to work and to remember your choice. Always on.',
+    ana: 'Analytics', anaD: 'Help us see how visitors use the site, using Google Analytics.',
+    mkt: 'Marketing', mktD: 'Used to measure ads and show relevant ads.',
+    always: 'Always on', more: 'Read our privacy policy', moreHref: '/privacy/#cookies',
+  };
+  return `<section class="cookie" id="cookie-banner" role="region" aria-label="${t.label}" hidden>
+<div class="cookie-main">
+<p class="cookie-title">${t.title}</p>
+<p class="cookie-text">${t.text} <a href="${t.moreHref}"${es ? ' lang="en"' : ''}>${t.more}</a>.</p>
+<div class="cookie-actions cookie-actions-main">
+<button type="button" class="btn btn-primary btn-sm" data-cookie-accept>${t.accept}</button>
+<button type="button" class="btn btn-ghost btn-sm" data-cookie-reject>${t.reject}</button>
+<button type="button" class="btn btn-ghost btn-sm" data-cookie-prefs aria-expanded="false" aria-controls="cookie-prefs">${t.prefs}</button>
+</div>
+</div>
+<div class="cookie-prefs" id="cookie-prefs" hidden>
+<div class="cookie-opt"><div><span class="cookie-opt-name" id="ck-nec">${t.nec}</span><span class="cookie-opt-desc" id="ck-nec-d">${t.necD}</span></div><span class="cookie-always">${t.always}</span></div>
+<div class="cookie-opt"><div><label class="cookie-opt-name" for="ck-analytics">${t.ana}</label><span class="cookie-opt-desc" id="ck-ana-d">${t.anaD}</span></div><input type="checkbox" id="ck-analytics" role="switch" aria-describedby="ck-ana-d"></div>
+<div class="cookie-opt"><div><label class="cookie-opt-name" for="ck-marketing">${t.mkt}</label><span class="cookie-opt-desc" id="ck-mkt-d">${t.mktD}</span></div><input type="checkbox" id="ck-marketing" role="switch" aria-describedby="ck-mkt-d"></div>
+<div class="cookie-actions"><button type="button" class="btn btn-primary btn-sm" data-cookie-save>${t.save}</button></div>
+</div>
+</section>`;
+}
+
+const COOKIE_SCRIPT = `<script>
+(function(){
+var KEY='onstra_cookie_consent';
+var banner=document.getElementById('cookie-banner');if(!banner)return;
+var prefs=document.getElementById('cookie-prefs');
+var prefsBtn=banner.querySelector('[data-cookie-prefs]');
+var ana=document.getElementById('ck-analytics'),mkt=document.getElementById('ck-marketing');
+var lastFocus=null;
+function read(){try{var c=JSON.parse(localStorage.getItem(KEY)||'null');return c&&typeof c==='object'?c:null;}catch(e){return null;}}
+function apply(c){if(typeof gtag==='function')gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:c.marketing?'granted':'denied',ad_user_data:c.marketing?'granted':'denied',ad_personalization:c.marketing?'granted':'denied'});}
+function save(c){c.necessary=true;c.updated=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}apply(c);close();}
+function syncToggles(){var c=read()||{};ana.checked=!!c.analytics;mkt.checked=!!c.marketing;}
+function open(showPrefs,trigger){lastFocus=trigger||document.activeElement;banner.hidden=false;document.body.classList.add('cookie-open');syncToggles();prefs.hidden=!showPrefs;prefsBtn.setAttribute('aria-expanded',showPrefs?'true':'false');var f=showPrefs?ana:banner.querySelector('[data-cookie-accept]');if(f)f.focus();}
+function close(){banner.hidden=true;document.body.classList.remove('cookie-open');prefs.hidden=true;prefsBtn.setAttribute('aria-expanded','false');if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus();lastFocus=null;}
+banner.querySelector('[data-cookie-accept]').addEventListener('click',function(){save({analytics:true,marketing:true});});
+banner.querySelector('[data-cookie-reject]').addEventListener('click',function(){save({analytics:false,marketing:false});});
+banner.querySelector('[data-cookie-save]').addEventListener('click',function(){save({analytics:ana.checked,marketing:mkt.checked});});
+prefsBtn.addEventListener('click',function(){var show=prefs.hidden;prefs.hidden=!show;prefsBtn.setAttribute('aria-expanded',show?'true':'false');if(show)ana.focus();});
+document.querySelectorAll('[data-cookie-open]').forEach(function(b){b.addEventListener('click',function(){open(true,b);});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!banner.hidden&&read())close();});
+if(!read()){banner.hidden=false;document.body.classList.add('cookie-open');}
+})();
+</script>`;
+
 function footerEn(p, _l) {
   const switchHrefEn = p.es || '/es/';
   return `<footer class="site-footer"><div class="wrap">
@@ -227,7 +296,7 @@ function footerEn(p, _l) {
 <li><a href="/hvac-marketing-wilmington-nc/">Wilmington</a></li>
 <li><a href="/hvac-marketing-greenville-nc/">Greenville</a></li>
 </ul></div>
-<div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/packages/">Packages</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/packages/">Packages</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/privacy/#cookies">Cookies</a></li><li><button type="button" class="link-btn" data-cookie-open>Cookie preferences</button></li></ul></div>
 </div>
 <div class="foot-base"><span>&copy; ${SITE.year} Onstra. All rights reserved.</span>
 <div class="lang-switch"><a href="${switchHrefEn}" hreflang="es" lang="es">Español</a></div></div>
@@ -240,7 +309,7 @@ function footerEs() {
 <div><a class="brand" href="/es/" aria-label="Inicio de Onstra">${logoNoAria}</a>
 <p style="margin-top:12px">Ayudamos a las empresas de HVAC a conseguir más trabajos agendados con Google, anuncios y su propia lista de clientes. Con base en Clayton, condado de Johnston, Carolina del Norte, trabajando con empresas de HVAC en todo el país.</p>
 <p><a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
-<div><h2>Páginas</h2><ul><li><a href="/es/">Inicio</a></li><li><a href="/es/anuncios-en-google-hvac-carolina-del-norte/">Marketing para HVAC</a></li><li><a href="/privacy/" lang="en">Política de privacidad (en inglés)</a></li></ul></div>
+<div><h2>Páginas</h2><ul><li><a href="/es/">Inicio</a></li><li><a href="/es/anuncios-en-google-hvac-carolina-del-norte/">Marketing para HVAC</a></li><li><a href="/privacy/" lang="en">Política de privacidad (en inglés)</a></li><li><button type="button" class="link-btn" data-cookie-open>Preferencias de cookies</button></li></ul></div>
 <div><h2>Sitio en inglés</h2><ul><li><a href="/" lang="en">Onstra in English</a></li><li><a href="/packages/" lang="en">Packages</a></li><li><a href="/areas/" lang="en">Areas we serve</a></li></ul></div>
 </div>
 <div class="foot-base"><span>&copy; ${SITE.year} Onstra. Todos los derechos reservados.</span>
@@ -318,7 +387,9 @@ ${body}
 </main>
 ${es ? footerEs() : footerEn(p, langLink)}
 <nav class="mbar" aria-label="${es ? 'Llamar o reservar' : 'Call or book'}">${es ? tel('Llama ahora', 'btn btn-ghost') + book('Reservar llamada', 'btn btn-solid') : tel('(919) 295 0791', 'btn btn-ghost') + book('Schedule a Call', 'btn btn-solid')}</nav>
+${cookieBanner(es)}
 ${trackingScript()}
+${COOKIE_SCRIPT}
 </body>
 </html>
 `;
