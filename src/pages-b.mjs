@@ -1,47 +1,50 @@
 import { SITE } from './config.mjs';
 import { leadForm, band, faq, faqSchema, icon, tel, book } from './layout.mjs';
-import { photo, guaranteeSection, packageCards } from './pages-a.mjs';
+import { photo, guaranteeSection, packageCards, oneTimeSetup } from './pages-a.mjs';
 import { reviewsBlock } from './layout.mjs';
 
 const fee = `<p class="fee">One flat monthly fee<span>Never a percentage of ad spend</span></p>`;
 const pkgFaq = [
-  ['How much do the packages cost?', 'Launch is $1,500 one time, paid 50% to start and 50% on delivery. Local is $750 per month, with no ad spend needed. Pillar is $2,000 per month plus ad spend. Summit starts at $5,000 per month plus ad spend. Our fee is never a percentage of ad spend.'],
-  ['How does the guarantee work?', 'All monthly plans (Local, Pillar, and Summit) have a 3 month minimum and our guarantee: 1 call in 30 days or the second month is free.'],
-  ['Is ad spend included?', 'No. Local needs no ad spend. With Pillar and Summit, you pay ad spend separately, directly to Google and Meta, in your own account. We never mark up your ads.'],
+  ['How much do the packages cost?', 'Launch is $750 per month, with no ad spend needed. Pillar is $2,000 per month plus ad spend. Summit starts at $5,000 per month plus ad spend. Local Website Setup is a separate one time option for $1,500, paid 50% to start and 50% on delivery. Our fee is never a percentage of ad spend.'],
+  ['How does the guarantee work?', 'All monthly plans (Launch, Pillar, and Summit) have a 3 month minimum and our guarantee: 1 call in 30 days or the second month is free.'],
+  ['Is ad spend included?', 'No. Launch needs no ad spend. With Pillar and Summit, you pay ad spend separately, directly to Google and Meta, in your own account. We never mark up your ads.'],
   ['Is there a contract?', 'No long term contracts beyond a 3 month minimum, which gives us a fair 90 day results window. After that it is month to month. You give 1 month (30 days) notice before you cancel.'],
   ['Can I switch plans later?', 'Yes. Many shops start smaller and add services once the first ones are working. We will tell you when an upgrade makes sense and when it does not.'],
 ];
 export const packages = {
   path: '/packages/', title: 'Marketing Packages and Pricing for Local Service Businesses | Onstra',
-  desc: 'Onstra packages: Launch $1,500 one time, Local $750 per month, Pillar $2,000 per month plus ad spend, and Summit starting at $5,000 per month plus ad spend. 1 call in 30 days or the second month is free.',
+  desc: 'Onstra monthly plans: Launch $750 per month, Pillar $2,000 per month plus ad spend, and Summit starting at $5,000 per month plus ad spend. Local Website Setup is $1,500 one time. 1 call in 30 days or the second month is free.',
   crumbs: [['Packages', '/packages/']], schema: [faqSchema(pkgFaq)],
   body: `<section class="page-hero"><div class="wrap">{{crumbs}}<span class="eyebrow">Packages</span>
 <h1>Packages with upfront pricing.</h1>
 <p class="lead">Pick the starting point that fits your business. We tell you honestly which one makes sense, even if the answer is "not yet."</p>
 <div class="btn-row">${book('Book a free consultation')}${tel('Call now')}</div></div></section>
 <section class="dark pkg-sec" aria-labelledby="pk-h"><div class="wrap">
-<h2 id="pk-h" class="center">Four ways to work with us</h2>
+<h2 id="pk-h" class="center">Three monthly plans</h2>
 <div class="ptiers">
 ${packageCards()}
 </div>
-<p class="center pkg-fine">All monthly plans (Local, Pillar, and Summit) have a 3 month minimum and our guarantee: 1 call in 30 days or the second month is free. Ad spend is paid separately, directly to Google and Meta.</p>
+${oneTimeSetup()}
+<p class="center pkg-fine">All monthly plans (Launch, Pillar, and Summit) have a 3 month minimum and our guarantee: 1 call in 30 days or the second month is free. Ad spend is paid separately, directly to Google and Meta.</p>
 </div></section>
 
 <section class="bg-grey" aria-labelledby="cmp-h"><div class="wrap"><h2 id="cmp-h">Compare packages</h2>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Compare packages"><table class="wide-table"><thead><tr><th scope="col">Included</th><th scope="col">Launch</th><th scope="col">Local</th><th scope="col">Pillar</th><th scope="col">Summit</th></tr></thead><tbody>
-<tr><td>Price</td><td>$1,500</td><td>$750 per month</td><td>$2,000 per month plus ad spend</td><td>Starting at $5,000 per month plus ad spend</td></tr>
-<tr><td>Billing</td><td>One time: 50% to start and 50% on delivery</td><td>3 month minimum</td><td>3 month minimum</td><td>3 month minimum</td></tr>
-<tr><td>Ad spend</td><td>Not applicable</td><td>No ad spend needed</td><td>Paid separately, directly to Google and Meta</td><td>Paid separately, directly to Google and Meta</td></tr>
-<tr><td>Website</td><td>5 to 7 page website</td><td>No</td><td>No</td><td>No</td></tr>
-<tr><td>Google Business Profile</td><td>Setup</td><td>Management and weekly Google posts</td><td>No</td><td>Management and weekly Google posts</td></tr>
-<tr><td>Local SEO pages</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td></tr>
-<tr><td>SEO</td><td>No</td><td>Local SEO pages</td><td>No</td><td>Yes</td></tr>
-<tr><td>Google and Meta ads</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Tracking and reviews</td><td>Call and form tracking</td><td>Review requests</td><td>Call tracking</td><td>Review requests and call tracking</td></tr>
-<tr><td>Social media</td><td>Facebook and social profiles setup</td><td>No</td><td>No</td><td>Social posting</td></tr>
-<tr><td>Monthly report</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Guarantee</td><td>No</td><td>1 call in 30 days or the second month is free</td><td>1 call in 30 days or the second month is free</td><td>1 call in 30 days or the second month is free</td></tr>
-</tbody></table></div></div></section>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Compare packages"><table class="wide-table"><thead><tr><th scope="col">Included</th><th scope="col">Launch</th><th scope="col">Pillar</th><th scope="col">Summit</th></tr></thead><tbody>
+<tr><td>Price</td><td>$750 per month</td><td>$2,000 per month plus ad spend</td><td>Starting at $5,000 per month plus ad spend</td></tr>
+<tr><td>Billing</td><td>3 month minimum</td><td>3 month minimum</td><td>3 month minimum</td></tr>
+<tr><td>Ad spend</td><td>No ad spend needed</td><td>Paid separately, directly to Google and Meta</td><td>Paid separately, directly to Google and Meta</td></tr>
+<tr><td>Website</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Google Business Profile</td><td>Management and weekly Google posts</td><td>No</td><td>Management and weekly Google posts</td></tr>
+<tr><td>Local SEO pages</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><td>SEO</td><td>Local SEO pages</td><td>No</td><td>Yes</td></tr>
+<tr><td>Google and Meta ads</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Tracking and reviews</td><td>Review requests</td><td>Call tracking</td><td>Review requests and call tracking</td></tr>
+<tr><td>Social media</td><td>No</td><td>No</td><td>Social posting</td></tr>
+<tr><td>Monthly report</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Guarantee</td><td>1 call in 30 days or the second month is free</td><td>1 call in 30 days or the second month is free</td><td>1 call in 30 days or the second month is free</td></tr>
+</tbody></table></div></div>
+<div class="wrap"><p class="compare-onetime"><strong>Separate one time option: Local Website Setup, $1,500.</strong> Pay 50% to start and 50% on delivery. Includes a new 5 to 7 page website, Google Business Profile setup, Facebook and social profiles setup, and call and form tracking.</p></div>
+</section>
 ${guaranteeSection(true)}
 <section aria-labelledby="pf"><div class="wrap"><div class="center"><h2 id="pf">Pricing questions</h2></div>
 ${faq(pkgFaq)}</div></section>
@@ -72,7 +75,7 @@ export const howItWorks = {
 </div></section>
 <section aria-labelledby="ne-h"><div class="wrap split">
 <div><span class="eyebrow">Your part</span><h2 id="ne-h">What we need from you</h2><p class="lead">Marketing only works when the phone gets answered. Here is what makes it work.</p></div>
-<ul class="check"><li>Access to (or help creating) your ad and Google accounts</li><li>The towns you serve and the jobs you want most</li><li>Someone answering the phone, or calling back fast</li><li>A quick note from your team when a job is booked and done, so we count it right</li><li>At least $1,000 a month in ad spend if paid ads are in the plan</li></ul>
+<ul class="check"><li>Access to (or help creating) your ad and Google accounts</li><li>The towns you serve and the jobs you want most</li><li>Someone answering the phone, or calling back fast</li><li>A quick note from your team when a job is booked and done, so we count it right</li></ul>
 </div></section>
 <section class="bg-grey" aria-labelledby="bk-h"><div class="wrap split">
 <div><span class="eyebrow">What we count</span><h2 id="bk-h">What is a booked job?</h2><p class="lead">A booked job is on your calendar, your tech goes out, and the job gets done. We report on booked jobs, and our guarantee for monthly plans is based on calls: 1 call in 30 days or the second month is free. Clicks and impressions are not the goal.</p></div>
@@ -90,14 +93,13 @@ export const about = {
   desc: 'Onstra was started by Christopher Nieves to take marketing off a business owner\'s plate. A faith based marketing agency for local service businesses, based in Clayton, NC.',
   crumbs: [['About', '/about/']],
   schema: [{ '@type': 'AboutPage', '@id': `${SITE.origin}/about/#about`, url: `${SITE.origin}/about/`, about: { '@id': `${SITE.origin}/#business` } },
-    { '@type': 'Person', '@id': `${SITE.origin}/about/#christopher`, name: 'Christopher Nieves', jobTitle: 'Founder and CEO', worksFor: { '@id': `${SITE.origin}/#business` }, image: `${SITE.origin}/assets/img/christopher-nieves-640.webp` }],
+    { '@type': 'Person', '@id': `${SITE.origin}/about/#christopher`, name: 'Christopher Nieves', jobTitle: 'Founder and CEO', worksFor: { '@id': `${SITE.origin}/#business` } }],
   body: `<section class="page-hero"><div class="wrap">{{crumbs}}<span class="eyebrow">About Onstra</span>
 <h1>We take marketing off your plate.</h1>
 <p class="lead">A faith based marketing company for HVAC and home service shops, based in Clayton, North Carolina.</p></div></section>
-<section aria-labelledby="st-h"><div class="wrap split">
-<figure class="portrait" style="margin:0">${photo(640, 678, '(min-width: 900px) 460px, 92vw')}<figcaption>Christopher Nieves, founder and CEO</figcaption></figure>
+<section aria-labelledby="st-h"><div class="wrap"><div class="no-founder">
 <div class="prose"><span class="eyebrow">Our story</span><h2 id="st-h">About our CEO</h2>
-${ABOUT}</div>
+${ABOUT}</div></div>
 </div></section>
 <section class="bg-grey" aria-labelledby="hw-h"><div class="wrap">
 <span class="eyebrow">How we work</span><h2 id="hw-h">What you can expect from us</h2>

@@ -649,3 +649,39 @@ h2{font-size:clamp(1.8rem,3.8vw,3rem)}
 .hero-visual.hv2{height:auto;overflow:visible;padding-bottom:22px}
 .hv2 .sr-window{overflow:hidden}
 .hv2 .hv-example{bottom:0;right:4px;color:#C5CAD3}
+
+@media (min-width:700px){.pkg-sec .ptiers{grid-template-columns:minmax(0,1fr)}}
+@supports (grid-template-rows:subgrid){
+ @media (min-width:700px){.pkg-sec .ptier{display:flex;grid-row:auto;gap:14px}.pkg-sec .ptier-terms{margin-top:auto}}
+}
+@media (min-width:900px){
+ .pkg-sec .ptiers{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;row-gap:18px}
+ .pkg-sec>.wrap{max-width:1180px}
+}
+@supports (grid-template-rows:subgrid){
+ @media (min-width:900px){
+  .pkg-sec .ptiers{row-gap:0}
+  .pkg-sec .ptier{display:grid;grid-row:span 6;row-gap:12px}
+  .pkg-sec .ptier-terms{margin-top:0}
+ }
+}
+@media (min-width:700px) and (max-width:1199px){.pkg-sec .ptier:nth-child(n+3){margin-top:0}}
+.onetime{margin-top:28px;display:grid;gap:24px;padding:30px 24px;border:1px solid #8C93A1;border-radius:2px;background:transparent;color:#fff;text-align:left}
+.onetime h3{margin:0 0 10px;color:#fff;font-size:1.5rem}
+.onetime p{margin:0;color:#D5D8DE}
+.onetime-label{display:inline-block;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;color:#93C5FD;margin-bottom:14px}
+.onetime-details{display:flex;flex-direction:column;gap:8px}
+.onetime .onetime-price b{font-size:1.8rem;color:#fff;line-height:1.2;margin-right:6px}
+.onetime .onetime-note{font-size:.9rem}
+.onetime .onetime-list{margin:10px 0 0;color:#fff;display:grid;gap:8px}
+.onetime .onetime-list li{color:#fff}
+.onetime-action{display:flex;align-items:center}
+.onetime .btn{width:100%;background:transparent;color:#fff;border-color:#fff;border-radius:2px;padding:12px 18px;letter-spacing:0}
+.onetime .btn:hover{background:#fff;color:#111216;border-color:#fff}
+@media (min-width:700px){.onetime .onetime-list{grid-template-columns:1fr 1fr}}
+@media (min-width:1050px){
+ .onetime{grid-template-columns:.8fr 1.5fr auto;align-items:center;gap:32px;padding:32px}
+}
+.compare-onetime{max-width:none;margin:22px 0 0;padding:18px 20px;border:1px solid #8C93A1;border-radius:2px;background:#fff;color:#3C4654}
+.compare-onetime strong{color:#111216}
+.no-founder{max-width:820px}

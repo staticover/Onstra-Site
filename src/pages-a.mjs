@@ -18,25 +18,40 @@ const iconEl = (n) => '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24
 
 
 export const PACKAGES = [
-  { name: 'Launch', price: '$1,500', unit: 'One time', note: '50% to start and 50% on delivery',
-    items: ['5 to 7 page website', 'Google Business Profile setup', 'Facebook and social profiles setup', 'Call and form tracking'], monthly: false },
-  { name: 'Local', price: '$750', unit: 'Per month', note: 'No ad spend needed',
+  { name: 'Launch', price: '$750', unit: 'Per month', note: 'No ad spend needed',
     items: ['Google Business Profile management', 'Weekly Google posts', 'Review requests', 'Local SEO pages', 'Monthly report'], monthly: true },
   { name: 'Pillar', price: '$2,000', unit: 'Per month plus ad spend', note: 'You pay ad spend separately, directly to Google and Meta',
     items: ['Google and Meta ads', 'Call tracking', 'Monthly report'], monthly: true },
   { name: 'Summit', price: '$5,000', prefix: 'Starting at', unit: 'Per month plus ad spend', note: 'You pay ad spend separately, directly to Google and Meta',
-    items: ['Everything in Local and Pillar', 'SEO', 'Social posting'], monthly: true },
+    items: ['Everything in Launch and Pillar', 'SEO', 'Social posting'], monthly: true },
 ];
 const PACKAGES_ES = [
-  { ...PACKAGES[0], unit: 'Pago único', note: '50% al comenzar y 50% al entregar',
-    items: ['Sitio web de 5 a 7 páginas', 'Configuración del Perfil de Empresa de Google', 'Configuración de Facebook y perfiles en redes sociales', 'Seguimiento de llamadas y formularios'] },
-  { ...PACKAGES[1], unit: 'Al mes', note: 'No necesita inversión en anuncios',
+  { ...PACKAGES[0], unit: 'Al mes', note: 'No necesita inversión en anuncios',
     items: ['Administración del Perfil de Empresa de Google', 'Publicaciones semanales en Google', 'Solicitudes de reseñas', 'Páginas de SEO local', 'Reporte mensual'] },
-  { ...PACKAGES[2], unit: 'Al mes más inversión en anuncios', note: 'Usted paga la inversión en anuncios por separado, directamente a Google y Meta',
+  { ...PACKAGES[1], unit: 'Al mes más inversión en anuncios', note: 'Usted paga la inversión en anuncios por separado, directamente a Google y Meta',
     items: ['Anuncios en Google y Meta', 'Seguimiento de llamadas', 'Reporte mensual'] },
-  { ...PACKAGES[3], prefix: 'Desde', unit: 'Al mes más inversión en anuncios', note: 'Usted paga la inversión en anuncios por separado, directamente a Google y Meta',
-    items: ['Todo lo incluido en Local y Pillar', 'SEO', 'Publicaciones en redes sociales'] },
+  { ...PACKAGES[2], prefix: 'Desde', unit: 'Al mes más inversión en anuncios', note: 'Usted paga la inversión en anuncios por separado, directamente a Google y Meta',
+    items: ['Todo lo incluido en Launch y Pillar', 'SEO', 'Publicaciones en redes sociales'] },
 ];
+export function oneTimeSetup(es = false) {
+  const items = es
+    ? ['Sitio web nuevo de 5 a 7 páginas', 'Configuración del Perfil de Empresa de Google', 'Configuración de Facebook y perfiles en redes sociales', 'Seguimiento de llamadas y formularios']
+    : ['New 5 to 7 page website', 'Google Business Profile setup', 'Facebook and social profiles setup', 'Call and form tracking'];
+  return `<aside class="onetime" aria-labelledby="onetime-h">
+<div class="onetime-main">
+<span class="onetime-label">${es ? '[ PAGO ÚNICO ]' : '[ ONE TIME ]'}</span>
+<h3 id="onetime-h">${es ? 'Configuración de sitio web local' : 'Local Website Setup'}</h3>
+<p>${es ? 'Muchos negocios comienzan aquí y luego agregan un plan mensual.' : 'Many shops start here, then add a monthly plan.'}</p>
+</div>
+<div class="onetime-details">
+<p class="onetime-price"><b>$1,500</b> <span>${es ? 'Pago único' : 'One time'}</span></p>
+<p class="onetime-note">${es ? '50% al comenzar y 50% al entregar' : '50% to start and 50% on delivery'}</p>
+<ul class="check onetime-list">${items.map(x => `<li>${x}</li>`).join('')}</ul>
+</div>
+<div class="onetime-action">${book(es ? 'Reservar una consulta gratis' : 'Book a free consultation', 'btn btn-ghost').replace('<a ', `<a aria-label="${es ? 'Reservar una consulta gratis sobre la configuración de sitio web local' : 'Book a free consultation about Local Website Setup'}" `)}</div>
+</aside>`;
+}
+
 export function packageCards(es = false) {
   return (es ? PACKAGES_ES : PACKAGES).map((p) => `<article class="ptier">
 <h3>${p.name}</h3>
@@ -50,7 +65,7 @@ ${book(es ? 'Reservar una consulta gratis' : 'Book a free consultation', 'btn bt
 
 export const guaranteeSection = (dark = true) => `<section class="${dark ? 'dark' : 'bg-grey'}" id="guarantee" aria-labelledby="g-h"><div class="wrap split">
 <div><span class="eyebrow">Our guarantee</span><h2 id="g-h">1 call in 30 days or the second month is free.</h2>
-<p class="lead">This guarantee applies to all monthly plans: Local, Pillar, and Summit. 3 month minimum, then 1 month notice to cancel.</p></div>
+<p class="lead">This guarantee applies to all monthly plans: Launch, Pillar, and Summit. 3 month minimum, then 1 month notice to cancel.</p></div>
 <ul class="terms">
 <li><strong>You own your accounts:</strong> Your Google Ads account, website, and call data stay in your name.</li>
 <li><strong>Call tracking included:</strong> See the real calls your marketing brings in.</li>
@@ -209,6 +224,7 @@ ${tel('Call now', 'btn btn-ghost')}
 <div class="ptiers">
 ${packageCards()}
 </div>
+${oneTimeSetup()}
 <p class="sec-foot"><a class="ulink" href="/packages/">Compare packages</a></p>
 </div>
 </section>

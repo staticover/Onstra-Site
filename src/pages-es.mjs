@@ -1,19 +1,19 @@
 // Spanish pages (US Spanish, usted form). Drafted for a fluent review before launch, see plans/spanish-review-notes.md.
 import { SITE } from './config.mjs';
-import { packageCards } from './pages-a.mjs';
+import { packageCards, oneTimeSetup } from './pages-a.mjs';
 import { leadFormEs, faq, faqSchema, icon, tel, book, reviewsBlockEs, ES_TRUST } from './layout.mjs';
 
 const photoEs = (w, h, sizes) => `<picture><source type="image/avif" srcset="/assets/img/christopher-nieves-320.avif 320w, /assets/img/christopher-nieves-640.avif 640w" sizes="${sizes}"><source type="image/webp" srcset="/assets/img/christopher-nieves-320.webp 320w, /assets/img/christopher-nieves-640.webp 640w" sizes="${sizes}"><img src="/assets/img/christopher-nieves-640.webp" width="${w}" height="${h}" alt="Christopher Nieves, fundador de Onstra" loading="lazy" decoding="async"></picture>`;
 const smallPhotoEs = `<picture><source type="image/avif" srcset="/assets/img/christopher-nieves-160.avif"><img src="/assets/img/christopher-nieves-160.webp" width="80" height="84" alt="Christopher Nieves, fundador de Onstra" loading="lazy" decoding="async"></picture>`;
 
 const CONTRACT = 'No hay contratos a largo plazo más allá de un mínimo de 3 meses, que nos da una ventana justa de 90 días para ver resultados. Después es mes a mes. Usted avisa con 1 mes (30 días) de anticipación antes de cancelar.';
-const COST = 'Launch cuesta $1,500 en un solo pago, 50% al comenzar y 50% al entregar. Local cuesta $750 al mes y no necesita inversión en anuncios. Pillar cuesta $2,000 al mes más inversión en anuncios. Summit empieza en $5,000 al mes más inversión en anuncios. Cuando el plan incluye anuncios, usted paga la inversión por separado, directamente a Google y Meta.';
+const COST = 'Launch cuesta $750 al mes y no necesita inversión en anuncios. Pillar cuesta $2,000 al mes más inversión en anuncios. Summit empieza en $5,000 al mes más inversión en anuncios. La configuración de sitio web local es una opción separada de $1,500 en un solo pago, 50% al comenzar y 50% al entregar. Cuando el plan incluye anuncios, usted paga la inversión por separado, directamente a Google y Meta.';
 const WHERE = 'Estamos en Clayton, en el condado de Johnston, Carolina del Norte. Este es nuestro mercado local y trabajamos con empresas de HVAC en todo el estado y en todo el país. Si usted está cerca, nos podemos reunir en persona. En los demás lugares trabajamos por teléfono y por videollamada.';
 
 const guaranteeEs = (dark = true) => `<section class="${dark ? 'dark' : 'bg-grey'}" id="garantia" aria-labelledby="g-h"><div class="wrap split">
 <div><span class="eyebrow">Nuestra garantía</span><h2 id="g-h">Ponemos nuestra tarifa en juego, no la suya.</h2>
 <p class="promise">1 llamada en 30 días o el segundo mes es gratis.</p>
-<p class="lead">Aplica a todos los planes mensuales: Local, Pillar y Summit. Cada uno tiene un mínimo de 3 meses. Nos parece justo que una agencia comparta el riesgo cuando usted está probando algo nuevo.</p></div>
+<p class="lead">Aplica a todos los planes mensuales: Launch, Pillar y Summit. Cada uno tiene un mínimo de 3 meses. Nos parece justo que una agencia comparta el riesgo cuando usted está probando algo nuevo.</p></div>
 <ul class="terms">
 <li><strong>Cuándo empieza a contar el tiempo:</strong> el día en que comienza su plan, no el día en que usted firma.</li>
 <li><strong>Qué cuenta para la garantía:</strong> 1 llamada en 30 días. Si no recibe esa llamada, el segundo mes es gratis.</li>
@@ -100,10 +100,11 @@ ${guaranteeEs(true)}
 
 <section class="dark pkg-sec" aria-labelledby="pk-h"><div class="wrap">
 <div class="center"><span class="eyebrow">Planes</span><h2 id="pk-h">Elija el plan que necesita su negocio.</h2>
-<p class="lead">Todos los planes mensuales (Local, Pillar y Summit) tienen un mínimo de 3 meses y nuestra garantía: 1 llamada en 30 días o el segundo mes es gratis.</p></div>
+<p class="lead">Todos los planes mensuales (Launch, Pillar y Summit) tienen un mínimo de 3 meses y nuestra garantía: 1 llamada en 30 días o el segundo mes es gratis.</p></div>
 <div class="ptiers">
 ${packageCards(true)}
-</div></div></section>
+</div>
+${oneTimeSetup(true)}</div></section>
 
 <section class="bg-grey" aria-labelledby="rev-h"><div class="wrap">
 <span class="eyebrow">Reseñas en Google</span><h2 id="rev-h">5.0 en Google, de 5 reseñas.</h2>
@@ -115,11 +116,10 @@ ${reviewsBlockEs()}
 <p class="lead">${WHERE}</p>
 </div></section>
 
-<section class="bg-grey" aria-labelledby="ab-h"><div class="wrap split">
+<section class="bg-grey" aria-labelledby="ab-h"><div class="wrap no-founder">
 <div><span class="eyebrow">Sobre Onstra</span><h2 id="ab-h">Una empresa basada en la fe que trata su negocio como si fuera propio.</h2>
 <div class="prose">${ABOUT_ES}</div>
 <ul class="values"><li>Servir primero</li><li>Números honestos</li><li>Sin contratos largos</li><li>Hecho para servicios del hogar</li><li>Usted es dueño de sus cuentas</li></ul></div>
-<figure class="portrait sm" style="margin:0">${photoEs(640, 678, '(min-width: 900px) 360px, 92vw')}<figcaption>Christopher Nieves, fundador y director general (CEO)</figcaption></figure>
 </div></section>
 
 <section aria-labelledby="faq-h"><div class="wrap"><div class="center"><span class="eyebrow">Preguntas frecuentes</span><h2 id="faq-h">Respuestas directas</h2></div>${faq(homeFaq)}</div></section>
@@ -174,7 +174,7 @@ ${leadFormEs({ location: 'es_lp_hero', page: '/es/anuncios-en-google-hvac-caroli
 <div class="center"><span class="eyebrow">Por qué confían en nosotros</span><h2 id="pr-h">Pruebas que sí podemos respaldar</h2>
 <p class="lead">Sin reseñas falsas ni logos prestados. Esto es lo que podemos prometer y mostrar hoy.</p></div>
 <div class="grid g3">
-<div class="card warm">${icon('shield')}<h3>Una garantía real</h3><p>1 llamada en 30 días o el segundo mes es gratis. Aplica a todos los planes mensuales: Local, Pillar y Summit.</p></div>
+<div class="card warm">${icon('shield')}<h3>Una garantía real</h3><p>1 llamada en 30 días o el segundo mes es gratis. Aplica a todos los planes mensuales: Launch, Pillar y Summit.</p></div>
 <div class="card accent">${icon('key')}<h3>Usted es dueño de todo</h3><p>Las cuentas de anuncios, el perfil de Google, los números de seguimiento y los datos quedan a su nombre. Si algún día se va, usted se queda con todo.</p></div>
 <div class="card accent">${icon('phone')}<h3>Cada llamada se cuenta</h3><p>El seguimiento de llamadas está incluido, así que usted ve cuántas llamadas entraron, de dónde vinieron y cuáles se perdieron.</p></div>
 <div class="card accent">${icon('chart')}<h3>Trabajos agendados, no clics</h3><p>Un trabajo agendado está en su calendario, su técnico va y el trabajo se hace. Eso es lo que le reportamos.</p></div>
@@ -196,7 +196,7 @@ ${leadFormEs({ location: 'es_lp_hero', page: '/es/anuncios-en-google-hvac-caroli
 <section aria-labelledby="ck-h"><div class="wrap split">
 <div><span class="eyebrow">¿Nos está investigando?</span><h2 id="ck-h">Bien. Debería hacerlo.</h2>
 <p class="lead">Antes de contratar a alguien para que gaste su dinero, búsquelo. Aquí tiene por dónde empezar con nosotros.</p>
-<div class="mini-founder">${smallPhotoEs.replace('alt="Christopher Nieves, fundador de Onstra"', 'alt="Christopher Nieves, fundador de Onstra, que maneja anuncios en Google para empresas de HVAC en Carolina del Norte"')}<div><strong>Christopher Nieves</strong><br>Fundador y director general (CEO).</div></div>
+<div class="mini-founder"><div><strong>Christopher Nieves</strong><br>Fundador y director general (CEO).</div></div>
 <p style="margin-top:18px"><a href="/es/">Conozca más sobre Onstra en la página de inicio</a>.</p></div>
 <div class="card accent"><h3>Lo que puede exigirnos</h3><ul class="check"><li>Una garantía por escrito: 1 llamada en 30 días o el segundo mes es gratis</li><li>Cuentas de anuncios y números de seguimiento de llamadas a su nombre</li><li>Un reporte mensual con inversión, llamadas, llamadas perdidas y trabajos agendados</li><li>Sin contratos a largo plazo más allá de un mínimo de 3 meses. Usted avisa con 1 mes (30 días) de anticipación antes de cancelar</li><li>Alguien a quien llamar: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
 </div></section>

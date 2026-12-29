@@ -26,7 +26,7 @@ for (const p of pages) {
 }
 
 if (outRoot !== repoRoot) {
-  cpSync(join(repoRoot, 'assets'), join(outRoot, 'assets'), { recursive: true });
+  cpSync(join(repoRoot, 'assets'), join(outRoot, 'assets'), { recursive: true, filter: (src) => !src.split(/[\\/]/).pop().startsWith('christopher-nieves') });
   if (existsSync(join(repoRoot, 'logo.png'))) cpSync(join(repoRoot, 'logo.png'), join(outRoot, 'logo.png'));
   if (existsSync(join(repoRoot, '_redirects'))) cpSync(join(repoRoot, '_redirects'), join(outRoot, '_redirects'));
 }
