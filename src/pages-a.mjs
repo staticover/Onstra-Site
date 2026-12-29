@@ -1,133 +1,227 @@
 import { SITE } from './config.mjs';
-import { leadForm, band, faq, faqSchema, icon, tel, book, reviewsBlock } from './layout.mjs';
+import { leadForm, band, faq, faqSchema, icon, tel, book, reviewsBlock, GOOGLE_REVIEWS_URL, CONTRACT, FIVE_STARS } from './layout.mjs';
 
-const photo = (w, h, sizes, cls = '') => `<picture><source type="image/avif" srcset="/assets/img/christopher-nieves-320.avif 320w, /assets/img/christopher-nieves-640.avif 640w" sizes="${sizes}"><source type="image/webp" srcset="/assets/img/christopher-nieves-320.webp 320w, /assets/img/christopher-nieves-640.webp 640w" sizes="${sizes}"><img${cls} src="/assets/img/christopher-nieves-640.webp" width="${w}" height="${h}" alt="Christopher Nieves, founder of Onstra" loading="lazy" decoding="async"></picture>`;
-const smallPhoto = `<picture><source type="image/avif" srcset="/assets/img/christopher-nieves-160.avif"><img src="/assets/img/christopher-nieves-160.webp" width="80" height="84" alt="Christopher Nieves, founder of Onstra" loading="lazy" decoding="async"></picture>`;
+const photo = (w, h, sizes) => `<picture>
+  <source type="image/avif" srcset="/assets/img/christopher-nieves-160.avif 160w, /assets/img/christopher-nieves-320.avif 320w, /assets/img/christopher-nieves-640.avif 640w" sizes="${sizes}">
+  <source type="image/webp" srcset="/assets/img/christopher-nieves-160.webp 160w, /assets/img/christopher-nieves-320.webp 320w, /assets/img/christopher-nieves-640.webp 640w" sizes="${sizes}">
+  <img src="/assets/img/christopher-nieves-640.webp" alt="Christopher Nieves, founder of Onstra" width="${w}" height="${h}" loading="lazy" decoding="async">
+</picture>`;
+const smallPhoto = photo(160, 170, '80px');
 export { photo, smallPhoto };
 
 export const guaranteeSection = (dark = true) => `<section class="${dark ? 'dark' : 'bg-grey'}" id="guarantee" aria-labelledby="g-h"><div class="wrap split">
-<div><span class="eyebrow">Our guarantee</span><h2 id="g-h">We put our fee on the line, not yours.</h2>
-<p class="promise">At least one booked job in your first 30 days, or month two management is free.</p>
-<p class="lead">For plans that include paid ads (Google Ads, Local Services Ads, or Meta ads) with at least $1,000 a month in ad spend. We think it is fair for an agency to share the risk when you are trying something new.</p></div>
+<div><span class="eyebrow">Our guarantee</span><h2 id="g-h">At least one booked job in 30 days, or month two management is free.</h2>
+<p class="promise">We earn our keep with real calls and booked work, not vanity click reports.</p>
+<p class="lead">${CONTRACT}</p></div>
 <ul class="terms">
-<li><strong>When the clock starts:</strong> the day your ads go live, not the day you sign.</li>
-<li><strong>What counts as a booked job:</strong> the job is on your calendar, your tech goes out, and the job gets done. A call or a form fill alone does not count.</li>
-<li><strong>What it covers:</strong> our management fee for month two. Ad spend goes straight to the ad platforms, so it is not something we can refund.</li>
-<li><strong>What we need from you:</strong> at least $1,000 a month in ad spend running for the full 30 days, and someone answering (or quickly returning) the calls.</li>
-</ul></div></section>`;
-
-const homeFaq = [
-  ['How fast do calls start coming in?', 'Paid ads can start bringing in calls soon after they go live, which is usually 5 to 7 business days after kickoff. SEO and Google Business Profile work take longer to build. We set honest expectations for your market on the first call.'],
-  ['How much does it cost?', 'Each plan is one flat monthly fee, never a percentage of ad spend. When paid ads are part of the plan, ad spend (at least $1,000 a month) goes straight to Google or Meta in your own account.'],
-  ['Is there a contract?', 'No long term contracts beyond a 3 month minimum, which gives us a fair 90 day results window. After that it is month to month. You give 1 month (30 days) notice before you cancel.'],
-  ['Who owns the ad accounts?', 'You do. Your Google Ads, Local Services Ads, and Meta ad accounts are in your name. If you ever leave, the accounts, the campaigns, and the data stay with you.'],
-  ['Are the leads shared with other contractors?', 'No. The ads run under your company name and calls go straight to your phone. Nobody else gets them.'],
-  ['Where do you work?', 'We are based in Clayton, in Johnston County, North Carolina. This is our home market, and we work with HVAC companies across the state and nationwide. If you are close by we can meet in person. Everywhere else we work by phone and video.'],
-];
+<li><strong>You own your accounts:</strong> Your Google Ads account, website, and call data stay in your name from day one.</li>
+<li><strong>Call tracking included:</strong> Hear and count the real inbound calls your marketing brings in.</li>
+<li><strong>Fast launch:</strong> Google Ads campaigns go live within 5 to 7 business days of kickoff.</li>
+<li><strong>Serve first, always:</strong> We are a faith based company. If now is not the right time to spend on ads, we will tell you honestly.</li>
+</ul>
+</div></section>`;
 
 export const home = {
-  path: '/', file: 'index.html', es: '/es/',
-  title: 'HVAC Marketing Agency in North Carolina | Onstra',
-  desc: 'We get HVAC shops more booked jobs from Google, ads, and their own customer list. Based in NC, serving HVAC companies nationwide. Free 15 minute call.',
-  preload: '',
-  schema: [faqSchema(homeFaq)],
-  body: `<section class="hero" aria-labelledby="hero-h"><div class="wrap hero-grid">
-<div><span class="eyebrow">HVAC marketing in North Carolina and nationwide</span>
-<h1 id="hero-h">More booked jobs for your HVAC shop. <span class="hl">Guaranteed in your first 30 days.</span></h1>
-<p class="lead">We get HVAC shops more booked jobs from Google, ads, and their own customer list. We are a growth partner, not a "scale your brand" ad guru.</p>
-<div class="btn-row">${book()}${tel()}</div>
-<ul class="facts"><li>One flat monthly fee, never a percentage of ad spend</li><li>You own your ad accounts</li><li>Call tracking included</li><li>Ads live in 5 to 7 business days</li></ul></div>
-${leadForm({ location: 'home_hero', page: '/' })}
-</div></section>
-
-<section aria-labelledby="src-h"><div class="wrap">
-<span class="eyebrow">Where booked jobs come from</span>
-<h2 id="src-h">Three places your next jobs come from.</h2>
-<p class="lead">Most HVAC marketing stops at getting the phone to ring. We work on all three sources of work, then make sure the calls turn into jobs on your calendar.</p>
-<div class="grid g3">
-<div class="card accent">${icon('search')}<h3>Google</h3><p>Show up when homeowners search for AC repair, furnace repair, or a new system. That means your Google Business Profile, Local Services Ads, and SEO for the towns you serve.</p><a class="more" href="/hvac-marketing-services-north-carolina/#seo">SEO and Google profile</a></div>
-<div class="card accent">${icon('chart')}<h3>Ads</h3><p>Google Ads and Meta ads aimed at the jobs you want most, like repairs, emergency calls, and replacements, in the towns you want to work.</p><a class="more" href="/hvac-marketing-services-north-carolina/#google-ads">Google Ads and Meta ads</a></div>
-<div class="card warm">${icon('chat')}<h3>Your own customer list</h3><p>The customers you already served are the cheapest jobs you will ever book. Seasonal reminders, review requests, and estimate follow up bring them back.</p><a class="more" href="/hvac-marketing-services-north-carolina/#follow-up">The follow up system</a></div>
-</div></div></section>
-
-<section class="bg-grey" aria-labelledby="leak-h"><div class="wrap split">
-<div><span class="eyebrow">The part most agencies skip</span>
-<h2 id="leak-h">More leads will not help if the follow up leaks.</h2>
-<p class="lead">A lot of HVAC shops pay for calls and then lose them after the phone rings. A missed call on a busy afternoon. An estimate that never got a second call. A customer from three summers ago who forgot your name.</p>
-<p>We set up simple follow up that runs in the background, so more of the work you already paid for ends up on the schedule.</p>
-<a class="btn btn-solid" href="/hvac-marketing-services-north-carolina/#follow-up">See the follow up system</a></div>
-<div class="grid g2" style="margin-top:0">
-<div class="card">${icon('phone')}<h3>Missed call text back</h3><p>When you cannot pick up, the caller gets a text from your business right away, so they wait for you instead of calling the next company.</p></div>
-<div class="card">${icon('clock')}<h3>Estimate follow up</h3><p>Open estimates get a polite follow up by text and email, so a replacement quote does not just go quiet.</p></div>
-<div class="card">${icon('star')}<h3>Review requests</h3><p>After a job is done, the customer gets a simple link to leave a Google review. More honest reviews help you win the next call.</p></div>
-<div class="card">${icon('cal')}<h3>Seasonal reminders</h3><p>Past customers hear from you before summer and winter about tune ups, so slow weeks fill with work from people who already trust you.</p></div>
-</div></div></section>
-
-<section aria-labelledby="partner-h"><div class="wrap split">
-<div><span class="eyebrow">A growth partner</span>
-<h2 id="partner-h">No guru talk. Just booked jobs and straight answers.</h2>
-<p class="lead">We are not here to "scale your brand." We are here to help you fill the schedule, and to tell you plainly what is working and what is not.</p></div>
-<ul class="check">
-<li>Reports in plain English: what you spent, how many calls came in, how many became booked jobs.</li>
-<li>Call tracking included, so every lead is counted and you can hear what happened.</li>
-<li>Your accounts stay in your name, always.</li>
-<li>One flat monthly fee, never a percentage of your ad spend, and no markup on your ads.</li>
-<li>If a service will not help your business, we tell you, even when it costs us the sale.</li>
-</ul></div></section>
-
-<section class="bg-grey" aria-labelledby="how-h"><div class="wrap">
-<span class="eyebrow">How it works</span><h2 id="how-h">Simple, and you always know what is happening.</h2>
-<ol class="steps four">
-<li><h3>Free 15 minute call</h3><p>We talk through your towns, the jobs you want more of, and your budget. If we are not a fit, we will say so.</p></li>
-<li><h3>Free audit and plan</h3><p>We look at your ads, your Google profile, your site, and how calls get followed up, then recommend the right mix.</p></li>
-<li><h3>Live in 5 to 7 business days</h3><p>Accounts in your name, call tracking in place, follow up turned on, and campaigns live within 5 to 7 business days of kickoff.</p></li>
-<li><h3>Monthly report and tuning</h3><p>Every month you see spend, calls, and booked jobs, plus what we are changing next.</p></li>
-</ol>
-<p style="margin-top:24px"><a class="btn btn-ghost" href="/how-it-works/">See the full process</a></p></div></section>
-
-${guaranteeSection(true)}
-
-<section aria-labelledby="pk-h"><div class="wrap">
-<div class="center"><span class="eyebrow">Packages</span><h2 id="pk-h">Starter, Growth, and Summit.</h2>
-<p class="lead">Three plans, each one flat monthly fee, never a percentage of your ad spend.</p></div>
-<div class="grid g3">
-<div class="card"><h3>Starter</h3><p>Get found on Google and stop losing the calls you already get. Google Business Profile, Local Services Ads, missed call text back, and review requests.</p></div>
-<div class="card accent"><h3>Growth</h3><p>Everything in Starter, plus Google Ads and the full follow up system, built to add booked jobs every month.</p></div>
-<div class="card"><h3>Summit</h3><p>Everything in Growth, plus Meta ads, local SEO pages, and website work for shops ready to grow in more towns.</p></div>
+  path: '/',
+  es: '/es/',
+  title: 'Onstra Marketing | Get Found and Get Booked for Local Service Businesses',
+  desc: 'Onstra helps local service businesses nationwide get found and get booked with Google Ads, Google Business Profile, local SEO, and fast websites. 30 day guarantee. Se habla español.',
+  ogTitle: 'Onstra Marketing | Local Service Businesses Get Found and Get Booked',
+  ogAlt: 'Onstra Marketing for local service businesses nationwide',
+  body: `<!-- Section 1: Hero -->
+<section class="hero" aria-labelledby="h1">
+<div class="wrap">
+<div class="hero-inner">
+<span class="eyebrow">Local service marketing · Nationwide</span>
+<h1 id="h1">We help local service businesses <span class="hl">get found and get booked.</span></h1>
+<p class="lead">Honest Google Ads, Google Business Profile optimization, local SEO, and fast websites for local service companies across the country. Built to bring in real phone calls and booked jobs, with zero hype and clear reporting.</p>
+<div class="btn-row">
+<a class="btn btn-primary" href="#lead-form">Get your free plan</a>
+${book('Book a 15 minute call', 'btn btn-solid')}
+${tel(`Call ${SITE.phoneDisplay}`, 'btn btn-ghost')}
 </div>
-<p class="center" style="margin-top:24px"><a class="btn btn-solid" href="/packages/">Compare packages</a></p></div></section>
-
-<section class="bg-grey" aria-labelledby="rev-h"><div class="wrap">
-<span class="eyebrow">Google reviews</span><h2 id="rev-h">5.0 on Google, from real clients.</h2>
-${reviewsBlock()}
-</div></section>
-
-<section aria-labelledby="nc-h"><div class="wrap">
-<span class="eyebrow">Local roots</span><h2 id="nc-h">HVAC marketing in North Carolina.</h2>
-<p class="lead">We are based in Clayton, in Johnston County, and work with HVAC companies across North Carolina and nationwide. This is our home market, and we plan for the whole state, from Charlotte to Wilmington and from the coast to the mountains.</p>
-<div class="grid g2">
-<div class="card accent"><h3>Clayton and Johnston County</h3><p>Our home base. Clayton, Smithfield, Selma, Benson, and the rest of Johnston County, plus the edge toward Garner and southeast Raleigh. If you are close by, we can meet in person.</p><a class="more" href="/hvac-marketing-clayton-nc/">HVAC marketing in Clayton</a></div>
-<div class="card accent"><h3>North Carolina</h3><p>Statewide plans that account for the coast, the Piedmont, and the mountains, including Charlotte, the Triangle, the Triad, Fayetteville, Wilmington, Greenville, and Asheville.</p><a class="more" href="/hvac-marketing-north-carolina/">HVAC marketing for North Carolina</a></div>
+<div class="hero-sub-meta">
+<span><span class="dot" aria-hidden="true"></span><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 on Google (5 reviews)</a></span>
+<span><span class="dot" aria-hidden="true"></span>30 day booked job guarantee</span>
+<span><span class="dot" aria-hidden="true"></span>You own your accounts</span>
+<span><span class="dot" aria-hidden="true"></span>Se habla español</span>
 </div>
-<p style="margin-top:22px"><a class="btn btn-ghost" href="/areas/">See all areas we serve</a></p></div></section>
+</div>
+</div>
+</section>
 
-<section class="bg-grey" aria-labelledby="ab-h"><div class="wrap split">
-<div><span class="eyebrow">About Onstra</span><h2 id="ab-h">A faith based company that treats your business like its own.</h2>
-<p class="lead">Onstra was started by Christopher Nieves, who has been building businesses since he was 13. We are honest even when it costs us the sale.</p>
-<ul class="values"><li>Serve first</li><li>Honest numbers</li><li>No long contracts</li><li>Built for home service</li><li>You own your accounts</li></ul>
-<p style="margin-top:22px"><a class="btn btn-ghost" href="/about/">Read our story</a></p></div>
-<figure class="portrait sm" style="margin:0">${photo(640, 678, '(min-width: 900px) 360px, 92vw')}<figcaption>Christopher Nieves, founder and CEO</figcaption></figure>
-</div></section>
+<!-- Section 2: Live Google Reviews + Spanish Support -->
+<section id="reviews" aria-labelledby="rev-h">
+<div class="wrap">
+<div class="reviews-head">
+<div>
+<span class="eyebrow">Verified Google reviews</span>
+<h2 id="rev-h">Trusted by local business owners.</h2>
+</div>
+<div class="rating-badge">
+${FIVE_STARS}
+<span>5.0 on Google · 5 reviews</span>
+</div>
+</div>
+<div class="quotes">
+<figure>
+<blockquote><p>Onstra helped us grow our business in a huge way.</p></blockquote>
+<figcaption><span>Alex</span><span>Verified Google review</span></figcaption>
+</figure>
+<figure>
+<blockquote><p>Onstra helped setup my small coffee business in clayton i didn’t know where to start and they were so patient and knowledgeable, cant recommend them enough!</p></blockquote>
+<figcaption><span>Blake</span><span>Verified Google review</span></figcaption>
+</figure>
+<figure>
+<blockquote><p>I HIGHLY RECOMMEND this company to anyone starting a business!</p></blockquote>
+<figcaption><span>Connie</span><span>Verified Google review</span></figcaption>
+</figure>
+</div>
+<p style="margin-top:20px;font-weight:700"><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">See all reviews on Google</a></p>
+<div class="es-callout">
+<p><strong>Se habla español.</strong> Our founder is a native Spanish speaker, so your strategy call, website, and ads can be handled in English or Spanish.</p>
+<a href="/es/">Ver sitio en español</a>
+</div>
+</div>
+</section>
 
-<section aria-labelledby="faq-h"><div class="wrap"><div class="center"><span class="eyebrow">FAQ</span><h2 id="faq-h">Straight answers</h2></div>${faq(homeFaq)}</div></section>
+<!-- Section 3: What We Do & How It Works -->
+<section class="bg-mist" id="what-we-do" aria-labelledby="svc-h">
+<div class="wrap">
+<span class="eyebrow">What we do</span>
+<h2 id="svc-h">Four clear ways we keep your schedule full.</h2>
+<p class="lead">No bloated retainers or confusing jargon. We focus on the channels that put your business in front of people ready to hire today.</p>
+<div class="svc-grid">
+<div class="svc-item">
+<span class="svc-num">01</span>
+<h3>Google Ads that bring in real calls</h3>
+<p>High intent search campaigns built around booked jobs, not wasted clicks. Call tracking is included, you own your ad account, and campaigns go live within 5 to 7 business days of kickoff.</p>
+</div>
+<div class="svc-item">
+<span class="svc-num">02</span>
+<h3>Google Business Profile and local SEO</h3>
+<p>Clean categories, service areas, weekly updates, and local pages that help your company show up when nearby customers search Google Maps.</p>
+</div>
+<div class="svc-item">
+<span class="svc-num">03</span>
+<h3>Fast, accessible websites built to convert</h3>
+<p>Mobile first websites that load quickly, meet WCAG 2.1 AA accessibility standards, and make calling or requesting a quote effortless on a phone.</p>
+</div>
+<div class="svc-item">
+<span class="svc-num">04</span>
+<h3>Simple three step process</h3>
+<p>Start with a free 15 minute audit call. We launch within 5 to 7 business days and report back clearly on real calls and booked jobs each month.</p>
+</div>
+</div>
+<div class="btn-row">
+<a class="btn btn-solid" href="/hvac-marketing-services-north-carolina/">See all services</a>
+<a class="btn btn-ghost" href="/how-it-works/">See how it works</a>
+</div>
+</div>
+</section>
 
-<section class="dark" id="get-started" aria-labelledby="cta-h"><div class="wrap hero-grid">
-<div><span class="eyebrow">Get started</span><h2 id="cta-h">Let's see what it takes to fill your schedule.</h2>
-<p class="lead">Tell us a little about your company. We come back with an honest look at your market: what homeowners are searching, what it would take, and whether it makes sense for you right now.</p>
-<ul class="facts"><li>No long term contracts</li><li>Free 15 minute call</li><li>Ads live in 5 to 7 business days</li><li>Call tracking included</li></ul>
-<div class="btn-row">${book()}${tel()}</div></div>
-${leadForm({ location: 'home_bottom', page: '/', heading: 'Send us a few details' })}
-</div></section>`,
+<!-- Section 4: HVAC Proof Industry -->
+<section id="hvac-proof" aria-labelledby="proof-h">
+<div class="wrap">
+<span class="eyebrow">Our proof industry · HVAC</span>
+<h2 id="proof-h">Built and tested in one of the toughest local trades.</h2>
+<p class="lead">When a homeowner has a broken air conditioner or furnace, they call the company that shows up first and earns trust fastest. We sharpened our system in HVAC, and we bring that same focus to local service companies nationwide.</p>
+<div class="proof-grid">
+<article class="proof-card">
+<div class="proof-meta">
+<span>Smithfield and Johnston County, NC</span>
+<span class="proof-tag">Live site and GBP</span>
+</div>
+<h3>Top Air HVAC</h3>
+<p>Rebuilt topairllc.com from the ground up into a fast, multi page bilingual English and Spanish website with GA4 call and form tracking, paired with a full Google Business Profile optimization in December 2026.</p>
+<ul class="proof-list">
+<li>Multi page bilingual English and Spanish architecture</li>
+<li>Tracked phone links, quote forms, and UTM tagged GBP website link</li>
+<li>Expanded Google Business Profile categories, services, service area, and weekly posts</li>
+</ul>
+<a class="more" href="https://topairllc.com/" target="_blank" rel="noopener">Visit topairllc.com</a>
+</article>
+<article class="proof-card">
+<div class="proof-meta">
+<span>Clayton, NC</span>
+<span class="proof-tag">19 page custom build</span>
+</div>
+<h3>Mars Heating and Air</h3>
+<p>Designed and built a 19 page custom HVAC website featuring real crew and equipment photography, verified customer reviews, local service area pages, and full WCAG 2.1 AA accessibility, currently in final pre launch review.</p>
+<ul class="proof-list">
+<li>19 dedicated service and local town pages structured for search</li>
+<li>Real truck, crew, and Bryant equipment photography throughout</li>
+<li>Verified 5 out of 5 customer reviews and accessible Google Map embed</li>
+</ul>
+</article>
+</div>
+<div class="btn-row">
+<a class="btn btn-solid" href="/google-ads-for-hvac-companies-north-carolina/">Explore our HVAC marketing page</a>
+</div>
+</div>
+</section>
+
+<!-- Section 5: Guarantee & Plain Terms -->
+<section class="dark" id="guarantee" aria-labelledby="g-h">
+<div class="wrap">
+<span class="eyebrow">Our promise</span>
+<h2 id="g-h">At least one booked job in 30 days, or month two management is free.</h2>
+<p class="lead">We are a faith based, serve first company. We believe marketing should be transparent, fair, and grounded in real work.</p>
+<div class="promise-grid">
+<div class="promise-card">
+<h3>No long term contracts</h3>
+<p>${CONTRACT}</p>
+</div>
+<div class="promise-card">
+<h3>You own every asset</h3>
+<p>Your Google Ads account, call tracking data, and website belong to your business from day one. We never hold accounts hostage.</p>
+</div>
+<div class="promise-card">
+<h3>Honest counsel first</h3>
+<p>If your business is not ready for paid ads yet, we will tell you straight on our first call and point you to what to fix first.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section 6: Service Area & Map -->
+<section id="service-area" aria-labelledby="area-h">
+<div class="wrap map-split">
+<div>
+<span class="eyebrow">Where we work</span>
+<h2 id="area-h">Home based in Clayton, NC. Serving local service businesses nationwide.</h2>
+<p class="lead">We are rooted in Clayton and Johnston County, North Carolina, and we partner with local service businesses across the United States by phone and video.</p>
+<p>Whether you run an HVAC crew down the road in Eastern North Carolina or a home service company across the country, you work directly with a team that answers the phone, speaks plain English or Spanish, and cares about your reputation.</p>
+<p style="font-weight:700;margin-top:16px">Se habla español · Call <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></p>
+</div>
+<div class="location-map">
+<div class="location-map-frame">
+<iframe src="https://www.google.com/maps?q=Clayton%2C%20NC&amp;z=11&amp;hl=en&amp;output=embed" title="Map of Onstra Marketing service area around Clayton, North Carolina" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<div class="location-map-bar">
+<span>Service area based in Clayton, NC · Nationwide</span>
+<a class="location-map-link" href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">Open in Maps</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section 7: Short Bottom Lead Form -->
+<section class="bg-mist" id="lead-form" aria-labelledby="lead-h">
+<div class="wrap lead-split">
+<div>
+<span class="eyebrow">Start the conversation</span>
+<h2 id="lead-h">Ready for an honest look at your marketing?</h2>
+<p class="lead">Tell us a little about your business and what you want more of. We will review your market, your Google Business Profile, and your website, then call you back with clear next steps.</p>
+<div class="contact-direct">
+<a class="phone-link" href="tel:${SITE.phoneE164}">Call ${SITE.phoneDisplay}</a>
+<p style="margin:0;color:var(--grey)">Or <a href="${SITE.calendly}" target="_blank" rel="noopener" data-calendly>book a free 15 minute call on Calendly</a>.</p>
+<p style="margin:0;color:var(--grey)"><strong>Se habla español:</strong> We are happy to take your call in English or Spanish.</p>
+</div>
+</div>
+${leadForm({ location: 'home_bottom', page: '/', heading: 'Request your free plan', sub: 'Short form, takes under a minute. No pressure and no pitch deck.', h: 'h3' })}
+</div>
+</section>`,
 };
 
 const svcFaq = [

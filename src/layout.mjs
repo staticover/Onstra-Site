@@ -5,7 +5,7 @@ const logo = readFileSync(new URL('./logo.svg', import.meta.url), 'utf8').trim()
 const logoNoAria = logo.replace('role="img" aria-label="Onstra"', 'aria-hidden="true"');
 
 export const NAV = [
-  ['/hvac-marketing-services-north-carolina/', 'Services'], ['/packages/', 'Packages'], ['/how-it-works/', 'How it works'],
+  ['/hvac-marketing-services-north-carolina/', 'Services'], ['/google-ads-for-hvac-companies-north-carolina/', 'HVAC'], ['/how-it-works/', 'How it works'],
   ['/about/', 'About'], ['/contact/', 'Contact'],
 ];
 
@@ -14,18 +14,19 @@ export const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/place/Onstra+Mark
 // Rating 5.0 and 5 reviews were read from this Google Maps listing on December 7, 2026 (America/New_York).
 // Excerpts below are verbatim from that listing, first name only. Owner and client-named reviews were not used.
 export const CONTRACT = 'No long term contracts beyond a 3 month minimum. You give 1 month (30 days) notice before you cancel.';
+export const FIVE_STARS = '<span class="stars" aria-hidden="true">' + '<svg viewBox="0 0 20 20"><path d="M10 1.5l2.5 5.1 5.6.8-4 3.9.9 5.6L10 14.3 5 16.9l.9-5.6-4-3.9 5.6-.8z"/></svg>'.repeat(5) + '</span>';
+
 export function reviewsBlock() {
   const u = GOOGLE_REVIEWS_URL;
   const ext = 'target="_blank" rel="noopener"';
   return `<div class="reviews">
-<p class="reviews-score"><a href="${u}" ${ext}>5.0 on Google</a> from 5 reviews</p>
-<p>Read what clients have written on our Google Business Profile. Case studies with hard numbers will be posted once we have them.</p>
+<p class="reviews-score">${FIVE_STARS}<a href="${u}" ${ext}>5.0 on Google</a> from 5 verified reviews</p>
 <div class="quotes">
-<figure><blockquote><p>Onstra helped us grow our business in a huge way.</p></blockquote><figcaption>Alex</figcaption></figure>
-<figure><blockquote><p>Onstra helped setup my small coffee business in clayton i didn’t know where to start and they were so patient and knowledgeable, cant recommend them enough!</p></blockquote><figcaption>Blake</figcaption></figure>
-<figure><blockquote><p>I HIGHLY RECOMMEND this company to anyone starting a business!</p></blockquote><figcaption>Connie</figcaption></figure>
+<figure><blockquote><p>Onstra helped us grow our business in a huge way.</p></blockquote><figcaption><span>Alex</span><span>Google review</span></figcaption></figure>
+<figure><blockquote><p>Onstra helped setup my small coffee business in clayton i didn’t know where to start and they were so patient and knowledgeable, cant recommend them enough!</p></blockquote><figcaption><span>Blake</span><span>Google review</span></figcaption></figure>
+<figure><blockquote><p>I HIGHLY RECOMMEND this company to anyone starting a business!</p></blockquote><figcaption><span>Connie</span><span>Google review</span></figcaption></figure>
 </div>
-<p><a href="${u}" ${ext}>Read our Google reviews</a></p>
+<p style="margin-top:18px"><a href="${u}" ${ext}>See all reviews on Google</a></p>
 </div>`;
 }
 
@@ -71,7 +72,7 @@ export const icon = (n) => `<div class="icon" aria-hidden="true"><svg viewBox="0
 
 export const ES_TRUST = 'Hablamos español: su llamada es en español.';
 let formCount = 0;
-export function leadForm({ location, page, heading = 'Get your free marketing plan', sub = 'Takes about a minute. We call you back with an honest look at your market.', h = 'h2' }) {
+export function leadForm({ location, page, heading = 'Get your free marketing plan', sub = 'Takes under a minute. We review your market and call you back with honest next steps.', h = 'h2' }) {
   const n = ++formCount;
   const id = (f) => `f${n}-${f}`;
   return `<form class="form-card" name="hvac-lead" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website" aria-labelledby="${id('h')}">
@@ -84,16 +85,32 @@ export function leadForm({ location, page, heading = 'Get your free marketing pl
 <p class="guar-chip">At least one booked job in your first 30 days, or month two management is free.</p>
 <div class="fields">
 <div><label for="${id('name')}">Your name</label><input id="${id('name')}" name="name" type="text" autocomplete="name" required></div>
-<div><label for="${id('company')}">Company name</label><input id="${id('company')}" name="company" type="text" autocomplete="organization" required></div>
-<div><label for="${id('phone')}">Phone</label><input id="${id('phone')}" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-<div><label for="${id('email')}">Email</label><input id="${id('email')}" name="email" type="email" autocomplete="email" required></div>
-<div><label for="${id('area')}">Service area</label><input id="${id('area')}" name="service_area" type="text" placeholder="Main towns or counties" required></div>
-<div><label for="${id('budget')}">Monthly ad budget</label><select id="${id('budget')}" name="monthly_ad_budget" required>
-<option value="">Choose one</option><option>Under $1,000 (below our paid ads minimum)</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 or more</option><option>Not sure yet</option></select></div>
-<div class="full"><label for="${id('notes')}">What do you want more of? <span style="font-weight:500">(optional)</span></label><textarea id="${id('notes')}" name="notes" placeholder="For example: more replacement estimates, fewer missed calls"></textarea></div>
+<div><label for="${id('phone')}">Phone number</label><input id="${id('phone')}" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+<div class="full"><label for="${id('company')}">Business name</label><input id="${id('company')}" name="company" type="text" autocomplete="organization" required></div>
+<div><label for="${id('need')}">What do you need help with?</label><select id="${id('need')}" name="service_need" required>
+<option value="">Choose one</option>
+<option>Google Ads</option>
+<option>Google Business Profile and local SEO</option>
+<option>New website</option>
+<option>Full marketing setup</option>
+<option>Not sure yet</option>
+</select></div>
+<div><label for="${id('heard')}">How did you hear about us?</label><select id="${id('heard')}" name="referral_source">
+<option value="">Choose one</option>
+<option>Google Search</option>
+<option>Google Maps</option>
+<option>Referral</option>
+<option>Social media</option>
+<option>Email or outreach</option>
+<option>Other</option>
+</select></div>
 </div>
-<button class="btn btn-primary" type="submit">Get my free plan</button>
-<p class="form-note">We only use your info to contact you about your plan. No spam, and we never sell your details. See our <a href="/privacy/">privacy policy</a>.</p>
+<div class="consent-row">
+<input id="${id('sms')}" name="sms_consent" type="checkbox" value="yes">
+<label for="${id('sms')}">I agree to receive text messages from Onstra Marketing regarding my request. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is optional.</label>
+</div>
+<button class="btn btn-primary" type="submit">Send my request</button>
+<p class="form-note">We only use your info to respond to your request. No spam, and we never sell your details. See our <a href="/privacy/">privacy policy</a>.</p>
 </form>`;
 }
 
@@ -138,7 +155,7 @@ const ORG = {
   '@type': 'ProfessionalService', '@id': `${SITE.origin}/#business`, name: 'Onstra', alternateName: 'Onstra Marketing',
   url: `${SITE.origin}/`, telephone: '+1-919-295-0791', email: SITE.email,
   image: `${SITE.origin}${SITE.ogImage}`, logo: `${SITE.origin}/assets/onstra-logo.svg`,
-  description: 'HVAC marketing and lead generation: Google Ads, Local Services Ads, Meta ads, SEO, websites, Google Business Profile, and follow up systems. Based in Clayton, North Carolina, serving HVAC companies across North Carolina and nationwide.',
+  description: 'Digital marketing for local service businesses nationwide, with deep proof in HVAC: Google Ads, Google Business Profile, local SEO, and fast websites. Home based in Clayton, North Carolina, serving clients in English and Spanish.',
   address: { '@type': 'PostalAddress', addressLocality: 'Clayton', addressRegion: 'NC', addressCountry: 'US' },
   areaServed: [{ '@type': 'State', name: 'North Carolina' }, { '@type': 'AdministrativeArea', name: 'Johnston County, NC' }, { '@type': 'City', name: 'Clayton, NC' }, { '@type': 'Country', name: 'United States' }],
   founder: { '@type': 'Person', '@id': `${SITE.origin}/about/#christopher`, name: 'Christopher Nieves', jobTitle: 'CEO' },
@@ -195,7 +212,7 @@ function footerEn(p, _l) {
   return `<footer class="site-footer"><div class="wrap">
 <div class="foot">
 <div><a class="brand" href="/" aria-label="Onstra home">${logoNoAria}</a>
-<p style="margin-top:12px">We get HVAC shops more booked jobs from Google, ads, and their own customer list. Based in Clayton, Johnston County, North Carolina, working with HVAC companies nationwide.</p>
+<p style="margin-top:12px">We help local service businesses nationwide get found and get booked through Google Ads, Google Business Profile, local SEO, and fast websites. Home based in Clayton, North Carolina. Se habla español.</p>
 <p><a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
 <div><h2>Services</h2><ul><li><a href="/hvac-marketing-services-north-carolina/#google-ads">Google Ads</a></li><li><a href="/hvac-marketing-services-north-carolina/#local-services-ads">Local Services Ads</a></li><li><a href="/hvac-marketing-services-north-carolina/#meta-ads">Meta ads</a></li><li><a href="/hvac-marketing-services-north-carolina/#seo">SEO</a></li><li><a href="/hvac-marketing-services-north-carolina/#websites">Websites</a></li><li><a href="/hvac-marketing-services-north-carolina/#follow-up">Follow up system</a></li></ul></div>
 <div><h2>Areas</h2><ul>
@@ -259,7 +276,7 @@ export function render(p) {
 ${gtmHead()}
 <title>${title}</title>
 <meta name="description" content="${p.desc}">
-${p.noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canonical" href="${url}">\n<meta name="robots" content="index, follow">`}
+${process.env.ONSTRA_DRAFT === '1' ? '<meta name="robots" content="noindex, nofollow">' : (p.noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canonical" href="${url}">\n<meta name="robots" content="index, follow">`)}
 ${hreflang}
 <meta name="theme-color" content="#0A0A0A">
 <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>

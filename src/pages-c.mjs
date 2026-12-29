@@ -6,7 +6,7 @@ import { reviewsBlock, GOOGLE_REVIEWS_URL } from './layout.mjs';
 const lpFaq = [
   ['What is in the free audit?', 'We look at your Google Business Profile, your website, any ads you run now, and how missed calls and open estimates get followed up. You get a short, plain English list of what we would fix first, whether or not you hire us.'],
   ['How much does it cost?', 'Each plan is one flat monthly fee, never a percentage of ad spend. When paid ads are part of the plan, ad spend (at least $1,000 a month) goes straight to the ad platforms in your name.'],
-  ['Do you have reviews or case studies I can read?', 'Yes, we have 5 star reviews on Google. Our Google Business Profile shows a 5.0 rating from 5 reviews, and you can read them there. We do not have public case studies with hard numbers yet, and we will share those once we have them.'],
+  ['Do you have reviews or HVAC work I can see?', 'Yes. We hold a 5.0 rating from 5 reviews on our Google Business Profile, and our recent HVAC work includes rebuilding topairllc.com and optimizing Top Air HVAC on Google Maps, plus a 19 page custom website build for Mars Heating and Air in Clayton, NC.'],
   ['Do I have to sign a long contract?', 'No long term contracts beyond a 3 month minimum, which gives us a fair 90 day results window. After that it is month to month. You give 1 month (30 days) notice before you cancel.'],
   ['Do you only work in North Carolina?', 'No. We are based in Clayton, in Johnston County, and we work with HVAC companies across North Carolina and nationwide. If you are close by we can meet in person. Everywhere else we work by phone and video.'],
 ];
@@ -27,6 +27,25 @@ ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-ca
 <div><span class="eyebrow">The free audit</span><h2 id="au-h">What we look at, for free</h2>
 <p class="lead">You keep the findings whether or not you work with us.</p></div>
 <ul class="check"><li><strong>Your ads:</strong> what you are paying for, which searches trigger them, and where money is wasted.</li><li><strong>Your Google Business Profile:</strong> categories, service area, photos, and reviews.</li><li><strong>Your website:</strong> speed on a phone, click to call, and whether visitors can ask for a quote in seconds.</li><li><strong>Your follow up:</strong> what happens to a missed call, an open estimate, and last year's customers.</li></ul>
+</div></section>
+
+<section aria-labelledby="hw-work-h"><div class="wrap">
+<span class="eyebrow">Recent HVAC work</span>
+<h2 id="hw-work-h">Real projects for real HVAC shops.</h2>
+<p class="lead">We share the actual work we have built without inflated numbers or made up claims.</p>
+<div class="proof-grid">
+<article class="proof-card">
+<div class="proof-meta"><span>Smithfield and Johnston County, NC</span><span class="proof-tag">Live site and GBP</span></div>
+<h3>Top Air HVAC</h3>
+<p>Rebuilt topairllc.com into a fast, multi page bilingual English and Spanish website with GA4 call and form tracking, and overhauled their Google Business Profile in December 2026.</p>
+<a class="more" href="https://topairllc.com/" target="_blank" rel="noopener">Visit topairllc.com</a>
+</article>
+<article class="proof-card">
+<div class="proof-meta"><span>Clayton, NC</span><span class="proof-tag">19 page custom build</span></div>
+<h3>Mars Heating and Air</h3>
+<p>Built a custom 19 page HVAC website featuring real crew and Bryant equipment photography, verified 5 out of 5 customer reviews, local town pages, and WCAG 2.1 AA accessibility, currently in pre launch review.</p>
+</article>
+</div>
 </div></section>
 
 <section class="bg-grey" aria-labelledby="pr-h"><div class="wrap">
