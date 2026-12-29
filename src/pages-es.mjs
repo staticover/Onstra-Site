@@ -1,23 +1,24 @@
 // Spanish pages (US Spanish, usted form). Drafted for a fluent review before launch, see plans/spanish-review-notes.md.
 import { SITE } from './config.mjs';
+import { packageCards } from './pages-a.mjs';
 import { leadFormEs, faq, faqSchema, icon, tel, book, reviewsBlockEs, ES_TRUST } from './layout.mjs';
 
 const photoEs = (w, h, sizes) => `<picture><source type="image/avif" srcset="/assets/img/christopher-nieves-320.avif 320w, /assets/img/christopher-nieves-640.avif 640w" sizes="${sizes}"><source type="image/webp" srcset="/assets/img/christopher-nieves-320.webp 320w, /assets/img/christopher-nieves-640.webp 640w" sizes="${sizes}"><img src="/assets/img/christopher-nieves-640.webp" width="${w}" height="${h}" alt="Christopher Nieves, fundador de Onstra" loading="lazy" decoding="async"></picture>`;
 const smallPhotoEs = `<picture><source type="image/avif" srcset="/assets/img/christopher-nieves-160.avif"><img src="/assets/img/christopher-nieves-160.webp" width="80" height="84" alt="Christopher Nieves, fundador de Onstra" loading="lazy" decoding="async"></picture>`;
 
 const CONTRACT = 'No hay contratos a largo plazo más allá de un mínimo de 3 meses, que nos da una ventana justa de 90 días para ver resultados. Después es mes a mes. Usted avisa con 1 mes (30 días) de anticipación antes de cancelar.';
-const COST = 'Cada plan tiene una tarifa mensual fija, nunca un porcentaje de la inversión en anuncios. Cuando los anuncios pagados forman parte del plan, la inversión publicitaria (al menos $1,000 al mes) va directo a Google o a Meta, en su propia cuenta.';
+const COST = 'Launch cuesta $1,500 en un solo pago, 50% al comenzar y 50% al entregar. Local cuesta $750 al mes y no necesita inversión en anuncios. Pillar cuesta $2,000 al mes más inversión en anuncios. Summit empieza en $5,000 al mes más inversión en anuncios. Cuando el plan incluye anuncios, usted paga la inversión por separado, directamente a Google y Meta.';
 const WHERE = 'Estamos en Clayton, en el condado de Johnston, Carolina del Norte. Este es nuestro mercado local y trabajamos con empresas de HVAC en todo el estado y en todo el país. Si usted está cerca, nos podemos reunir en persona. En los demás lugares trabajamos por teléfono y por videollamada.';
 
 const guaranteeEs = (dark = true) => `<section class="${dark ? 'dark' : 'bg-grey'}" id="garantia" aria-labelledby="g-h"><div class="wrap split">
 <div><span class="eyebrow">Nuestra garantía</span><h2 id="g-h">Ponemos nuestra tarifa en juego, no la suya.</h2>
-<p class="promise">Al menos un trabajo agendado en sus primeros 30 días, o el segundo mes de administración es gratis.</p>
-<p class="lead">Aplica a los planes que incluyen anuncios pagados (Google Ads, Anuncios de Servicios Locales o anuncios en Meta) con una inversión publicitaria de al menos $1,000 al mes. Nos parece justo que una agencia comparta el riesgo cuando usted está probando algo nuevo.</p></div>
+<p class="promise">1 llamada en 30 días o el segundo mes es gratis.</p>
+<p class="lead">Aplica a todos los planes mensuales: Local, Pillar y Summit. Cada uno tiene un mínimo de 3 meses. Nos parece justo que una agencia comparta el riesgo cuando usted está probando algo nuevo.</p></div>
 <ul class="terms">
-<li><strong>Cuándo empieza a contar el tiempo:</strong> el día en que sus anuncios salen al aire, no el día en que usted firma.</li>
-<li><strong>Qué cuenta como trabajo agendado:</strong> el trabajo está en su calendario, su técnico va y el trabajo se hace. Una llamada o un formulario por sí solos no cuentan.</li>
+<li><strong>Cuándo empieza a contar el tiempo:</strong> el día en que comienza su plan, no el día en que usted firma.</li>
+<li><strong>Qué cuenta para la garantía:</strong> 1 llamada en 30 días. Si no recibe esa llamada, el segundo mes es gratis.</li>
 <li><strong>Qué cubre:</strong> nuestra tarifa de administración del segundo mes. La inversión en anuncios va directo a las plataformas de anuncios, así que no es algo que podamos reembolsar.</li>
-<li><strong>Qué necesitamos de usted:</strong> al menos $1,000 al mes en inversión publicitaria activa durante los 30 días completos, y alguien que conteste (o devuelva pronto) las llamadas.</li>
+<li><strong>Qué necesitamos de usted:</strong> alguien que conteste (o devuelva pronto) las llamadas.</li>
 </ul></div></section>`;
 
 const homeFaq = [
@@ -44,7 +45,7 @@ export const homeEs = {
   schema: [faqEs(homeFaq), serviceSchema('Marketing para contratistas de aire acondicionado y calefacción')],
   body: `<section class="hero" aria-labelledby="hero-h"><div class="wrap hero-grid">
 <div><span class="eyebrow">Marketing para contratistas de HVAC en Carolina del Norte y todo el país</span>
-<h1 id="hero-h">Más trabajos agendados para su negocio de HVAC. <span class="hl">Con garantía en sus primeros 30 días.</span></h1>
+<h1 id="hero-h">Más trabajos agendados para su negocio de HVAC. <span class="hl">1 llamada en 30 días o el segundo mes es gratis.</span></h1>
 <p class="lead">Le ayudamos a conseguir más clientes para su negocio de aire acondicionado y calefacción con publicidad en Google, anuncios y seguimiento a su propia lista de clientes. Somos un socio de crecimiento, no gurús que le hablan de "escalar su marca".</p>
 <div class="btn-row">${book('Reservar una consulta gratis')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p>
@@ -97,16 +98,12 @@ ${leadFormEs({ location: 'es_home_hero', page: '/es/' })}
 
 ${guaranteeEs(true)}
 
-<section aria-labelledby="pk-h"><div class="wrap">
-<div class="center"><span class="eyebrow">Planes</span><h2 id="pk-h">Starter, Growth y Summit.</h2>
-<p class="lead">Tres planes, cada uno con una tarifa mensual fija, nunca un porcentaje de su inversión en anuncios. Sin contratos a largo plazo más allá de un mínimo de 3 meses, y usted avisa con 1 mes (30 días) de anticipación antes de cancelar.</p></div>
-<div class="grid g3">
-<div class="card"><h3>Starter</h3><p>Aparezca en Google y deje de perder las llamadas que ya recibe. Perfil de Empresa de Google, Anuncios de Servicios Locales, mensaje de texto a llamadas perdidas y solicitudes de reseñas.</p></div>
-<div class="card accent"><h3>Growth</h3><p>Todo lo de Starter, más Google Ads y el sistema completo de seguimiento, pensado para sumar trabajos agendados cada mes.</p></div>
-<div class="card"><h3>Summit</h3><p>Todo lo de Growth, más anuncios en Meta, páginas de SEO local y trabajo en su sitio web, para negocios listos para crecer en más pueblos.</p></div>
-</div>
-<p class="center" style="margin-top:24px"><a class="btn btn-solid" href="/packages/" hreflang="en" lang="en">Compare packages</a></p>
-<p class="center">Esta página de planes está en inglés.</p></div></section>
+<section class="dark pkg-sec" aria-labelledby="pk-h"><div class="wrap">
+<div class="center"><span class="eyebrow">Planes</span><h2 id="pk-h">Elija el plan que necesita su negocio.</h2>
+<p class="lead">Todos los planes mensuales (Local, Pillar y Summit) tienen un mínimo de 3 meses y nuestra garantía: 1 llamada en 30 días o el segundo mes es gratis.</p></div>
+<div class="ptiers">
+${packageCards(true)}
+</div></div></section>
 
 <section class="bg-grey" aria-labelledby="rev-h"><div class="wrap">
 <span class="eyebrow">Reseñas en Google</span><h2 id="rev-h">5.0 en Google, de 5 reseñas.</h2>
@@ -155,7 +152,7 @@ export const landingEs = {
 <div>{{crumbs}}<span class="eyebrow">Para dueños de negocios de HVAC</span>
 <h1 id="lp-h">Anuncios en Google para empresas de HVAC en Carolina del Norte que agendan trabajos, <span class="hl">no solo clics.</span></h1>
 <p class="lead">Manejamos anuncios en Google para empresas de HVAC en Carolina del Norte y en todo el país. Reserve una consulta gratis y reciba una auditoría gratis de sus anuncios y de su seguimiento. Le mostramos dónde se están escapando las llamadas y los estimados, y qué haríamos al respecto.</p>
-<ul class="facts"><li>Al menos un trabajo agendado en 30 días, o el segundo mes de administración es gratis</li><li>Usted es dueño de sus cuentas de anuncios</li><li>Seguimiento de llamadas incluido</li><li>Activo en 5 a 7 días hábiles</li></ul>
+<ul class="facts"><li>1 llamada en 30 días o el segundo mes es gratis</li><li>Usted es dueño de sus cuentas de anuncios</li><li>Seguimiento de llamadas incluido</li><li>Activo en 5 a 7 días hábiles</li></ul>
 <div class="btn-row">${book('Reservar mi auditoría gratis')}${tel('Llama al ' + SITE.phoneDisplay)}</div>
 <p class="es-line">${ES_TRUST}</p></div>
 ${leadFormEs({ location: 'es_lp_hero', page: '/es/anuncios-en-google-hvac-carolina-del-norte/', heading: 'Reciba su auditoría gratis', sub: 'Toma cerca de un minuto. Revisamos sus anuncios, su perfil de Google y su seguimiento, y le llamamos con lo que encontramos.' })}
@@ -177,7 +174,7 @@ ${leadFormEs({ location: 'es_lp_hero', page: '/es/anuncios-en-google-hvac-caroli
 <div class="center"><span class="eyebrow">Por qué confían en nosotros</span><h2 id="pr-h">Pruebas que sí podemos respaldar</h2>
 <p class="lead">Sin reseñas falsas ni logos prestados. Esto es lo que podemos prometer y mostrar hoy.</p></div>
 <div class="grid g3">
-<div class="card warm">${icon('shield')}<h3>Una garantía real</h3><p>Al menos un trabajo agendado en sus primeros 30 días, o el segundo mes de administración es gratis, en los planes de anuncios pagados con al menos $1,000 al mes en inversión publicitaria.</p></div>
+<div class="card warm">${icon('shield')}<h3>Una garantía real</h3><p>1 llamada en 30 días o el segundo mes es gratis. Aplica a todos los planes mensuales: Local, Pillar y Summit.</p></div>
 <div class="card accent">${icon('key')}<h3>Usted es dueño de todo</h3><p>Las cuentas de anuncios, el perfil de Google, los números de seguimiento y los datos quedan a su nombre. Si algún día se va, usted se queda con todo.</p></div>
 <div class="card accent">${icon('phone')}<h3>Cada llamada se cuenta</h3><p>El seguimiento de llamadas está incluido, así que usted ve cuántas llamadas entraron, de dónde vinieron y cuáles se perdieron.</p></div>
 <div class="card accent">${icon('chart')}<h3>Trabajos agendados, no clics</h3><p>Un trabajo agendado está en su calendario, su técnico va y el trabajo se hace. Eso es lo que le reportamos.</p></div>
@@ -201,7 +198,7 @@ ${leadFormEs({ location: 'es_lp_hero', page: '/es/anuncios-en-google-hvac-caroli
 <p class="lead">Antes de contratar a alguien para que gaste su dinero, búsquelo. Aquí tiene por dónde empezar con nosotros.</p>
 <div class="mini-founder">${smallPhotoEs.replace('alt="Christopher Nieves, fundador de Onstra"', 'alt="Christopher Nieves, fundador de Onstra, que maneja anuncios en Google para empresas de HVAC en Carolina del Norte"')}<div><strong>Christopher Nieves</strong><br>Fundador y director general (CEO).</div></div>
 <p style="margin-top:18px"><a href="/es/">Conozca más sobre Onstra en la página de inicio</a>.</p></div>
-<div class="card accent"><h3>Lo que puede exigirnos</h3><ul class="check"><li>Una garantía por escrito: al menos un trabajo agendado en 30 días, o el segundo mes de administración es gratis</li><li>Cuentas de anuncios y números de seguimiento de llamadas a su nombre</li><li>Un reporte mensual con inversión, llamadas, llamadas perdidas y trabajos agendados</li><li>Sin contratos a largo plazo más allá de un mínimo de 3 meses. Usted avisa con 1 mes (30 días) de anticipación antes de cancelar</li><li>Alguien a quien llamar: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
+<div class="card accent"><h3>Lo que puede exigirnos</h3><ul class="check"><li>Una garantía por escrito: 1 llamada en 30 días o el segundo mes es gratis</li><li>Cuentas de anuncios y números de seguimiento de llamadas a su nombre</li><li>Un reporte mensual con inversión, llamadas, llamadas perdidas y trabajos agendados</li><li>Sin contratos a largo plazo más allá de un mínimo de 3 meses. Usted avisa con 1 mes (30 días) de anticipación antes de cancelar</li><li>Alguien a quien llamar: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
 </div></section>
 
 <section class="bg-grey" aria-labelledby="rev-h"><div class="wrap">

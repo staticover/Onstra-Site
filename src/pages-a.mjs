@@ -17,33 +17,40 @@ const ICONS = {
 const iconEl = (n) => '<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[n] + '</svg></span>';
 
 
-const TBC = '<span class="price-tbc">Price to confirm</span>';
 export const PACKAGES = [
-  { tag: 'Start here', name: 'Foundation', price: '$1,500', unit: 'One time fee', note: '50% deposit to start, 50% on delivery',
-    intro: 'Look established online before you spend on ads.',
-    items: ['Professional website with click to call and a contact form', 'Google Business Profile setup and optimization', 'Facebook business page and Instagram profile setup', 'You own every account and login'] },
-  { tag: 'Paid ads', name: 'Leads', price: '$2,000', unit: 'Per month, plus your ad spend', note: '3 month minimum',
-    intro: 'Google Ads management built around booked jobs.',
-    items: ['Google Ads setup and ongoing management', 'Call tracking included', 'You own your Google Ads account', 'At least one booked job in 30 days, or month two management is free', 'Live within 5 to 7 business days of kickoff'] },
-  { tag: 'Full service', name: 'Growth', price: '', unit: 'Per month', note: '',
-    intro: 'SEO, ads, and your Google profile managed together.',
-    items: ['SEO', 'Google Ads and PPC', 'Meta Ads', 'Google Business Profile', 'Web Design', 'Social Media'] },
+  { name: 'Launch', price: '$1,500', unit: 'One time', note: '50% to start and 50% on delivery',
+    items: ['5 to 7 page website', 'Google Business Profile setup', 'Facebook and social profiles setup', 'Call and form tracking'], monthly: false },
+  { name: 'Local', price: '$750', unit: 'Per month', note: 'No ad spend needed',
+    items: ['Google Business Profile management', 'Weekly Google posts', 'Review requests', 'Local SEO pages', 'Monthly report'], monthly: true },
+  { name: 'Pillar', price: '$2,000', unit: 'Per month plus ad spend', note: 'You pay ad spend separately, directly to Google and Meta',
+    items: ['Google and Meta ads', 'Call tracking', 'Monthly report'], monthly: true },
+  { name: 'Summit', price: '$5,000', prefix: 'Starting at', unit: 'Per month plus ad spend', note: 'You pay ad spend separately, directly to Google and Meta',
+    items: ['Everything in Local and Pillar', 'SEO', 'Social posting'], monthly: true },
 ];
-export function packageCards() {
-  return PACKAGES.map((p, i) => `<article class="ptier${i === 2 ? ' pop' : ''}">
-<span class="ptier-tag">${p.tag}</span>
+const PACKAGES_ES = [
+  { ...PACKAGES[0], unit: 'Pago único', note: '50% al comenzar y 50% al entregar',
+    items: ['Sitio web de 5 a 7 páginas', 'Configuración del Perfil de Empresa de Google', 'Configuración de Facebook y perfiles en redes sociales', 'Seguimiento de llamadas y formularios'] },
+  { ...PACKAGES[1], unit: 'Al mes', note: 'No necesita inversión en anuncios',
+    items: ['Administración del Perfil de Empresa de Google', 'Publicaciones semanales en Google', 'Solicitudes de reseñas', 'Páginas de SEO local', 'Reporte mensual'] },
+  { ...PACKAGES[2], unit: 'Al mes más inversión en anuncios', note: 'Usted paga la inversión en anuncios por separado, directamente a Google y Meta',
+    items: ['Anuncios en Google y Meta', 'Seguimiento de llamadas', 'Reporte mensual'] },
+  { ...PACKAGES[3], prefix: 'Desde', unit: 'Al mes más inversión en anuncios', note: 'Usted paga la inversión en anuncios por separado, directamente a Google y Meta',
+    items: ['Todo lo incluido en Local y Pillar', 'SEO', 'Publicaciones en redes sociales'] },
+];
+export function packageCards(es = false) {
+  return (es ? PACKAGES_ES : PACKAGES).map((p) => `<article class="ptier">
 <h3>${p.name}</h3>
-<p class="ptier-price">${p.price ? `<b>${p.price}</b>` : TBC}<span>${p.unit}</span></p>
-${p.note ? `<p class="ptier-note">${p.note}</p>` : ''}
-<p class="ptier-intro">${p.intro}</p>
+<div class="ptier-price"><p class="ptier-amount">${p.prefix ? `<span>${p.prefix}</span>` : ''}<b>${p.price}</b></p><span>${p.unit}</span></div>
+<p class="ptier-note">${p.note}</p>
 <ul class="check">${p.items.map((x) => `<li>${x}</li>`).join('')}</ul>
-${book('Book a free consultation', i === 2 ? 'btn btn-primary' : 'btn btn-solid')}
-</article>`).join('\n');
+<div class="ptier-terms">${p.monthly ? (es ? '<strong>Mínimo de 3 meses</strong><span>1 llamada en 30 días o el segundo mes es gratis.</span>' : '<strong>3 month minimum</strong><span>1 call in 30 days or the second month is free.</span>') : ''}</div>
+${book(es ? 'Reservar una consulta gratis' : 'Book a free consultation', 'btn btn-primary').replace('<a ', `<a aria-label="${es ? 'Reservar una consulta gratis sobre' : 'Book a free consultation about'} ${p.name}" `)}
+</article>`).join("\n");
 }
 
 export const guaranteeSection = (dark = true) => `<section class="${dark ? 'dark' : 'bg-grey'}" id="guarantee" aria-labelledby="g-h"><div class="wrap split">
-<div><span class="eyebrow">Our guarantee</span><h2 id="g-h">At least one booked job in 30 days, or month two management is free.</h2>
-<p class="lead">No long term contracts. 3 month minimum, then 1 month notice to cancel.</p></div>
+<div><span class="eyebrow">Our guarantee</span><h2 id="g-h">1 call in 30 days or the second month is free.</h2>
+<p class="lead">This guarantee applies to all monthly plans: Local, Pillar, and Summit. 3 month minimum, then 1 month notice to cancel.</p></div>
 <ul class="terms">
 <li><strong>You own your accounts:</strong> Your Google Ads account, website, and call data stay in your name.</li>
 <li><strong>Call tracking included:</strong> See the real calls your marketing brings in.</li>
@@ -69,7 +76,7 @@ export const home = {
 ${book('Book a free consultation', 'btn btn-solid')}
 ${tel('Call now', 'btn btn-ghost')}
 </div>
-<p class="hero-trust"><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 on Google</a><span>30 day guarantee</span><span>Se habla español</span></p>
+<p class="hero-trust"><a href="${GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener">5.0 on Google</a><span>1 call in 30 days or the second month is free</span><span>Se habla español</span></p>
 </div>
 <div class="hero-visual hv2" aria-hidden="true">
 <div class="sr-window">
@@ -185,7 +192,7 @@ ${tel('Call now', 'btn btn-ghost')}
 </div>
 <div class="guar-callout">
 <div class="guar-ico">${iconEl('shield')}</div>
-<div><p class="guar-k">Our guarantee</p><p class="guar-t">At least one booked job in your first 30 days, or month two of management is free.</p></div>
+<div><p class="guar-k">Our guarantee</p><p class="guar-t">1 call in 30 days or the second month is free.</p></div>
 <a class="btn btn-primary" href="#lead-form">Get Your Free Plan</a>
 </div>
 </div>
@@ -197,7 +204,7 @@ ${tel('Call now', 'btn btn-ghost')}
 <div class="sec-head">
 <span class="eyebrow">Packages</span>
 <h2 id="pkg-h">Pick the plan that fits your business</h2>
-<p class="lead">Clear packages, from building your online foundation to running your ads and SEO together.</p>
+<p class="lead">Start with a one time setup, or choose a monthly plan to keep bringing in customers.</p>
 </div>
 <div class="ptiers">
 ${packageCards()}

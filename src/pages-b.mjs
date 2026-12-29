@@ -5,39 +5,42 @@ import { reviewsBlock } from './layout.mjs';
 
 const fee = `<p class="fee">One flat monthly fee<span>Never a percentage of ad spend</span></p>`;
 const pkgFaq = [
-  ['How much do the packages cost?', 'Foundation is a $1,500 one time fee, paid 50% to start and 50% on delivery. Leads is $2,000 per month for Google Ads management, plus your ad spend, with a 3 month minimum. Our fee is never a percentage of ad spend.'],
-  ['Is ad spend included?', 'No. When paid ads are part of your plan, ad spend (at least $1,000 a month) is paid straight to Google or Meta in your own account. We never mark up your ads.'],
+  ['How much do the packages cost?', 'Launch is $1,500 one time, paid 50% to start and 50% on delivery. Local is $750 per month, with no ad spend needed. Pillar is $2,000 per month plus ad spend. Summit starts at $5,000 per month plus ad spend. Our fee is never a percentage of ad spend.'],
+  ['How does the guarantee work?', 'All monthly plans (Local, Pillar, and Summit) have a 3 month minimum and our guarantee: 1 call in 30 days or the second month is free.'],
+  ['Is ad spend included?', 'No. Local needs no ad spend. With Pillar and Summit, you pay ad spend separately, directly to Google and Meta, in your own account. We never mark up your ads.'],
   ['Is there a contract?', 'No long term contracts beyond a 3 month minimum, which gives us a fair 90 day results window. After that it is month to month. You give 1 month (30 days) notice before you cancel.'],
   ['Can I switch plans later?', 'Yes. Many shops start smaller and add services once the first ones are working. We will tell you when an upgrade makes sense and when it does not.'],
 ];
 export const packages = {
   path: '/packages/', title: 'Marketing Packages and Pricing for Local Service Businesses | Onstra',
-  desc: 'Onstra packages with upfront pricing: Foundation website and profile setup, Google Ads management, and full service SEO, Meta Ads, and web design.',
+  desc: 'Onstra packages: Launch $1,500 one time, Local $750 per month, Pillar $2,000 per month plus ad spend, and Summit starting at $5,000 per month plus ad spend. 1 call in 30 days or the second month is free.',
   crumbs: [['Packages', '/packages/']], schema: [faqSchema(pkgFaq)],
   body: `<section class="page-hero"><div class="wrap">{{crumbs}}<span class="eyebrow">Packages</span>
 <h1>Packages with upfront pricing.</h1>
 <p class="lead">Pick the starting point that fits your business. We tell you honestly which one makes sense, even if the answer is "not yet."</p>
 <div class="btn-row">${book('Book a free consultation')}${tel('Call now')}</div></div></section>
 <section class="dark pkg-sec" aria-labelledby="pk-h"><div class="wrap">
-<h2 id="pk-h" class="center">Three ways to work with us</h2>
+<h2 id="pk-h" class="center">Four ways to work with us</h2>
 <div class="ptiers">
 ${packageCards()}
 </div>
-<p class="center pkg-fine">The guarantee applies to plans with paid ads and at least $1,000 a month in ad spend. Ad spend is paid straight to the ad platforms and is not part of our fee.</p>
+<p class="center pkg-fine">All monthly plans (Local, Pillar, and Summit) have a 3 month minimum and our guarantee: 1 call in 30 days or the second month is free. Ad spend is paid separately, directly to Google and Meta.</p>
 </div></section>
 
 <section class="bg-grey" aria-labelledby="cmp-h"><div class="wrap"><h2 id="cmp-h">Compare packages</h2>
-<div class="table-wrap" tabindex="0"><table class="wide-table"><thead><tr><th scope="col">Included</th><th scope="col">Foundation</th><th scope="col">Leads</th><th scope="col">Growth</th></tr></thead><tbody>
-<tr><td>Price</td><td>$1,500 one time fee</td><td>$2,000 per month, plus ad spend</td><td><span class="price-tbc">Price to confirm</span></td></tr>
-<tr><td>Billing</td><td>50% deposit to start, 50% on delivery</td><td>3 month minimum</td><td><span class="price-tbc">Price to confirm</span></td></tr>
-<tr><td>Web Design</td><td>Yes</td><td>Landing page for your ads</td><td>Yes</td></tr>
-<tr><td>Google Business Profile</td><td>Setup and optimization</td><td>No</td><td>Yes</td></tr>
-<tr><td>Facebook page and Instagram profile</td><td>Yes</td><td>No</td><td>Social Media</td></tr>
-<tr><td>Google Ads and PPC</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>SEO</td><td>No</td><td>No</td><td>Yes</td></tr>
-<tr><td>Meta Ads</td><td>No</td><td>No</td><td>Yes</td></tr>
-<tr><td>30 day booked job guarantee</td><td>No</td><td>Yes</td><td>On paid ads</td></tr>
-<tr><td>You own every account</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Compare packages"><table class="wide-table"><thead><tr><th scope="col">Included</th><th scope="col">Launch</th><th scope="col">Local</th><th scope="col">Pillar</th><th scope="col">Summit</th></tr></thead><tbody>
+<tr><td>Price</td><td>$1,500</td><td>$750 per month</td><td>$2,000 per month plus ad spend</td><td>Starting at $5,000 per month plus ad spend</td></tr>
+<tr><td>Billing</td><td>One time: 50% to start and 50% on delivery</td><td>3 month minimum</td><td>3 month minimum</td><td>3 month minimum</td></tr>
+<tr><td>Ad spend</td><td>Not applicable</td><td>No ad spend needed</td><td>Paid separately, directly to Google and Meta</td><td>Paid separately, directly to Google and Meta</td></tr>
+<tr><td>Website</td><td>5 to 7 page website</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>Google Business Profile</td><td>Setup</td><td>Management and weekly Google posts</td><td>No</td><td>Management and weekly Google posts</td></tr>
+<tr><td>Local SEO pages</td><td>No</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+<tr><td>SEO</td><td>No</td><td>Local SEO pages</td><td>No</td><td>Yes</td></tr>
+<tr><td>Google and Meta ads</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Tracking and reviews</td><td>Call and form tracking</td><td>Review requests</td><td>Call tracking</td><td>Review requests and call tracking</td></tr>
+<tr><td>Social media</td><td>Facebook and social profiles setup</td><td>No</td><td>No</td><td>Social posting</td></tr>
+<tr><td>Monthly report</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Guarantee</td><td>No</td><td>1 call in 30 days or the second month is free</td><td>1 call in 30 days or the second month is free</td><td>1 call in 30 days or the second month is free</td></tr>
 </tbody></table></div></div></section>
 ${guaranteeSection(true)}
 <section aria-labelledby="pf"><div class="wrap"><div class="center"><h2 id="pf">Pricing questions</h2></div>
@@ -58,21 +61,21 @@ export const howItWorks = {
 <li><h3>Free consultation</h3><p>We learn your service area, the jobs you want more of, your crew size, and your budget. If we are not the right fit, we tell you on the call.</p></li>
 <li><h3>Free audit of your ads and follow up</h3><p>We look at your Google Business Profile, your website, any ads you run now, and what happens when a call is missed or an estimate goes out. You get a short, honest plan.</p></li>
 <li><h3>Setup in your name</h3><p>We set up or clean up your Google Ads, Local Services Ads, Meta, and Google Business Profile accounts, all owned by you. Call tracking and the follow up system go in at the same time.</p></li>
-<li><h3>Live in 5 to 7 business days</h3><p>Campaigns go live within 5 to 7 business days of kickoff. Your 30 day guarantee clock starts the day your ads launch.</p></li>
+<li><h3>Live in 5 to 7 business days</h3><p>Campaigns go live within 5 to 7 business days of kickoff. Our guarantee on monthly plans: 1 call in 30 days or the second month is free.</p></li>
 <li><h3>Weekly tuning</h3><p>The first weeks are about learning which searches, towns, and offers bring in real jobs. We cut what wastes money and push what works.</p></li>
 <li><h3>Monthly report in plain English</h3><p>What you spent, how many calls came in, how many became booked jobs, which calls were missed, and what we are changing next.</p></li>
 </ol></div></section>
 <section class="bg-grey" aria-labelledby="tw-h"><div class="wrap split">
 <div><span class="eyebrow">Timeline</span><h2 id="tw-h">A 3 month minimum, then month to month.</h2>
 <p class="lead">Paid ads can bring calls quickly. SEO, reviews, and follow up build over a few months. We ask for a 3 month minimum, which gives us a fair 90 day results window to tune things properly. There are no long term contracts beyond that. After the first 3 months it is month to month, you give 1 month (30 days) notice before you cancel, and we earn your business every month.</p></div>
-<ul class="terms"><li><strong>Days 1 to 7:</strong> audit, setup, call tracking, and launch.</li><li><strong>First 30 days:</strong> at least one booked job from paid ads, or month two management is free.</li><li><strong>Days 30 to 90:</strong> tuning ads, building reviews, and turning on seasonal follow up.</li><li><strong>After 3 months:</strong> month to month. You give 1 month (30 days) notice before you cancel.</li></ul>
+<ul class="terms"><li><strong>Days 1 to 7:</strong> audit, setup, call tracking, and launch.</li><li><strong>First 30 days:</strong> on monthly plans, 1 call in 30 days or the second month is free.</li><li><strong>Days 30 to 90:</strong> tuning ads, building reviews, and turning on seasonal follow up.</li><li><strong>After 3 months:</strong> month to month. You give 1 month (30 days) notice before you cancel.</li></ul>
 </div></section>
 <section aria-labelledby="ne-h"><div class="wrap split">
 <div><span class="eyebrow">Your part</span><h2 id="ne-h">What we need from you</h2><p class="lead">Marketing only works when the phone gets answered. Here is what makes it work.</p></div>
 <ul class="check"><li>Access to (or help creating) your ad and Google accounts</li><li>The towns you serve and the jobs you want most</li><li>Someone answering the phone, or calling back fast</li><li>A quick note from your team when a job is booked and done, so we count it right</li><li>At least $1,000 a month in ad spend if paid ads are in the plan</li></ul>
 </div></section>
 <section class="bg-grey" aria-labelledby="bk-h"><div class="wrap split">
-<div><span class="eyebrow">What we count</span><h2 id="bk-h">What is a booked job?</h2><p class="lead">A booked job is on your calendar, your tech goes out, and the job gets done. That is what we report on and what our guarantee is built on. Clicks and impressions are not the goal.</p></div>
+<div><span class="eyebrow">What we count</span><h2 id="bk-h">What is a booked job?</h2><p class="lead">A booked job is on your calendar, your tech goes out, and the job gets done. We report on booked jobs, and our guarantee for monthly plans is based on calls: 1 call in 30 days or the second month is free. Clicks and impressions are not the goal.</p></div>
 <div class="card warm">${icon('key')}<h3>You own everything</h3><p>Your ad accounts, your Google profile, your call tracking numbers, and your data stay in your name. If you ever leave, you keep all of it.</p></div>
 </div></section>
 ${band()}`,

@@ -5,20 +5,20 @@ import { reviewsBlock, GOOGLE_REVIEWS_URL } from './layout.mjs';
 
 const lpFaq = [
   ['What is in the free audit?', 'We look at your Google Business Profile, your website, any ads you run now, and how missed calls and open estimates get followed up. You get a short, plain English list of what we would fix first, whether or not you hire us.'],
-  ['How much does it cost?', 'Each plan is one flat monthly fee, never a percentage of ad spend. When paid ads are part of the plan, ad spend (at least $1,000 a month) goes straight to the ad platforms in your name.'],
+  ['How much does it cost?', 'Launch is $1,500 one time. Monthly plans start at $750 per month for Local. Pillar is $2,000 per month plus ad spend, and Summit starts at $5,000 per month plus ad spend. Ad spend is paid separately, directly to Google and Meta. Our fee is never a percentage of ad spend.'],
   ['Do you have reviews or HVAC work I can see?', 'Yes. We hold a 5.0 rating from 5 reviews on our Google Business Profile, and our recent HVAC work includes rebuilding topairllc.com and optimizing Top Air HVAC on Google Maps, plus a 19 page custom website build for Mars Heating and Air in Clayton, NC.'],
   ['Do I have to sign a long contract?', 'No long term contracts beyond a 3 month minimum, which gives us a fair 90 day results window. After that it is month to month. You give 1 month (30 days) notice before you cancel.'],
   ['Do you only work in North Carolina?', 'No. We are based in Clayton, in Johnston County, and we work with HVAC companies across North Carolina and nationwide. If you are close by we can meet in person. Everywhere else we work by phone and video.'],
 ];
 export const landing = {
   path: '/google-ads-for-hvac-companies-north-carolina/', es: '/es/anuncios-en-google-hvac-carolina-del-norte/', title: 'Google Ads for HVAC Companies in North Carolina | Free Audit | Onstra',
-  desc: 'HVAC marketing built around booked jobs: Google Ads, Local Services Ads, SEO, and follow up. Free consultation and free audit. 30 day guarantee.',
+  desc: 'HVAC marketing built around booked jobs: Google Ads, Local Services Ads, SEO, and follow up. Free consultation and free audit. 1 call in 30 days or the second month is free.',
   crumbs: [['HVAC marketing', '/google-ads-for-hvac-companies-north-carolina/']], schema: [faqSchema(lpFaq), { '@type': 'Service', name: 'HVAC marketing', serviceType: 'HVAC marketing', provider: { '@id': `${SITE.origin}/#business` }, areaServed: [{ '@type': 'State', name: 'North Carolina' }, { '@type': 'Country', name: 'United States' }] }],
   body: `<section class="hero" aria-labelledby="lp-h"><div class="wrap hero-grid">
 <div>{{crumbs}}<span class="eyebrow">For HVAC owners</span>
 <h1 id="lp-h">Google Ads for HVAC companies in North Carolina that book jobs, <span class="hl">not just clicks.</span></h1>
 <p class="lead">We manage Google Ads for HVAC companies in North Carolina and across the country. Book a free consultation and a free audit of your ads and follow up. We show you where calls and estimates are slipping away, and what we would do about it.</p>
-<ul class="facts"><li>At least one booked job in 30 days, or month two management is free</li><li>You own your ad accounts</li><li>Call tracking included</li><li>Live in 5 to 7 business days</li></ul>
+<ul class="facts"><li>1 call in 30 days or the second month is free</li><li>You own your ad accounts</li><li>Call tracking included</li><li>Live in 5 to 7 business days</li></ul>
 <div class="btn-row">${book('Book a free consultation')}${tel()}</div></div>
 ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-carolina/', heading: 'Get your free audit', sub: 'Takes about a minute. We look at your ads, Google profile, and follow up, then call you with what we found.' })}
 </div></section>
@@ -52,7 +52,7 @@ ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-ca
 <div class="center"><span class="eyebrow">Why owners trust us</span><h2 id="pr-h">Proof we can stand behind</h2>
 <p class="lead">No fake reviews or borrowed logos. Here is what we can promise and show today.</p></div>
 <div class="grid g3">
-<div class="card warm">${icon('shield')}<h3>A real guarantee</h3><p>At least one booked job in your first 30 days, or month two management is free, on paid ad plans with at least $1,000 a month in ad spend.</p></div>
+<div class="card warm">${icon('shield')}<h3>A real guarantee</h3><p>1 call in 30 days or the second month is free. This applies to all monthly plans: Local, Pillar, and Summit.</p></div>
 <div class="card accent">${icon('key')}<h3>You own everything</h3><p>Ad accounts, Google profile, tracking numbers, and data stay in your name. If you ever leave, you keep all of it.</p></div>
 <div class="card accent">${icon('phone')}<h3>Every call counted</h3><p>Call tracking is included, so you see how many calls came in, from where, and which were missed.</p></div>
 <div class="card accent">${icon('chart')}<h3>Booked jobs, not clicks</h3><p>A booked job is on your calendar, your tech goes out, and the job gets done. That is what we report.</p></div>
@@ -76,7 +76,7 @@ ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-ca
 <p class="lead">Before you hire anyone to spend your money, look them up. Here is where to start with us.</p>
 <div class="mini-founder">${smallPhoto.replace('alt="Christopher Nieves, founder of Onstra"', 'alt="Christopher Nieves, founder of Onstra, which manages Google Ads for HVAC companies in North Carolina"')}<div><strong>Christopher Nieves</strong><br>Founder and CEO. <a href="/about/">Read our story</a></div></div>
 <p style="margin-top:18px"><a href="/about/">Read about us</a> or <a href="/how-it-works/">see exactly how we work</a>.</p></div>
-<div class="card accent"><h3>What you can hold us to</h3><ul class="check"><li>A written guarantee: at least one booked job in 30 days, or month two management is free</li><li>Ad accounts and call tracking numbers in your name</li><li>A monthly report with spend, calls, missed calls, and booked jobs</li><li>No long term contracts beyond a 3 month minimum. You give 1 month (30 days) notice before you cancel</li><li>Someone you can call: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
+<div class="card accent"><h3>What you can hold us to</h3><ul class="check"><li>A written guarantee on monthly plans: 1 call in 30 days or the second month is free</li><li>Ad accounts and call tracking numbers in your name</li><li>A monthly report with spend, calls, missed calls, and booked jobs</li><li>No long term contracts beyond a 3 month minimum. You give 1 month (30 days) notice before you cancel</li><li>Someone you can call: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
 </div></section>
 
 <section class="bg-grey" aria-labelledby="rev-h"><div class="wrap">

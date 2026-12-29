@@ -75,7 +75,7 @@ let formCount = 0;
 export function leadForm({ location, page, heading = 'Tell us about your business', sub = 'A few details help us prepare an honest plan before we call.', h = 'h2' }) {
   const n = ++formCount;
   const id = (f) => `f${n}-${f}`;
-  const services = ['Google Ads', 'Meta Ads', 'SEO', 'Google Business Profile', 'PPC', 'Web Design', 'Social Media'];
+  const services = ['Website', 'Google Business Profile', 'Local SEO', 'Google Ads', 'Meta Ads', 'SEO', 'Social Media'];
   return `<form class="form-card form-prequal" name="hvac-lead" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website" aria-labelledby="${id('h')}">
 <input type="hidden" name="form-name" value="hvac-lead">
 <input type="hidden" name="form_location" value="${location}">
@@ -89,8 +89,8 @@ export function leadForm({ location, page, heading = 'Tell us about your busines
 <div><label for="${id('phone')}">Phone</label><input id="${id('phone')}" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
 <div><label for="${id('email')}">Email</label><input id="${id('email')}" name="email" type="email" autocomplete="email" required></div>
 <div class="full"><label for="${id('desc')}">Describe your business</label><input id="${id('desc')}" name="business_description" type="text" placeholder="For example: family owned plumbing company in Raleigh"></div>
-<div><label for="${id('budget')}">Monthly marketing budget</label><select id="${id('budget')}" name="monthly_marketing_budget" required>
-<option value="">Choose one</option><option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 or more</option><option>Not sure yet</option></select></div>
+<div><label for="${id('budget')}">Monthly marketing budget</label><select id="${id('budget')}" name="monthly_marketing_budget" aria-describedby="${id('budget-note')}" required>
+<option value="">Choose one</option><option>Under $750</option><option>$750 to $2,000</option><option>$2,000 to $5,000</option><option>$5,000 or more</option><option>Not sure yet</option></select><p class="field-hint" id="${id('budget-note')}">Ad spend for Google and Meta is separate. You pay it directly to those platforms.</p></div>
 <div><label for="${id('years')}">Years in business</label><select id="${id('years')}" name="years_in_business">
 <option value="">Choose one</option><option>Less than 1 year</option><option>1 to 3 years</option><option>3 to 5 years</option><option>5 to 10 years</option><option>More than 10 years</option></select></div>
 <div><label for="${id('start')}">Looking to start when?</label><select id="${id('start')}" name="start_timing">
@@ -125,7 +125,7 @@ export function leadFormEs({ location, page, heading = 'Reciba su plan de market
 <p class="hidden"><label>Deje este campo vacío <input type="text" name="company-website" tabindex="-1" autocomplete="off"></label></p>
 <${h} id="${id('h')}">${heading}</${h}>
 <p class="sub">${sub}</p>
-<p class="guar-chip">Al menos un trabajo agendado en sus primeros 30 días, o el segundo mes de administración es gratis.</p>
+<p class="guar-chip">1 llamada en 30 días o el segundo mes es gratis.</p>
 <div class="fields">
 <div><label for="${id('name')}">Su nombre</label><input id="${id('name')}" name="name" type="text" autocomplete="name" required></div>
 <div><label for="${id('company')}">Nombre de la empresa</label><input id="${id('company')}" name="company" type="text" autocomplete="organization" required></div>
@@ -133,7 +133,7 @@ export function leadFormEs({ location, page, heading = 'Reciba su plan de market
 <div><label for="${id('email')}">Correo electrónico</label><input id="${id('email')}" name="email" type="email" autocomplete="email" required></div>
 <div><label for="${id('area')}">Área de servicio</label><input id="${id('area')}" name="service_area" type="text" placeholder="Pueblos o condados principales" required></div>
 <div><label for="${id('budget')}">Inversión mensual en anuncios</label><select id="${id('budget')}" name="monthly_ad_budget" required>
-<option value="">Elija una</option><option>Menos de $1,000 (por debajo de nuestro mínimo en anuncios pagados)</option><option>$1,000 a $2,500</option><option>$2,500 a $5,000</option><option>$5,000 o más</option><option>Todavía no estoy seguro</option></select></div>
+<option value="">Elija una</option><option>Menos de $750</option><option>$750 a $2,000</option><option>$2,000 a $5,000</option><option>$5,000 o más</option><option>Todavía no estoy seguro</option></select></div>
 <div class="full"><label for="${id('notes')}">¿Qué quiere más? <span style="font-weight:500">(opcional)</span></label><textarea id="${id('notes')}" name="notes" placeholder="Por ejemplo: más cambios de sistema, menos llamadas perdidas"></textarea></div>
 </div>
 <button class="btn btn-primary" type="submit">Quiero mi plan gratis</button>

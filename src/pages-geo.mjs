@@ -110,7 +110,7 @@ export const clayton = {
 <div><span class="eyebrow">Home base</span><h2 id="hm-h">We live in this market, so we do not have to guess at it.</h2>
 <p class="lead">Clayton sits on the line between the growing edge of the Triangle and the rest of Johnston County. A shop here might run calls toward Garner and southeast Raleigh one day, and toward Smithfield or Benson the next. That mix is normal here, and your marketing should be built for it.</p>
 <p>We do not publish a street address. Onstra is based in Clayton, NC. If you want to sit down in person, we will find a time and a place that works.</p></div>
-<ul class="check"><li>Campaigns aimed at the Johnston County towns you actually serve</li><li>Room in the plan for Garner and the southeast Raleigh edge, if you want that work</li><li>A face to face meeting when you are nearby</li><li>The same 30 day booked job guarantee as the rest of our paid ad plans</li></ul>
+<ul class="check"><li>Campaigns aimed at the Johnston County towns you actually serve</li><li>Room in the plan for Garner and the southeast Raleigh edge, if you want that work</li><li>A face to face meeting when you are nearby</li><li>The same guarantee on every monthly plan: 1 call in 30 days or the second month is free</li></ul>
 </div></section>
 
 <section class="bg-grey" aria-labelledby="mk-h"><div class="wrap">
@@ -417,7 +417,7 @@ export const areas = {
 
 <section aria-labelledby="nat-h"><div class="wrap split">
 <div><span class="eyebrow">Nationwide</span><h2 id="nat-h">We also work outside North Carolina.</h2>
-<p class="lead">If your HVAC shop is in another state, we can still run your ads, Local Services Ads, follow up, and reporting by phone and video. Your campaigns target the towns you serve. The same guarantee applies on paid ad plans with at least $1,000 a month in ad spend.</p></div>
+<p class="lead">If your HVAC shop is in another state, we can still run your ads, Local Services Ads, follow up, and reporting by phone and video. Your campaigns target the towns you serve. The same guarantee applies to all monthly plans: 1 call in 30 days or the second month is free.</p></div>
 <div class="btn-row">${book()}${tel()}</div>
 </div></section>
 ${band({ title: 'Not sure which page fits your towns?', text: 'Book a free consultation. We will look at your service area and tell you honestly how we would plan it.' })}`,
