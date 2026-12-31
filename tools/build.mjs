@@ -15,7 +15,7 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const isDraft = process.env.ONSTRA_DRAFT === '1';
 const outRoot = process.env.ONSTRA_OUT_DIR || repoRoot;
 const pages = [home, services, packages, howItWorks, about, contact, landing, northCarolina, clayton, raleigh, charlotte, durham, greensboro, fayetteville, wilmington, greenville, areas, privacy, thanks, notFound, homeEs, landingEs, thanksEs];
-const today = '2026-12-29';
+const today = '2026-12-31';
 
 mkdirSync(outRoot, { recursive: true });
 for (const p of pages) {
