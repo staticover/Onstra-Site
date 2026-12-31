@@ -5,21 +5,21 @@ import { reviewsBlock, GOOGLE_REVIEWS_URL } from './layout.mjs';
 
 const lpFaq = [
   ['What is in the free audit?', 'We look at your Google Business Profile, your website, any ads you run now, and how missed calls and open estimates get followed up. You get a short, plain English list of what we would fix first, whether or not you hire us.'],
-  ['How much does it cost?', 'Each plan is one flat monthly fee, never a percentage of ad spend. When paid ads are part of the plan, ad spend (at least $1,000 a month) goes straight to the ad platforms in your name.'],
-  ['Do you have reviews or case studies I can read?', 'Yes, we have 5 star reviews on Google. Our Google Business Profile shows a 5.0 rating from 5 reviews, and you can read them there. We do not have public case studies with hard numbers yet, and we will share those once we have them.'],
+  ['How much does it cost?', 'Monthly plans start at $750 per month for Launch. Pillar is $2,000 per month plus ad spend, and Summit starts at $5,000 per month plus ad spend. Local Website Setup is a separate one time option for $1,500. Ad spend is paid separately, directly to Google and Meta. Our fee is never a percentage of ad spend.'],
+  ['Do you have reviews or HVAC work I can see?', 'Yes. We hold a 5.0 rating from 5 reviews on our Google Business Profile, and our recent HVAC work includes rebuilding topairllc.com and optimizing Top Air HVAC on Google Maps, plus a 19 page custom website build for Mars Heating and Air in Clayton, NC.'],
   ['Do I have to sign a long contract?', 'No long term contracts beyond a 3 month minimum, which gives us a fair 90 day results window. After that it is month to month. You give 1 month (30 days) notice before you cancel.'],
   ['Do you only work in North Carolina?', 'No. We are based in Clayton, in Johnston County, and we work with HVAC companies across North Carolina and nationwide. If you are close by we can meet in person. Everywhere else we work by phone and video.'],
 ];
 export const landing = {
   path: '/google-ads-for-hvac-companies-north-carolina/', es: '/es/anuncios-en-google-hvac-carolina-del-norte/', title: 'Google Ads for HVAC Companies in North Carolina | Free Audit | Onstra',
-  desc: 'HVAC marketing built around booked jobs: Google Ads, Local Services Ads, SEO, and follow up. Free 15 minute call and free audit. 30 day guarantee.',
+  desc: 'HVAC marketing built around booked jobs: Google Ads, Local Services Ads, SEO, and follow up. Free consultation and free audit. 1 call in 30 days or the second month is free.',
   crumbs: [['HVAC marketing', '/google-ads-for-hvac-companies-north-carolina/']], schema: [faqSchema(lpFaq), { '@type': 'Service', name: 'HVAC marketing', serviceType: 'HVAC marketing', provider: { '@id': `${SITE.origin}/#business` }, areaServed: [{ '@type': 'State', name: 'North Carolina' }, { '@type': 'Country', name: 'United States' }] }],
   body: `<section class="hero" aria-labelledby="lp-h"><div class="wrap hero-grid">
 <div>{{crumbs}}<span class="eyebrow">For HVAC owners</span>
 <h1 id="lp-h">Google Ads for HVAC companies in North Carolina that book jobs, <span class="hl">not just clicks.</span></h1>
-<p class="lead">We manage Google Ads for HVAC companies in North Carolina and across the country. Get a free 15 minute call and a free audit of your ads and follow up. We show you where calls and estimates are slipping away, and what we would do about it.</p>
-<ul class="facts"><li>At least one booked job in 30 days, or month two management is free</li><li>You own your ad accounts</li><li>Call tracking included</li><li>Live in 5 to 7 business days</li></ul>
-<div class="btn-row">${book('Book my free audit call')}${tel()}</div></div>
+<p class="lead">We manage Google Ads for HVAC companies in North Carolina and across the country. Book a free consultation and a free audit of your ads and follow up. We show you where calls and estimates are slipping away, and what we would do about it.</p>
+<ul class="facts"><li>1 call in 30 days or the second month is free</li><li>You own your ad accounts</li><li>Call tracking included</li><li>Live in 5 to 7 business days</li></ul>
+<div class="btn-row">${book('Book a free consultation')}${tel()}</div></div>
 ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-carolina/', heading: 'Get your free audit', sub: 'Takes about a minute. We look at your ads, Google profile, and follow up, then call you with what we found.' })}
 </div></section>
 
@@ -29,11 +29,30 @@ ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-ca
 <ul class="check"><li><strong>Your ads:</strong> what you are paying for, which searches trigger them, and where money is wasted.</li><li><strong>Your Google Business Profile:</strong> categories, service area, photos, and reviews.</li><li><strong>Your website:</strong> speed on a phone, click to call, and whether visitors can ask for a quote in seconds.</li><li><strong>Your follow up:</strong> what happens to a missed call, an open estimate, and last year's customers.</li></ul>
 </div></section>
 
+<section aria-labelledby="hw-work-h"><div class="wrap">
+<span class="eyebrow">Recent HVAC work</span>
+<h2 id="hw-work-h">Real projects for real HVAC shops.</h2>
+<p class="lead">We share the actual work we have built without inflated numbers or made up claims.</p>
+<div class="proof-grid">
+<article class="proof-card">
+<div class="proof-meta"><span>Smithfield and Johnston County, NC</span><span class="proof-tag">Live site and GBP</span></div>
+<h3>Top Air HVAC</h3>
+<p>Rebuilt topairllc.com into a fast, multi page bilingual English and Spanish website with GA4 call and form tracking, and overhauled their Google Business Profile in December 2026.</p>
+<a class="more" href="https://topairllc.com/" target="_blank" rel="noopener">Visit topairllc.com</a>
+</article>
+<article class="proof-card">
+<div class="proof-meta"><span>Clayton, NC</span><span class="proof-tag">19 page custom build</span></div>
+<h3>Mars Heating and Air</h3>
+<p>Built a custom 19 page HVAC website featuring real crew and Bryant equipment photography, verified 5 out of 5 customer reviews, service and town pages, and WCAG 2.1 AA accessibility.</p>
+</article>
+</div>
+</div></section>
+
 <section class="bg-grey" aria-labelledby="pr-h"><div class="wrap">
 <div class="center"><span class="eyebrow">Why owners trust us</span><h2 id="pr-h">Proof we can stand behind</h2>
 <p class="lead">No fake reviews or borrowed logos. Here is what we can promise and show today.</p></div>
 <div class="grid g3">
-<div class="card warm">${icon('shield')}<h3>A real guarantee</h3><p>At least one booked job in your first 30 days, or month two management is free, on paid ad plans with at least $1,000 a month in ad spend.</p></div>
+<div class="card warm">${icon('shield')}<h3>A real guarantee</h3><p>1 call in 30 days or the second month is free. This applies to all monthly plans: Launch, Pillar, and Summit.</p></div>
 <div class="card accent">${icon('key')}<h3>You own everything</h3><p>Ad accounts, Google profile, tracking numbers, and data stay in your name. If you ever leave, you keep all of it.</p></div>
 <div class="card accent">${icon('phone')}<h3>Every call counted</h3><p>Call tracking is included, so you see how many calls came in, from where, and which were missed.</p></div>
 <div class="card accent">${icon('chart')}<h3>Booked jobs, not clicks</h3><p>A booked job is on your calendar, your tech goes out, and the job gets done. That is what we report.</p></div>
@@ -50,14 +69,14 @@ ${leadForm({ location: 'lp_hero', page: '/google-ads-for-hvac-companies-north-ca
 <p style="margin-top:20px"><a class="btn btn-ghost" href="/hvac-marketing-services-north-carolina/">All services</a> <a class="btn btn-ghost" href="/packages/">Packages</a></p></div></section>
 
 <section class="dark" aria-labelledby="hw-h"><div class="wrap"><span class="eyebrow">How it works</span><h2 id="hw-h">Four steps, no surprises</h2>
-<ol class="steps four"><li><h3>Free call</h3><p>15 minutes on your towns, jobs, and budget.</p></li><li><h3>Free audit</h3><p>An honest look at your ads, profile, site, and follow up.</p></li><li><h3>Launch</h3><p>Accounts in your name, tracking set, live in 5 to 7 business days.</p></li><li><h3>Report</h3><p>Monthly: spend, calls, booked jobs, and next steps.</p></li></ol></div></section>
+<ol class="steps four"><li><h3>Free consultation</h3><p>We talk through your towns, jobs, and budget.</p></li><li><h3>Free audit</h3><p>An honest look at your ads, profile, site, and follow up.</p></li><li><h3>Launch</h3><p>Accounts in your name, tracking set, live in 5 to 7 business days.</p></li><li><h3>Report</h3><p>Monthly: spend, calls, booked jobs, and next steps.</p></li></ol></div></section>
 
 <section aria-labelledby="ck-h"><div class="wrap split">
 <div><span class="eyebrow">Checking us out?</span><h2 id="ck-h">Good. You should.</h2>
 <p class="lead">Before you hire anyone to spend your money, look them up. Here is where to start with us.</p>
 <div class="mini-founder">${smallPhoto.replace('alt="Christopher Nieves, founder of Onstra"', 'alt="Christopher Nieves, founder of Onstra, which manages Google Ads for HVAC companies in North Carolina"')}<div><strong>Christopher Nieves</strong><br>Founder and CEO. <a href="/about/">Read our story</a></div></div>
 <p style="margin-top:18px"><a href="/about/">Read about us</a> or <a href="/how-it-works/">see exactly how we work</a>.</p></div>
-<div class="card accent"><h3>What you can hold us to</h3><ul class="check"><li>A written guarantee: at least one booked job in 30 days, or month two management is free</li><li>Ad accounts and call tracking numbers in your name</li><li>A monthly report with spend, calls, missed calls, and booked jobs</li><li>No long term contracts beyond a 3 month minimum. You give 1 month (30 days) notice before you cancel</li><li>Someone you can call: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
+<div class="card accent"><h3>What you can hold us to</h3><ul class="check"><li>A written guarantee on monthly plans: 1 call in 30 days or the second month is free</li><li>Ad accounts and call tracking numbers in your name</li><li>A monthly report with spend, calls, missed calls, and booked jobs</li><li>No long term contracts beyond a 3 month minimum. You give 1 month (30 days) notice before you cancel</li><li>Someone you can call: <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a></li></ul></div>
 </div></section>
 
 <section class="bg-grey" aria-labelledby="rev-h"><div class="wrap">
@@ -72,7 +91,7 @@ ${faq(lpFaq)}</div></section>
 <section class="dark" aria-labelledby="lc-h"><div class="wrap hero-grid">
 <div><span class="eyebrow">Free audit</span><h2 id="lc-h">Find out where your calls are slipping away.</h2>
 <p class="lead">Fifteen minutes, no pressure. If we are not a fit, we will tell you and point you in a better direction.</p>
-<div class="btn-row">${book('Book my free audit call')}${tel()}</div></div>
+<div class="btn-row">${book('Book a free consultation')}${tel()}</div></div>
 ${leadForm({ location: 'lp_bottom', page: '/google-ads-for-hvac-companies-north-carolina/', heading: 'Send your details for a free audit', sub: 'We call you back with what we found.' })}
 </div></section>`,
 };
@@ -86,6 +105,8 @@ export const privacy = {
 <h2>What we collect</h2><p>When you fill out a form on this site, we collect what you type in: your name, company name, phone, email, service area, ad budget, and any notes. When you book a call, our scheduling tool collects the details you enter there. If you call or email us, we keep a record of that conversation so we can follow up.</p>
 <h2>How we use it</h2><p>We use your information to contact you about your marketing, prepare for your call, and provide our services if you become a client. We do not sell your information, and we do not share it with other contractors.</p>
 <h2>Tools we use</h2><p>Our website is hosted by Netlify, which also receives form submissions. Calls are booked through Calendly. We use Google Tag Manager and Google Analytics to understand how visitors use the site, which uses cookies. Each of these companies has its own privacy policy.</p>
+<h2 id="cookies">Cookies</h2><p>Cookies are small files saved in your browser. We use necessary cookies so the site works and remembers your cookie choice. Analytics cookies, from Google Analytics and Google Tag Manager, help us understand how visitors use the site. Marketing cookies help measure ads. Analytics and marketing cookies only run if you allow them.</p>
+<p>When you first visit, a cookie notice lets you accept all, reject all, or choose by category. You can change your choice at any time with the Cookie preferences link at the bottom of every page. Your choice is saved in your browser.</p>
 <h2>Your choices</h2><p>You can ask us to update or delete the information you sent us at any time. Email <a href="mailto:${SITE.email}">${SITE.email}</a> or call <a href="tel:${SITE.phoneE164}">${SITE.phoneDisplay}</a>.</p>
 <h2>Text messages</h2><p>If we text you, it is about your inquiry or your account. Reply STOP to opt out at any time.</p>
 <h2>Changes</h2><p>If we change this policy, we will update the date at the top of this page.</p>
